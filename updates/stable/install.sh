@@ -2,7 +2,7 @@
 # Installs or upgrades sw8shop for this user from the files beside this script.
 #   sh install.sh         the command line tool
 #   sh install.sh --app   also sw8shop.app
-# The Claude addon becomes available too. Nothing starts it or enables it in a project.
+# The addons of the release become available too. Nothing starts them or enables them in a project.
 set -eu
 case "${1-}" in '' | --app) ;; *) echo "usage: sh install.sh [--app]" >&2; exit 2 ;; esac
 [ "$(uname -s)-$(uname -m)" = Darwin-arm64 ] || { echo "this build needs a Mac with Apple silicon" >&2; exit 1; }
@@ -11,16 +11,28 @@ bin=$HOME/.local/bin
 apps=$HOME/Applications
 cli=$bin/sw8shop
 app=$apps/sw8shop.app
-ready=${SW8SHOP_HOME:-$HOME/.sw8shop}/ready
+home=${SW8SHOP_HOME:-$HOME/.sw8shop}
+ready=$home/ready
+# Like in update.sh. Each addon has a version of its own.
+addon_files=$(awk '$2 ~ /^sw8shop-addon-[a-z0-9]+-[0-9][0-9A-Za-z.+-]*\.tar\.gz$/ { print $2 }' SHA256SUMS)
 
 fail() { echo "sw8shop: $1" >&2; exit 1; }
 unpack() {
   awk -v f="$1" '$2 == f' SHA256SUMS | shasum -a 256 -c - >/dev/null 2>&1 || fail "$1 is damaged or missing"
   tar -xzf "$1" -C "$2"
 }
+# The updater of 0.1.1 downloads only the Claude addon. The others come from the source it used, see update.sh.
+fetch() {
+  url=https://sw8shop.com/updates/stable
+  if [ -s "$home/update/url" ] && [ -s "$home/update/allowed_signers" ]; then url=$(cat "$home/update/url"); fi
+  case "$url" in https://* | file:///*) ;; *) fail "the update source must start with https:// or file:///" ;; esac
+  curl -fsSL --proto '=https,file' --proto-redir '=https' --max-filesize 500000000 --max-time 900 \
+    -o "$1" "${url%/}/$1" || fail "cannot download $1"
+}
+addon_id() { id=${1#sw8shop-addon-}; id=${id%%-*}; }
 silent_terminals() { grep '^not answering: ' || true; }
 
-new= new_app= new_addon= running= swapping= installed=
+new= new_app= new_addons= running= swapping= installed=
 finish() {
   code=$?
   trap - EXIT
@@ -37,7 +49,7 @@ finish() {
     [ -x "$old" ] || old=$app/Contents/MacOS/sw8shop
     if [ -n "$running" ] && [ -x "$old" ]; then "$old" daemon start >&2 || true; fi
   fi
-  rm -rf ${new:+"$new"} ${new_app:+"$new_app"} ${new_addon:+"$new_addon"}
+  rm -rf ${new:+"$new"} ${new_app:+"$new_app"} ${new_addons:+"$new_addons"}
   exit "$code"
 }
 trap finish EXIT
@@ -47,19 +59,24 @@ trap 'exit 1' HUP INT TERM
 # `mv` is a rename. A running program keeps its old file.
 mkdir -p "$bin"
 new=$(mktemp -d "$bin/.sw8shop-XXXXXX")
-unpack sw8shop-0.1.1-macos-arm64.tar.gz "$new"
+unpack sw8shop-0.1.3-macos-arm64.tar.gz "$new"
 "$new/sw8shop" --version >/dev/null
 if [ "${1-}" = --app ]; then
   mkdir -p "$apps"
   new_app=$(mktemp -d "$apps/.sw8shop-XXXXXX")
-  unpack sw8shop-app-0.1.1-macos-arm64.tar.gz "$new_app"
+  unpack sw8shop-app-0.1.3-macos-arm64.tar.gz "$new_app"
   codesign --verify --deep --strict "$new_app/sw8shop.app"
 fi
 (umask 077 && mkdir -p "$ready")
 # The daemon skips a name with a dot.
-new_addon=$(mktemp -d "$ready/.claude-XXXXXX")
-# It has a version of its own.
-unpack "$(awk '$2 ~ /^sw8shop-addon-claude-.*\.tar\.gz$/ { print $2 }' SHA256SUMS)" "$new_addon"
+new_addons=$(mktemp -d "$ready/.addons-XXXXXX")
+for file in $addon_files; do
+  addon_id "$file"
+  # Only beside a signed list, so an offline installation stays offline. unpack checks the digest.
+  [ -e "$file" ] || [ ! -e SHA256SUMS.sig ] || fetch "$file"
+  unpack "$file" "$new_addons"
+  [ -d "$new_addons/sw8shop-addon-$id" ] || fail "$file does not contain the addon $id"
+done
 
 # The installed tool speaks the protocol of the running daemon. Without one, the daemon is of the app.
 old=$cli
@@ -86,12 +103,15 @@ fi
 installed=1
 
 # At its start the daemon installs what is in this folder and removes it.
-[ ! -e "$ready/claude" ] || mv "$ready/claude" "$new_addon/old"
-mv "$new_addon/sw8shop-addon-claude" "$ready/claude"
-if [ -n "$running" ]; then
-  if "$cli" addon install "$ready/claude" >/dev/null; then rm -rf "$ready/claude"
-  else echo "the Claude addon was not updated, see above" >&2; fi
-fi
+for file in $addon_files; do
+  addon_id "$file"
+  [ ! -e "$ready/$id" ] || mv "$ready/$id" "$new_addons/old-$id"
+  mv "$new_addons/sw8shop-addon-$id" "$ready/$id"
+  if [ -n "$running" ]; then
+    if "$cli" addon install "$ready/$id" >/dev/null; then rm -rf "${ready:?}/$id"
+    else echo "the addon $id was not updated, see above" >&2; fi
+  fi
+done
 
 echo "installed $("$cli" --version) in $bin"
 [ -z "$new_app" ] || echo "installed $app. Quit and open it again if it is running"

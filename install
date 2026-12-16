@@ -55,9 +55,10 @@ echo "downloading sw8shop $version"
 get_signed install.sh
 get_signed "sw8shop-$version-macos-arm64.tar.gz"
 [ -z "$app" ] || get_signed "sw8shop-app-$version-macos-arm64.tar.gz"
-# It has a version of its own.
-addon=$(awk '$2 ~ /^sw8shop-addon-claude-[0-9A-Za-z.+-]+\.tar\.gz$/ { print $2 }' SHA256SUMS)
-get_signed "$addon"
+# Each addon has a version of its own.
+for addon in $(awk '$2 ~ /^sw8shop-addon-[a-z0-9]+-[0-9][0-9A-Za-z.+-]*\.tar\.gz$/ { print $2 }' SHA256SUMS); do
+  get_signed "$addon"
+done
 sh install.sh $app
 }
 main </dev/null
