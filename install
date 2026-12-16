@@ -1,0 +1,63 @@
+#!/bin/sh
+# Installs sw8shop for this user, or upgrades it:  curl -fsSL https://sw8shop.com/install | sh
+# It is a function, so that an incomplete download runs nothing.
+main() {
+set -- '' "$("$HOME/.local/bin/sw8shop" --version 2>/dev/null | cut -d' ' -f2)" 'sw8shop ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIDnk5oTNxefvj3kbvXJzz21kudSuGsTN0d8Cp/1zgpm' install
+# `sw8shop update` runs this, and bootstrap.sh makes the public installer from it. Arguments: the home of
+# sw8shop, the installed version or nothing, the built-in public keys, and `install` for the public installer.
+# Another source replaces the built-in one for `sw8shop update`. It needs both files:
+#   <home>/update/url              https://... or file:///..., the folder with the files of scripts/package.sh
+#   <home>/update/allowed_signers  a line `sw8shop ssh-ed25519 <public key>`, see ssh-keygen(1)
+# SHA256SUMS.sig signs SHA256SUMS in the namespace sw8shop-release. SHA256SUMS covers all other files.
+set -eu
+home=$1 current=$2 keys=$3 install=${4-}
+fail() { echo "sw8shop: $1" >&2; exit 1; }
+[ "$(uname -s)-$(uname -m)" = Darwin-arm64 ] || fail "this needs a Mac with Apple silicon"
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+trap 'exit 1' HUP INT TERM
+cd "$work"
+url=https://sw8shop.com/updates/stable
+echo "$keys" >allowed_signers
+if [ -z "$install" ] && { [ -e "$home/update/url" ] || [ -e "$home/update/allowed_signers" ]; }; then
+  [ -s "$home/update/url" ] && [ -s "$home/update/allowed_signers" ] ||
+    fail "your own update source needs both $home/update/url and $home/update/allowed_signers"
+  url=$(cat "$home/update/url")
+  cp "$home/update/allowed_signers" allowed_signers
+fi
+case "$url" in https://* | file:///*) ;; *) fail "the update source must start with https:// or file:///" ;; esac
+
+get() {
+  curl -fsSL --proto '=https,file' --proto-redir '=https' --max-filesize 500000000 --max-time 900 \
+    -o "$1" "${url%/}/$1" || fail "cannot download $1"
+}
+get_signed() {
+  get "$1"
+  awk -v f="$1" '$2 == f' SHA256SUMS | shasum -a 256 -c - >/dev/null 2>&1 || fail "$1 is not the signed file"
+}
+
+get SHA256SUMS
+get SHA256SUMS.sig
+ssh-keygen -Y verify -f allowed_signers -I sw8shop -n sw8shop-release -s SHA256SUMS.sig <SHA256SUMS >/dev/null 2>&1 ||
+  fail "the release has no valid signature of a trusted key"
+get_signed release.json
+version=$(plutil -extract version raw -o - release.json)
+# `sort -V` has the right order only for plain versions.
+echo "$version" | grep -Eqx '[0-9]+\.[0-9]+\.[0-9]+' || fail "unexpected version $version"
+if [ -z "$install" ] && [ "$version" = "$current" ]; then echo "sw8shop $current is up to date"; exit 0; fi
+[ "$(printf '%s\n' "$version" "$current" | sort -V | tail -1)" = "$version" ] ||
+  fail "the source has the older version $version, $current stays"
+
+app=
+if [ -n "$install" ] || [ -e "$HOME/Applications/sw8shop.app" ]; then app=--app; fi
+echo "downloading sw8shop $version"
+get_signed install.sh
+get_signed "sw8shop-$version-macos-arm64.tar.gz"
+[ -z "$app" ] || get_signed "sw8shop-app-$version-macos-arm64.tar.gz"
+# It has a version of its own.
+addon=$(awk '$2 ~ /^sw8shop-addon-claude-[0-9A-Za-z.+-]+\.tar\.gz$/ { print $2 }' SHA256SUMS)
+get_signed "$addon"
+sh install.sh $app
+}
+main </dev/null
