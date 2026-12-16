@@ -70,12 +70,12 @@ trap 'exit 1' HUP INT TERM
 # `mv` is a rename. A running program keeps its old file.
 mkdir -p "$bin"
 new=$(mktemp -d "$bin/.sw8shop-XXXXXX")
-unpack sw8shop-0.1.4-macos-arm64.tar.gz "$new"
+unpack sw8shop-0.1.5-macos-arm64.tar.gz "$new"
 "$new/sw8shop" --version >/dev/null
 if [ -n "$with_app" ]; then
   mkdir -p "$apps"
   new_app=$(mktemp -d "$apps/.sw8shop-XXXXXX")
-  unpack sw8shop-app-0.1.4-macos-arm64.tar.gz "$new_app"
+  unpack sw8shop-app-0.1.5-macos-arm64.tar.gz "$new_app"
   codesign --verify --deep --strict "$new_app/sw8shop.app"
 fi
 (umask 077 && mkdir -p "$ready")
@@ -92,7 +92,7 @@ done
 # The signed list names the content of each addon, so that the daemon can show it as official. Only the
 # daemon checks the signature. A rollback can leave it, it still names only signed content.
 if [ -e SHA256SUMS.sig ]; then
-  signed=$home/signed/0.1.4
+  signed=$home/signed/0.1.5
   (umask 077 && mkdir -p "$signed" && cp release.json SHA256SUMS SHA256SUMS.sig "$signed/")
 fi
 
