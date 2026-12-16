@@ -4,13 +4,14 @@
 main() {
 set -- '' "$("$HOME/.local/bin/sw8shop" --version 2>/dev/null | cut -d' ' -f2)" 'sw8shop ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIDnk5oTNxefvj3kbvXJzz21kudSuGsTN0d8Cp/1zgpm' install
 # `sw8shop update` runs this, and bootstrap.sh makes the public installer from it. Arguments: the home of
-# sw8shop, the installed version or nothing, the built-in public keys, and `install` for the public installer.
+# sw8shop, the installed version or nothing, the built-in public keys, and `install` for the public installer
+# or `check` to only print `available <version>` or `current <version>`.
 # Another source replaces the built-in one for `sw8shop update`. It needs both files:
 #   <home>/update/url              https://... or file:///..., the folder with the files of scripts/package.sh
 #   <home>/update/allowed_signers  a line `sw8shop ssh-ed25519 <public key>`, see ssh-keygen(1)
 # SHA256SUMS.sig signs SHA256SUMS in the namespace sw8shop-release. SHA256SUMS covers all other files.
 set -eu
-home=$1 current=$2 keys=$3 install=${4-}
+home=$1 current=$2 keys=$3 mode=${4-}
 fail() { echo "sw8shop: $1" >&2; exit 1; }
 [ "$(uname -s)-$(uname -m)" = Darwin-arm64 ] || fail "this needs a Mac with Apple silicon"
 
@@ -20,7 +21,7 @@ trap 'exit 1' HUP INT TERM
 cd "$work"
 url=https://sw8shop.com/updates/stable
 echo "$keys" >allowed_signers
-if [ -z "$install" ] && { [ -e "$home/update/url" ] || [ -e "$home/update/allowed_signers" ]; }; then
+if [ "$mode" != install ] && { [ -e "$home/update/url" ] || [ -e "$home/update/allowed_signers" ]; }; then
   [ -s "$home/update/url" ] && [ -s "$home/update/allowed_signers" ] ||
     fail "your own update source needs both $home/update/url and $home/update/allowed_signers"
   url=$(cat "$home/update/url")
@@ -45,12 +46,19 @@ get_signed release.json
 version=$(plutil -extract version raw -o - release.json)
 # `sort -V` has the right order only for plain versions.
 echo "$version" | grep -Eqx '[0-9]+\.[0-9]+\.[0-9]+' || fail "unexpected version $version"
-if [ -z "$install" ] && [ "$version" = "$current" ]; then echo "sw8shop $current is up to date"; exit 0; fi
-[ "$(printf '%s\n' "$version" "$current" | sort -V | tail -1)" = "$version" ] ||
-  fail "the source has the older version $version, $current stays"
+newer=
+[ "$version" = "$current" ] || [ "$(printf '%s\n' "$version" "$current" | sort -V | tail -1)" != "$version" ] || newer=1
+if [ "$mode" = check ]; then
+  if [ -n "$newer" ]; then echo "available $version"; else echo "current $current"; fi
+  exit 0
+fi
+if [ "$mode" != install ] && [ "$version" = "$current" ]; then echo "sw8shop $current is up to date"; exit 0; fi
+[ -n "$newer" ] || [ "$version" = "$current" ] || fail "the source has the older version $version, $current stays"
 
-app=
-if [ -n "$install" ] || [ -e "$HOME/Applications/sw8shop.app" ]; then app=--app; fi
+app= link=
+if [ "$mode" = install ] || [ -e "$HOME/Applications/sw8shop.app" ]; then app=--app; fi
+# Only the public installer links into a folder of the PATH, which can be outside the home.
+[ "$mode" != install ] || link=--link
 echo "downloading sw8shop $version"
 get_signed install.sh
 get_signed "sw8shop-$version-macos-arm64.tar.gz"
@@ -59,6 +67,6 @@ get_signed "sw8shop-$version-macos-arm64.tar.gz"
 for addon in $(awk '$2 ~ /^sw8shop-addon-[a-z0-9]+-[0-9][0-9A-Za-z.+-]*\.tar\.gz$/ { print $2 }' SHA256SUMS); do
   get_signed "$addon"
 done
-sh install.sh $app
+sh install.sh $app $link
 }
 main </dev/null

@@ -1,1 +1,1 @@
-{"version":"0.1.3","target":"macos-arm64","commit":"5f4d87146f5a"}
+{"version":"0.1.4","target":"macos-arm64","commit":"058a3de56790","addons":{"claude":"a492d7ce1614e9c84889ddbfdb88de8e0981fd072d193d9aedcf88f97c9c95f4","codex":"1dee586202b0e4ae0a1c906c8220ffaba113ed99a786e88c337fa34580d06c07"}}
