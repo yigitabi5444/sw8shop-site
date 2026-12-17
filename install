@@ -6,13 +6,14 @@ set -- '' "$("$HOME/.local/bin/sw8shop" --version 2>/dev/null | cut -d' ' -f2)" 
 # `sw8shop update` runs this, and bootstrap.sh makes the public installer from it. Arguments: the home of
 # sw8shop, the installed version or nothing, the built-in public keys, and `install` for the public installer
 # or `check` to only print `available <version>` or `current <version>`.
-# Another source replaces the built-in one for `sw8shop update`. It needs both files:
+# For `sw8shop update`, each of these files replaces the built-in value:
 #   <home>/update/url              https://... or file:///..., the folder with the files of scripts/package.sh
 #   <home>/update/allowed_signers  a line `sw8shop ssh-ed25519 <public key>`, see ssh-keygen(1)
 # SHA256SUMS.sig signs SHA256SUMS in the namespace sw8shop-release. SHA256SUMS covers all other files.
 set -eu
 home=$1 current=$2 keys=$3 mode=${4-}
 fail() { echo "sw8shop: $1" >&2; exit 1; }
+# The release has files only for Apple silicon. Another computer would download them and then fail.
 [ "$(uname -s)-$(uname -m)" = Darwin-arm64 ] || fail "this needs a Mac with Apple silicon"
 
 work=$(mktemp -d)
@@ -21,14 +22,13 @@ trap 'exit 1' HUP INT TERM
 cd "$work"
 url=https://sw8shop.com/updates/stable
 echo "$keys" >allowed_signers
-if [ "$mode" != install ] && { [ -e "$home/update/url" ] || [ -e "$home/update/allowed_signers" ]; }; then
-  [ -s "$home/update/url" ] && [ -s "$home/update/allowed_signers" ] ||
-    fail "your own update source needs both $home/update/url and $home/update/allowed_signers"
-  url=$(cat "$home/update/url")
-  cp "$home/update/allowed_signers" allowed_signers
+if [ "$mode" != install ]; then
+  [ ! -e "$home/update/url" ] || url=$(cat "$home/update/url")
+  [ ! -e "$home/update/allowed_signers" ] || cp "$home/update/allowed_signers" allowed_signers
 fi
-case "$url" in https://* | file:///*) ;; *) fail "the update source must start with https:// or file:///" ;; esac
 
+# The files are not checked until SHA256SUMS is: the size limit keeps a bad source from filling the disk,
+# the time limit keeps a stalled one from holding the update forever, and a redirect must not read a local file.
 get() {
   curl -fsSL --proto '=https,file' --proto-redir '=https' --max-filesize 500000000 --max-time 900 \
     -o "$1" "${url%/}/$1" || fail "cannot download $1"
@@ -53,6 +53,7 @@ if [ "$mode" = check ]; then
   exit 0
 fi
 if [ "$mode" != install ] && [ "$version" = "$current" ]; then echo "sw8shop $current is up to date"; exit 0; fi
+# An older signed release can bring back what a newer one fixed.
 [ -n "$newer" ] || [ "$version" = "$current" ] || fail "the source has the older version $version, $current stays"
 
 app= link=
