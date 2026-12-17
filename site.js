@@ -1,4 +1,3 @@
-// The button appears only if it can work. Without this script the command is plain text to select.
 for (const box of document.querySelectorAll(".command")) {
   const code = box.querySelector("code");
   const button = Object.assign(document.createElement("button"), { type: "button", textContent: "Copy" });
@@ -9,7 +8,6 @@ for (const box of document.querySelectorAll(".command")) {
       await navigator.clipboard.writeText(code.textContent);
       copied = true;
     } catch {
-      // Without HTTPS there is no clipboard object. Select the text, then the old command or Cmd+C works.
       getSelection().selectAllChildren(code);
       copied = document.execCommand("copy");
     }

@@ -45,11 +45,11 @@
 <h1>Codex</h1>
 <p>This addon runs Codex agents. It also plans new projects from your prompt.</p>
 <p>Codex must be installed and signed in on the Mac that runs the agents. To check the login, choose <b>Addons</b> at the bottom of the sidebar, select the Mac and open <b>Codex account</b>.</p>
-<h2>After each restart</h2>
-<p>Codex agents run on the shared Codex server of the Mac, the one that Remote Control uses. sw8shop never starts or stops it. After each restart or new login, open plain <code>codex</code> in a terminal on that Mac once, before you turn on a project with Codex agents. Without that server a Codex agent does not start.</p>
+<h2>Codex's shared server</h2>
+<p>Codex agents run on the shared Codex server of the Mac, the one that Remote Control uses. If it does not run, sw8shop starts it as Codex does, and never stops it. If you turned <code>daemon_auto_start</code> off in Codex, start the server yourself.</p>
 <h2>Questions and conversations</h2>
 <p>A question from Codex, such as an approval or a choice, also appears in the agent's chat. The first answer counts, from the terminal or from the window.</p>
-<p>Codex keeps its conversations on the Mac where they ran. A project that you move on the same Mac continues there. On another Mac, a Codex agent that has worked does not start.</p>
+<p>Codex keeps its conversations on the Mac where they ran. A project that you move on the same Mac continues there. On another Mac, a Codex agent that has worked does not start until you choose <b>Start with a new conversation</b>.</p>
 <p class="next">Next: <a href="/docs/addons/files/">Files</a></p>
   </article></main>
 </div>
