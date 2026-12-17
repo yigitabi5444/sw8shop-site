@@ -37,6 +37,9 @@
     <li><a href="/docs/core/">Core</a></li>
     <li><a href="/docs/addons/">Addons</a></li>
     <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
+    <li><a class="sub" href="/docs/addons/codex/">Codex</a></li>
+    <li><a class="sub" href="/docs/addons/files/">Files</a></li>
+    <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Installation</h1>
@@ -48,19 +51,21 @@
 <thead><tr><th scope="col">What</th><th scope="col">Where</th></tr></thead>
 <tbody><tr><td>Command line tool</td><td><code>~/.local/bin/sw8shop</code></td></tr>
 <tr><td>App</td><td><code>~/Applications/sw8shop.app</code></td></tr>
-<tr><td>Claude Code addon</td><td><code>~/.sw8shop/</code></td></tr></tbody></table></div>
-<p>Claude Code itself is not included.</p>
+<tr><td>The addons Claude Code, Codex, Files and Notes</td><td><code>~/.sw8shop/</code></td></tr></tbody></table></div>
+<p>Claude Code and Codex themselves are not included.</p>
 <h2>What the script does</h2>
 <ol>
 <li>Downloads the release from <code>sw8shop.com</code>.</li>
 <li>Verifies its signature and checksums. If one is wrong, it installs nothing.</li>
 <li>Puts the files in the places above. If <code>sw8shop</code> is not in your <code>PATH</code>, it adds a link or prints the line to add.</li>
-<li>If sw8shop was already running, restarts its background program. Your terminals keep running.</li>
+<li>If sw8shop was already running, starts the new version in its place. As with an update, the agents start again in their conversations.</li>
 </ol>
 <p>It does not use <code>sudo</code> and does not change your shell profile. The app is not notarized by Apple. You can <a href="/install">read the script</a> first.</p>
 <h2>Update</h2>
+<p>In the app, open <b>Settings</b>, choose the computer, then <b>Check for updates</b> and <b>Install</b>. Or run:</p>
 <pre class="terminal" tabindex="0">sw8shop update</pre>
-<p>Terminals keep running. Quit the app and open it again afterwards.</p>
+<p>An update stops all agents and terminals. The new version starts the agents again, each in its conversation. Plain terminals end. An open window uses the new version when you open it again.</p>
+<p>With <b>Install updates automatically</b>, a computer checks when sw8shop starts and once a day. It installs only when no terminal, agent, project setup chat or addon page is open there.</p>
 <p class="next">Next: <a href="/docs/core/">Core</a></p>
   </article></main>
 </div>

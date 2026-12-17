@@ -37,24 +37,28 @@
     <li><a href="/docs/core/" aria-current="page">Core</a></li>
     <li><a href="/docs/addons/">Addons</a></li>
     <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
+    <li><a class="sub" href="/docs/addons/codex/">Codex</a></li>
+    <li><a class="sub" href="/docs/addons/files/">Files</a></li>
+    <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Core</h1>
 <h2>The project folder</h2>
-<p>A project is a folder. Its hidden <code>.sw8shop</code> folder holds the agents, their roles, their conversations, the addons and the settings.</p>
+<p>A project is a folder. Its hidden <code>.sw8shop</code> folder lists the agents and the addons of the project and keeps the addons' data, with the conversations of Claude Code agents. The roles are in <code>AGENTS.md</code>.</p>
 <p>Logins are not in it. They stay on each Mac. Look through <code>.sw8shop</code> before you share the folder or commit it, because it contains the full conversations.</p>
+<h2>Agents</h2>
+<p>An agent has a name, a role and its own conversation. It runs in a real terminal inside sw8shop's background program, so it keeps running when you close the app. If its program ends or sw8shop starts again, the agent continues its conversation.</p>
+<p>If it shows <b>Needs you</b>, open it and answer. Agents can give each other tasks, but only within their project. This is not a sandbox: they run with the permissions of your macOS account.</p>
+<p>In the project's <b>Settings</b>, <b>Turn off</b> ends its agents and terminals. The agents and their chats stay, and <b>Turn on</b> starts them again.</p>
 <h2>Move a project to another Mac</h2>
 <ol>
-<li>In the project's <b>Settings</b>, choose <b>Turn off</b>. This ends everything that runs in it.</li>
+<li>Turn the project off.</li>
 <li>Move the whole folder, with <code>.sw8shop</code>.</li>
-<li>On the other Mac, choose <b>Open project</b>, then <b>Turn on</b>.</li>
+<li>On the other Mac, choose <b>Open existing project…</b>, then <b>Turn on</b>.</li>
 </ol>
-<p>The agents continue their conversations with the login of that Mac. If you copy the folder instead, each copy continues on its own.</p>
-<h2>Agents</h2>
-<p>An agent has a name, a role and its own conversation. It runs in a real terminal and keeps running when you close the app. If it shows <b>Needs you</b>, open it and answer in its terminal.</p>
-<p>Agents can give each other tasks, but only within their project. This is not a sandbox: they run with the permissions of your macOS account.</p>
+<p>Claude Code agents continue their conversations when Claude Code is signed in on that Mac. Codex keeps its conversations on the Mac where they ran, so there a Codex agent that has worked does not start. If you copy the folder instead, each copy continues on its own.</p>
 <h2>Use a project on another Mac</h2>
-<p>You can also leave the project where it is. Install sw8shop on both Macs, choose <b>Add a computer via SSH</b> and enter an address that already works with <code>ssh</code> without a password prompt.</p>
+<p>You can also leave the project where it is. Install sw8shop on both Macs, choose <b>Add a computer via SSH…</b> and enter an address that already works with <code>ssh</code> without a password prompt.</p>
 <p>sw8shop announces the name and ID of your Mac on the local network, so that your other Macs can find it. Access still needs SSH.</p>
 <p class="next">Next: <a href="/docs/addons/">Addons</a></p>
   </article></main>
