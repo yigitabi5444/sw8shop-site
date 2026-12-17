@@ -28,9 +28,9 @@ if [ "$mode" != install ]; then
 fi
 
 # The files are not checked until SHA256SUMS is: the size limit keeps a bad source from filling the disk,
-# the time limit keeps a stalled one from holding the update forever, and a redirect must not read a local file.
+# and the time limit keeps a stalled one from holding the update forever.
 get() {
-  curl -fsSL --proto '=https,file' --proto-redir '=https' --max-filesize 500000000 --max-time 900 \
+  curl -fsSL --proto '=https,file' --max-filesize 500000000 --max-time 900 \
     -o "$1" "${url%/}/$1" || fail "cannot download $1"
 }
 get_signed() {
@@ -64,10 +64,6 @@ echo "downloading sw8shop $version"
 get_signed install.sh
 get_signed "sw8shop-$version-macos-arm64.tar.gz"
 [ -z "$app" ] || get_signed "sw8shop-app-$version-macos-arm64.tar.gz"
-# Each addon has a version of its own.
-for addon in $(awk '$2 ~ /^sw8shop-addon-[a-z0-9]+-[0-9][0-9A-Za-z.+-]*\.tar\.gz$/ { print $2 }' SHA256SUMS); do
-  get_signed "$addon"
-done
 sh install.sh $app $link
 }
 main </dev/null
