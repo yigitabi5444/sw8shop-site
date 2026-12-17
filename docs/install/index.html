@@ -40,6 +40,7 @@
     <li><a class="sub" href="/docs/addons/codex/">Codex</a></li>
     <li><a class="sub" href="/docs/addons/files/">Files</a></li>
     <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
+    <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Installation</h1>
@@ -50,9 +51,8 @@
 <div class="table"><table>
 <thead><tr><th scope="col">What</th><th scope="col">Where</th></tr></thead>
 <tbody><tr><td>Command line tool</td><td><code>~/.local/bin/sw8shop</code></td></tr>
-<tr><td>App</td><td><code>~/Applications/sw8shop.app</code></td></tr>
-<tr><td>The addons Claude Code, Codex, Files and Notes</td><td><code>~/.sw8shop/</code></td></tr></tbody></table></div>
-<p>Claude Code and Codex themselves are not included.</p>
+<tr><td>App</td><td><code>~/Applications/sw8shop.app</code></td></tr></tbody></table></div>
+<p>It installs no addons. Install them in the app on the <b>Addons</b> page, or see <a href="/docs/addons/">Addons</a>. Claude Code and Codex themselves are not included.</p>
 <h2>What the script does</h2>
 <ol>
 <li>Downloads the release from <code>sw8shop.com</code>.</li>
@@ -64,8 +64,12 @@
 <h2>Update</h2>
 <p>In the app, open <b>Settings</b>, choose the computer, then <b>Check for updates</b> and <b>Install</b>. Or run:</p>
 <pre class="terminal" tabindex="0">sw8shop update</pre>
-<p>An update stops all agents and terminals. The new version starts the agents again, each in its conversation. Plain terminals end. An open window uses the new version when you open it again.</p>
+<p>An update installs the newest release of the command line tool and the app, then the newest version of each official addon that you installed.</p>
+<p>A new release stops all agents and terminals. The new version starts the agents again, each in its conversation. Plain terminals end. An open window uses the new version when you open it again.</p>
+<p>Addons can get a new version without a new release. <b>Update</b> on the <b>Addons</b> page or <code>sw8shop addon update</code> installs it and stops nothing.</p>
 <p>With <b>Install updates automatically</b>, a computer checks when sw8shop starts and once a day. It installs only when no terminal, agent, project setup chat or addon page is open there.</p>
+<h2>Update from 0.1.7 or older</h2>
+<p>After the update, run <code>sw8shop addon update</code> once, or open <b>Addons</b> in the app.</p>
 <p class="next">Next: <a href="/docs/core/">Core</a></p>
   </article></main>
 </div>

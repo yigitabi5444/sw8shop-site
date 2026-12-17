@@ -40,6 +40,7 @@
     <li><a class="sub" href="/docs/addons/codex/">Codex</a></li>
     <li><a class="sub" href="/docs/addons/files/">Files</a></li>
     <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
+    <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Core</h1>
@@ -58,6 +59,9 @@
 </ol>
 <p>Claude Code agents continue their conversations when Claude Code is signed in on that Mac. Codex keeps its conversations on the Mac where they ran, so there a Codex agent that has worked does not start. If you copy the folder instead, each copy continues on its own.</p>
 <p>If the conversation of an agent is not on the Mac, its screen offers <b>Start with a new conversation</b>. In a terminal, run <code>sw8shop agent start NAME --new</code>. The old conversation stays where it is.</p>
+<h2>Delete a project</h2>
+<p>Right-click the project in the sidebar and choose <b>Delete project…</b>, or run <code>sw8shop project delete</code> in its folder. This ends everything in the project and forgets it on this Mac.</p>
+<p>The folder stays, with the conversations in it. To move the folder to the Trash too, tick that box or add <code>--trash</code>.</p>
 <h2>Use a project on another Mac</h2>
 <p>You can also leave the project where it is. Install sw8shop on both Macs, choose <b>Add a computer via SSH…</b> and enter an address that already works with <code>ssh</code> without a password prompt.</p>
 <p>sw8shop announces the name and ID of your Mac on the local network, so that your other Macs can find it. Access still needs SSH.</p>
