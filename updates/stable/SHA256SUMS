@@ -1,8 +1,8 @@
-96732ada23ac70ac2463374b9918cfc2cd221d6c8a76e7dab24b068c17d466f5  install.sh
-f9e2fbaf25616e0517ff86b677f6d3a07ad24a8953b5731ee1eb5d09872831ef  release.json
-a547c4f3ffe395025ca82ec574ad127321553230c609f099c2ba9d14a382a5bb  sw8shop-0.1.5-macos-arm64.tar.gz
-c217a7bbeee4506f19fa070a725c0e8999653ced1ee2561c626db99c6ecb93ae  sw8shop-addon-claude-0.1.5.tar.gz
-f3f6187caeef7279e930fcc83f28f48f8a2745256467b249ee4c653fde5f6798  sw8shop-addon-codex-0.1.5.tar.gz
-50b86b59bd4d2567b9364ada4dccf507fe2b9fa7c3c2d8208ac6bd57c3166c1d  sw8shop-addon-files-0.1.5.tar.gz
-9317b14c5fceb23331c7e3ed5408f0954ba244a4f4c8a512d6c6b3daa6517000  sw8shop-addon-notes-0.1.5.tar.gz
-2b90930932b0acb98e7bc6b38d9b160755ed351b63e753d89ca692692af2fb52  sw8shop-app-0.1.5-macos-arm64.tar.gz
+0414a358540ba313b58940a1cc02581031dfad10ba6c41856489e0a005ad6760  install.sh
+c92df93c74eca96c1399fe9c37414df3a50f9b226de53c1d4f1e91f85f54af31  release.json
+9a497535b0b0f47538153193baf13c84dbae6f0fa188e3ea328dac4d12f21443  sw8shop-0.1.6-macos-arm64.tar.gz
+ae574be74afe7731c40589eb50aaf01c4782652f218a08e7df932402a6e5abb7  sw8shop-addon-claude-0.1.6.tar.gz
+42df10c89a03411238407425e857be57e7d1e5185f081fa9be15ba7e31ecb681  sw8shop-addon-codex-0.1.6.tar.gz
+b85fef3f4231cdb629a02c7423af2d5c3fa5514805bebc6eef8bd4ba5afe7622  sw8shop-addon-files-0.1.6.tar.gz
+7eb2e7516cc12371a4be34fe0ab83a5da68ef562f1e57bed2902e8ea7be3f5d3  sw8shop-addon-notes-0.1.6.tar.gz
+ef974644456b41a8b36fedc24076fd1b7ddf4be8ecf1b6b14cc75940df978ab8  sw8shop-app-0.1.6-macos-arm64.tar.gz
