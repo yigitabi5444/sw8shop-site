@@ -56,12 +56,12 @@ trap 'exit 1' HUP INT TERM
 # `mv` is a rename. A running program keeps its old file.
 mkdir -p "$bin"
 new=$(mktemp -d "$bin/.sw8shop-XXXXXX")
-unpack sw8shop-0.1.11-macos-arm64.tar.gz "$new"
+unpack sw8shop-0.1.12-macos-arm64.tar.gz "$new"
 "$new/sw8shop" --version >/dev/null
 if [ -n "$with_app" ]; then
   mkdir -p "$apps"
   new_app=$(mktemp -d "$apps/.sw8shop-XXXXXX")
-  unpack sw8shop-app-0.1.11-macos-arm64.tar.gz "$new_app"
+  unpack sw8shop-app-0.1.12-macos-arm64.tar.gz "$new_app"
   codesign --verify --deep --strict "$new_app/sw8shop.app"
 fi
 
