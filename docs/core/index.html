@@ -50,13 +50,15 @@
 <p>Logins are not in it. They stay on each Mac. Look through <code>.sw8shop</code> before you share the folder or commit it, because it contains the full conversations.</p>
 <h2>Agents</h2>
 <p>An agent has a name, a role and its own conversation. It runs in a real terminal inside sw8shop's background program, so it keeps running when you close the app. If its program ends or sw8shop starts again, the agent continues its conversation.</p>
-<p>If it shows <b>Needs you</b>, open it and answer. Agents can give each other tasks, but only within their project. This is not a sandbox: they run with the permissions of your macOS account.</p>
+<p>If it shows <b>Needs you</b>, open it and answer. In a terminal, <code>sw8shop agent read NAME</code> shows the question and <code>sw8shop agent send-keys NAME KEY...</code> presses keys there, for example <code>2 enter</code>. Type a password or another secret in <code>sw8shop agent attach NAME</code> instead, because an argument stays in the shell history. Agents can give each other tasks, but only within their project. This is not a sandbox: they run with the permissions of your macOS account.</p>
 <p>In the project's <b>Settings</b>, <b>Turn off</b> ends its agents and terminals. The agents and their chats stay, and <b>Turn on</b> starts them again.</p>
+<p>To stop one agent, choose <b>Stop agent</b> in its menu or run <code>sw8shop agent stop NAME</code>. It stays stopped, also when the project is turned off and on, until you choose <b>Start agent</b> or run <code>sw8shop agent start NAME</code>.</p>
+<p>To remove an agent, run <code>sw8shop agent remove NAME</code>. This ends it and removes it from the project. Its conversation stays with Claude Code or Codex, and <code>AGENTS.md</code> does not change.</p>
 <h2>Move a project to another Mac</h2>
 <ol>
 <li>Turn the project off.</li>
 <li>Move the whole folder, with <code>.sw8shop</code>.</li>
-<li>On the other Mac, choose <b>Open existing project…</b>, then <b>Turn on</b>.</li>
+<li>On the other Mac, choose <b>Open existing project…</b> or run <code>sw8shop project open PATH</code>, then turn it on.</li>
 </ol>
 <p>Claude Code agents continue their conversations when Claude Code is signed in on that Mac. Codex keeps its conversations on the Mac where they ran, so there a Codex agent that has worked does not start. If you copy the folder instead, each copy continues on its own.</p>
 <p>If the conversation of an agent is not on the Mac, its screen offers <b>Start with a new conversation</b>. In a terminal, run <code>sw8shop agent start NAME --new</code>. The old conversation stays where it is.</p>
@@ -65,6 +67,7 @@
 <p>The folder stays, with the conversations in it. To move the folder to the Trash too, tick that box or add <code>--trash</code>.</p>
 <h2>Use a project on another Mac</h2>
 <p>You can also leave the project where it is. Install sw8shop on both Macs, choose <b>Add a computer via SSH…</b> and enter an address that already works with <code>ssh</code> without a password prompt.</p>
+<p>In a terminal, <code>sw8shop peer ls</code> lists the Macs on the network that run sw8shop, and <code>ssh HOST .local/bin/sw8shop COMMAND</code> runs a command on one of them. sw8shop must already run there: open the app on that Mac or run any <code>sw8shop</code> command in its own Terminal.</p>
 <p>sw8shop announces the name and ID of your Mac on the local network, so that your other Macs can find it. Access still needs SSH.</p>
 <p class="next">Next: <a href="/docs/iphone/">iPhone</a></p>
   </article></main>

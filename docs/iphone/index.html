@@ -51,6 +51,7 @@
 <li>On the Mac, turn on <b>Remote Login</b> in System Settings &gt; General &gt; Sharing. sw8shop must be installed there.</li>
 <li>In the app, choose <b>Add a Mac</b>. Pick the Mac from the list, or type its address.</li>
 <li>Enter your user name and password on that Mac, then choose <b>Connect</b>.</li>
+<li>The app shows the host key of the Mac. If it is your Mac, choose <b>Connect to this Mac</b>. The password goes out only then. On the Mac, <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> shows the same key.</li>
 </ol>
 <p>The password lets the iPhone in once. sw8shop does not keep it. After that the app logs in with its own key, which stays on the iPhone and can only reach sw8shop on that Mac.</p>
 <h2>A Mac without SSH passwords</h2>
