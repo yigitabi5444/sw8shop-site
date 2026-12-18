@@ -56,12 +56,12 @@ trap 'exit 1' HUP INT TERM
 # `mv` is a rename. A running program keeps its old file.
 mkdir -p "$bin"
 new=$(mktemp -d "$bin/.sw8shop-XXXXXX")
-unpack sw8shop-0.1.10-macos-arm64.tar.gz "$new"
+unpack sw8shop-0.1.11-macos-arm64.tar.gz "$new"
 "$new/sw8shop" --version >/dev/null
 if [ -n "$with_app" ]; then
   mkdir -p "$apps"
   new_app=$(mktemp -d "$apps/.sw8shop-XXXXXX")
-  unpack sw8shop-app-0.1.10-macos-arm64.tar.gz "$new_app"
+  unpack sw8shop-app-0.1.11-macos-arm64.tar.gz "$new_app"
   codesign --verify --deep --strict "$new_app/sw8shop.app"
 fi
 
@@ -84,7 +84,11 @@ if [ -n "$new_app" ]; then
   mv "$new_app/sw8shop.app" "$app"
 fi
 # Any command but `daemon status` and `daemon stop` starts the daemon.
-[ -z "$running" ] || "$cli" project ls >/dev/null || fail "the new daemon does not start"
+# Its error may name a manual step, and the last line carries it to the user.
+if [ -n "$running" ] && ! err=$("$cli" project ls 2>&1 >/dev/null); then
+  err=${err#sw8shop: }
+  fail "${err:-the new daemon does not start}"
+fi
 installed=1
 
 [ -z "$new_app" ] || echo "installed $app. A running window takes it when you open it again"
