@@ -3,9 +3,9 @@
 # It is a function, so that an incomplete download runs nothing.
 main() {
 set -- '' "$("$HOME/.local/bin/sw8shop" --version 2>/dev/null | cut -d' ' -f2)" 'sw8shop ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIDnk5oTNxefvj3kbvXJzz21kudSuGsTN0d8Cp/1zgpm' install
-# `sw8shop update` runs this, and bootstrap.sh makes the public installer from it. Arguments: the home of
-# sw8shop, the installed version or nothing, the built-in public keys, and `install` for the public installer
-# or `check` to only print `available <version>` or `current <version>`.
+# The daemon runs this for `sw8shop update`, and bootstrap.sh makes the public installer from it.
+# Arguments: the home of sw8shop, the installed version or nothing, the built-in public keys, and `install`
+# for the public installer or `check` to only print `available <version>` or `current <version>`.
 # For `sw8shop update`, each of these files replaces the built-in value:
 #   <home>/update/url              https://... or file:///..., the folder with the files of scripts/package.sh
 #   <home>/update/allowed_signers  a line `sw8shop ssh-ed25519 <public key>`, see ssh-keygen(1)

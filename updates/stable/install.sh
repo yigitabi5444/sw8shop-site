@@ -41,7 +41,9 @@ finish() {
     if [ -n "$new_app" ] && [ -e "$new_app/old.app" ]; then mv "$new_app/old.app" "$app"; fi
     old=$cli
     [ -x "$old" ] || old=$app/Contents/MacOS/sw8shop
-    if [ -n "$running" ] && [ -x "$old" ]; then "$old" daemon start >&2 || true; fi
+    if [ -n "$running" ] && ! { [ -x "$old" ] && "$old" project ls >/dev/null; }; then
+      why="${why:-the installation failed}, and the daemon is stopped: run any sw8shop command on this Mac, or open the app"
+    fi
   fi
   rm -rf ${new:+"$new"} ${new_app:+"$new_app"}
   [ "$code" = 0 ] || echo "sw8shop: ${why:-the installation failed}" >&2
@@ -54,12 +56,12 @@ trap 'exit 1' HUP INT TERM
 # `mv` is a rename. A running program keeps its old file.
 mkdir -p "$bin"
 new=$(mktemp -d "$bin/.sw8shop-XXXXXX")
-unpack sw8shop-0.1.9-macos-arm64.tar.gz "$new"
+unpack sw8shop-0.1.10-macos-arm64.tar.gz "$new"
 "$new/sw8shop" --version >/dev/null
 if [ -n "$with_app" ]; then
   mkdir -p "$apps"
   new_app=$(mktemp -d "$apps/.sw8shop-XXXXXX")
-  unpack sw8shop-app-0.1.9-macos-arm64.tar.gz "$new_app"
+  unpack sw8shop-app-0.1.10-macos-arm64.tar.gz "$new_app"
   codesign --verify --deep --strict "$new_app/sw8shop.app"
 fi
 
@@ -67,6 +69,11 @@ fi
 old=$cli
 [ -x "$old" ] || old=$new/sw8shop
 if "$old" daemon status >/dev/null 2>&1; then running=1; fi
+# No command starts the daemon over SSH or from a terminal of sw8shop, so it would stay stopped. The daemon
+# installs by itself with `sw8shop update`.
+if [ -n "$running" ] && [ -n "${SSH_CONNECTION-}${SW8SHOP_TERMINAL-}" ]; then
+  fail "over SSH or in a terminal of sw8shop, update with: sw8shop update"
+fi
 
 [ ! -e "$cli" ] || cp -p "$cli" "$new/old"
 swapping=1
@@ -76,7 +83,8 @@ if [ -n "$new_app" ]; then
   [ ! -e "$app" ] || mv "$app" "$new_app/old.app"
   mv "$new_app/sw8shop.app" "$app"
 fi
-[ -z "$running" ] || "$cli" daemon start >/dev/null || fail "the new daemon does not start"
+# Any command but `daemon status` and `daemon stop` starts the daemon.
+[ -z "$running" ] || "$cli" project ls >/dev/null || fail "the new daemon does not start"
 installed=1
 
 [ -z "$new_app" ] || echo "installed $app. A running window takes it when you open it again"
