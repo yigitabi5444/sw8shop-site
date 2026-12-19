@@ -1,1 +1,1 @@
-{"version":"0.1.12","target":"macos-arm64","commit":"edb6b123beb6"}
+{"version":"0.1.13","commit":"44f3845cf5df","addons":["claude","codex","files","notes","secrets","ssh"]}
