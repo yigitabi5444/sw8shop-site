@@ -1,1 +1,1 @@
-{"addons":[]}
+{"addons":[{"id":"files","plans":false,"digest":"166a2ee847c1d46b0868b5fe09e76c92a568ec81a012f4dc748ea9b932b0b380","name":"Files","description":"Lets the user browse the project's folders and preview its files","version":"0.1.8","target":"macos-arm64"}]}

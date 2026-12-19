@@ -1,1 +1,1 @@
-{"addons":[]}
+{"addons":[{"id":"notes","plans":false,"digest":"5bde931e5f11e3b1ab975c88a0c8ac022d32621742f416d5260f449cabbd47af","name":"Notes","description":"Lets the user read and edit the Markdown notes in the project's notes folder","version":"0.1.8","target":"macos-arm64"}]}
