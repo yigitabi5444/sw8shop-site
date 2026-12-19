@@ -1,1 +1,1 @@
-{"addons":[]}
+{"addons":[{"id":"ssh","version":"0.1.5","target":"macos-arm64","digest":"05eb0116031e30bd67ecfa2b31f31bd2229a3a96290e66f78d8eac47700a053d","name":"SSH store","description":"Keeps the addresses of the project's remote machines","plans":false},{"id":"ssh","version":"0.1.5","target":"windows-x64","digest":"443f7fe8480764a42e0759c9092b2487afd4a53733b8b02498676aff54256443","name":"SSH store","description":"Keeps the addresses of the project's remote machines","plans":false}]}
