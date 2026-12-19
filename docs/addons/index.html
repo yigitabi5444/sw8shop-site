@@ -42,7 +42,7 @@
     <li><a class="sub" href="/docs/addons/files/">Files</a></li>
     <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
-    <li><a class="sub" href="/docs/addons/ssh/">SSH store</a></li>
+    <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Addons</h1>
@@ -52,8 +52,9 @@
 <p>The <b>Addons</b> page at the bottom of the sidebar lists the official addons with <b>Install</b> or <b>Update</b>. A project's <b>Addons</b> tab offers <b>Install</b> for one that the project uses and the Mac lacks.</p>
 <pre class="terminal" tabindex="0">sw8shop addon official
 sw8shop addon download ID
-sw8shop addon update</pre>
-<p>The first lists the official addons, the second installs one and the third updates all.</p>
+sw8shop addon update
+sw8shop addon uninstall ID</pre>
+<p>The first lists the official addons, the second installs one and the third updates all. The last removes an addon from this computer once no project here uses it. The projects keep their data of it.</p>
 <h2>Official addons</h2>
 <div class="table"><table>
 <thead><tr><th scope="col">Addon</th><th scope="col">What it does</th></tr></thead>
@@ -62,7 +63,7 @@ sw8shop addon update</pre>
 <tr><td><a href="/docs/addons/files/">Files</a></td><td>Shows the project's folders and files.</td></tr>
 <tr><td><a href="/docs/addons/notes/">Notes</a></td><td>Reads and edits the project's Markdown notes.</td></tr>
 <tr><td><a href="/docs/addons/secrets/">Secret store</a></td><td>Keeps the project's secrets encrypted and gives one to an agent's command when you allow it.</td></tr>
-<tr><td><a href="/docs/addons/ssh/">SSH store</a></td><td>Keeps the addresses of the project's remote machines.</td></tr></tbody></table></div>
+<tr><td><a href="/docs/addons/machines/">Machine store</a></td><td>Shows the machines of this computer with their memory, CPU, GPU and disk, and which of them the project uses.</td></tr></tbody></table></div>
 <p class="next">Next: <a href="/docs/addons/claude-code/">Claude Code</a></p>
   </article></main>
 </div>

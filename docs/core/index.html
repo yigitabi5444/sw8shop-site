@@ -42,7 +42,7 @@
     <li><a class="sub" href="/docs/addons/files/">Files</a></li>
     <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
-    <li><a class="sub" href="/docs/addons/ssh/">SSH store</a></li>
+    <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Core</h1>
@@ -59,6 +59,7 @@
 <p>In the project's <b>Settings</b>, <b>Turn off</b> ends its agents and terminals. The agents and their chats stay, and <b>Turn on</b> starts them again.</p>
 <p>To stop one agent, choose <b>Stop agent</b> in its menu or run <code>sw8shop agent stop NAME</code>. It stays stopped, also when the project is turned off and on, until you choose <b>Start agent</b> or run <code>sw8shop agent start NAME</code>.</p>
 <p>To remove an agent, run <code>sw8shop agent remove NAME</code>. This ends it and removes it from the project. Its conversation stays with Claude Code or Codex, and <code>AGENTS.md</code> does not change.</p>
+<p>To rename, run <code>sw8shop agent rename AGENT NAME</code> or <code>sw8shop project rename PROJECT NAME</code>, or right-click the row in the window, long press on the phone, and choose <b>Rename…</b>. The conversations, settings and data stay, the project folder keeps its name and place, and nothing restarts. A CLI that runs keeps the old names until its next start, for example in Remote Control. The agent's head and <code>sw8shop agent ls</code> say so, and <b>Restart</b> in the head starts it with the new name.</p>
 <h2>Move a project to another Mac</h2>
 <ol>
 <li>Turn the project off.</li>
@@ -71,8 +72,9 @@
 <p>Right-click the project in the sidebar and choose <b>Delete project…</b>, or run <code>sw8shop project delete</code> in its folder. This ends everything in the project and forgets it on this Mac.</p>
 <p>The folder stays, with the conversations in it. To move the folder to the Trash too, tick that box or add <code>--trash</code>.</p>
 <h2>Use a project on another Mac</h2>
-<p>You can also leave the project where it is. Install sw8shop on both Macs, choose <b>Add a computer via SSH…</b> and enter an address that already works with <code>ssh</code> without a password prompt.</p>
+<p>You can also leave the project where it is. Install sw8shop on both Macs, choose <b>Add a remote sw8shop…</b> and enter an address that already works with <code>ssh</code> without a password prompt.</p>
 <p>In a terminal, <code>sw8shop peer ls</code> lists the Macs on the network that run sw8shop, and <code>ssh HOST .local/bin/sw8shop COMMAND</code> runs a command on one of them. sw8shop must already run there: open the app on that Mac or run any <code>sw8shop</code> command in its own Terminal.</p>
+<p><code>sw8shop machine ls</code> lists the machines that this computer reaches with <code>ssh</code>: the remote sw8shops that a window connected and the SSH hosts that you added. <a href="/docs/addons/machines/">Machine store</a> shows them in a project.</p>
 <p>sw8shop announces the name and ID of your Mac on the local network, so that your other Macs can find it. Access still needs SSH.</p>
 <p class="next">Next: <a href="/docs/iphone/">iPhone</a></p>
   </article></main>
