@@ -11,7 +11,7 @@ for (const box of document.querySelectorAll(".command")) {
       getSelection().selectAllChildren(code);
       copied = document.execCommand("copy");
     }
-    button.textContent = copied ? "Copied" : "Press Cmd+C";
+    button.textContent = copied ? "Copied" : /Mac/.test(navigator.userAgent) ? "Press Cmd+C" : "Press Ctrl+C";
     setTimeout(() => { button.textContent = "Copy"; }, 2000);
   };
   box.append(button);

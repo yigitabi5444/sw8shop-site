@@ -29,6 +29,10 @@ img { display: block; width: 100%; height: auto; }
 .top nav a:hover, .top nav [aria-current] { background: var(--frame); }
 
 .command { display: flex; align-items: center; gap: .75rem; width: fit-content; max-width: 100%; padding: .5rem .5rem .5rem 1.1rem; border-radius: var(--round); background: var(--night); color: var(--night-text); }
+.commands { display: grid; gap: .75rem; width: fit-content; max-width: 100%; }
+.commands .command { width: auto; margin: 0; }
+.commands button { margin-left: auto; }
+.command .os { flex: none; min-width: 5.2rem; color: var(--night-text); opacity: .7; font-size: 1rem; }
 .command code { min-width: 0; overflow-x: auto; white-space: nowrap; padding-block: .5rem; }
 .command button { flex: none; min-width: 5.2rem; padding: .5rem .9rem; border: 0; border-radius: 8px; background: var(--paper); color: var(--ink); font: 600 1rem/1.5 system-ui, sans-serif; cursor: pointer; }
 .command button:hover { background: #fff; }
@@ -87,4 +91,5 @@ thead th { color: var(--muted); font-size: 1rem; font-weight: 600; }
   .top nav a { padding-inline: .6rem; }
   .command { display: grid; width: 100%; padding: .75rem 1rem 1rem; }
   .command code { white-space: normal; }
+  .commands button { margin-left: 0; }
 }

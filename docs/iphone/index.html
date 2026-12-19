@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iPhone · sw8shop docs</title>
-<meta name="description" content="How the sw8shop iPhone app connects to your Mac.">
+<meta name="description" content="How the sw8shop iPhone app connects to your computers.">
 <link rel="canonical" href="https://sw8shop.com/docs/iphone/">
 <meta property="og:title" content="iPhone · sw8shop docs">
-<meta property="og:description" content="How the sw8shop iPhone app connects to your Mac.">
+<meta property="og:description" content="How the sw8shop iPhone app connects to your computers.">
 <meta property="og:site_name" content="sw8shop">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sw8shop.com/docs/iphone/">
@@ -42,22 +42,26 @@
     <li><a class="sub" href="/docs/addons/files/">Files</a></li>
     <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
+    <li><a class="sub" href="/docs/addons/ssh/">SSH store</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>iPhone</h1>
-<p>The iPhone app is a preview for testers and not in the App Store. It shows the same screens as the Mac app and does the same things, on the Macs that you add.</p>
-<h2>Add a Mac</h2>
+<p>The iPhone app is a preview for testers and not in the App Store. It shows the same screens as the desktop app and does the same things, on the computers that you add.</p>
+<h2>Add a computer</h2>
 <ol>
-<li>On the Mac, turn on <b>Remote Login</b> in System Settings &gt; General &gt; Sharing. sw8shop must be installed there.</li>
-<li>In the app, choose <b>Add a computer…</b> in the sidebar or in <b>Settings</b>. Pick the Mac from the list, or type its address.</li>
-<li>Enter your user name and password on that Mac, then choose <b>Connect</b>.</li>
-<li>The app shows the host key of the Mac. If it is your Mac, choose <b>Connect to this Mac</b>. The password goes out only then. On the Mac, <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> shows the same key.</li>
+<li>Turn on SSH on the computer, as described below. sw8shop must be installed there.</li>
+<li>In the app, choose <b>Add a computer…</b> in the sidebar or in <b>Settings</b>. Pick a Mac from the list, or type the name or address of the computer, such as <code>mypc.local</code>.</li>
+<li>Enter your user name and password on that computer, then choose <b>Connect</b>.</li>
+<li>The app shows the host key of the computer. If it is your computer, choose <b>Connect to this computer</b>. The password goes out only then. On the computer, <code>ssh-keyscan -t ed25519 localhost | ssh-keygen -lf -</code> shows the same key.</li>
 </ol>
-<p>The password lets the iPhone in once. sw8shop does not keep it. After that the app logs in with its own key, which stays on the iPhone and can only reach sw8shop on that Mac.</p>
-<h2>A Mac without SSH passwords</h2>
-<p>If the Mac takes no password over SSH, the app shows a command that ends with <code>sw8shop peer allow iPhone</code>. Copy it, paste it in Terminal on the Mac, then choose <b>Try again</b>.</p>
-<h2>A changed Mac</h2>
-<p>The app remembers the key of each Mac. If it changes, the app stops connecting. Remove the Mac in the app and add it again.</p>
+<p>The password lets the iPhone in once. sw8shop does not keep it. After that the app logs in with its own key, which stays on the iPhone and can only reach sw8shop on that computer.</p>
+<h2>Turn on SSH</h2>
+<p>On a Mac, turn on <b>Remote Login</b> in System Settings &gt; General &gt; Sharing.</p>
+<p>On Windows, add <b>OpenSSH Server</b> in Settings &gt; System &gt; Optional features. Then open <b>Services</b>, set <b>OpenSSH SSH Server</b> to <b>Automatic</b> and start it. A Windows PC is not in the app's list, so type its name.</p>
+<h2>A computer without SSH passwords</h2>
+<p>If the computer takes no password over SSH, the app shows a command that starts with <code>sw8shop peer allow iPhone</code>. Copy it, paste it in a terminal on that computer, then choose <b>Try again</b>. On Windows, an administrator account needs a terminal that runs as administrator.</p>
+<h2>A changed computer</h2>
+<p>The app remembers the key of each computer. If it changes, the app stops connecting. Remove the computer in the app and add it again.</p>
 <p class="next">Next: <a href="/docs/addons/">Addons</a></p>
   </article></main>
 </div>
