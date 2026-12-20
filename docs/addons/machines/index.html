@@ -48,13 +48,13 @@
 <h1>Machine store</h1>
 <p>A machine is this computer, a remote sw8shop or an SSH host. This addon adds a <b>Machine store</b> tab to the project. It shows the machines of this computer with their memory, CPU, GPU and disk, and which of them the project uses.</p>
 <h2>The machines of a computer</h2>
-<p>sw8shop keeps one list of machines for the whole computer, so a machine that you add once shows in every project. A remote sw8shop joins the list when the window connects to it. Add an SSH host in the tab, or in a terminal:</p>
+<p>sw8shop keeps one list of machines for the whole computer, so a machine that you add once shows in every project. A remote sw8shop joins the list when you pair with it, as described in <a href="/docs/core/">Core</a>. Add an SSH host in the tab, or in a terminal:</p>
 <pre class="terminal" tabindex="0">sw8shop machine ls
 sw8shop machine add TARGET [NAME]
 sw8shop machine rename TARGET [NAME]
 sw8shop machine remove TARGET</pre>
 <p><code>TARGET</code> is what you give <code>ssh</code>: an alias of your SSH settings or <code>user@host</code>. Set up the login and the host key on this computer, outside sw8shop. Adding a machine that is already in the list changes nothing, and <code>rename</code> without a <code>NAME</code> clears the name.</p>
-<p>In the tab, <b>Rename</b> changes the name and <b>Remove</b> takes a machine out after you confirm. It then goes from every project of this computer, and a remote sw8shop also from the sidebar. Added again, it is a new machine, on only in the project that adds it.</p>
+<p>In the tab, <b>Rename</b> changes the name and <b>Remove</b> takes a machine out after you confirm. It then goes from every project of this computer. A remote sw8shop also goes from the sidebar and loses this computer's key. Added again, it is a new machine, on only in the project that adds it.</p>
 <h2>Memory, CPU, GPU and disk</h2>
 <p>The tab reads the values when it opens and when you choose <b>Refresh</b>, never in the background. It reads this computer directly and every other machine through your own <code>ssh</code>, without prompts, and shows a connection or login failure beside the machine. GPU values on Linux come only from NVIDIA cards. Linux is not tested.</p>
 <h2>Machines of a project</h2>
@@ -65,7 +65,7 @@ sw8shop addon run machines values [TARGET]</pre>
 <p>A machine that an agent adds is on for its project and off for the others. <code>values</code> without a <code>TARGET</code> reads this computer.</p>
 <p>The project keeps only the IDs of its machines, no address or login. Moved to another computer, a project keeps its remote sw8shops on, and its SSH hosts start off there.</p>
 <h2>From SSH store</h2>
-<p>Machine store replaces SSH store. In a project that used SSH store, run <code>sw8shop addon remove ssh</code> and <code>sw8shop addon add machines</code>, then add its addresses again.</p>
+<p>Machine store replaces SSH store. In a project that used SSH store, run <code>sw8shop addon remove ssh</code> and <code>sw8shop addon add machines</code>. On its first run there, Machine store takes the addresses of SSH store, each one on for that project.</p>
   </article></main>
 </div>
 <footer><div class="wrap">sw8shop</div></footer>
