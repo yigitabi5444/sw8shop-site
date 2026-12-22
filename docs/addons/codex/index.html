@@ -51,15 +51,26 @@
 <h1>Codex</h1>
 <p>This addon runs Codex agents. It also plans new projects from your prompt.</p>
 <p>Codex must be installed and signed in on the Mac that runs the agents. To check the login, choose <b>Addons</b> at the bottom of the sidebar, select the Mac and open <b>Codex account</b>.</p>
+<h2>Calls</h2>
+<p>You can call every Codex agent and talk with it, in the window and on the phone. Choose <b>Call</b> at the top of the agent's chat, and <b>Hang up</b> to end the call. The agent works on during the call, and its chat shows what you asked it by voice.</p>
+<ul>
+<li>A call uses your ChatGPT login and counts toward its usage limit. It needs no API key.</li>
+<li>The sound goes straight between your device and OpenAI, not through sw8shop.</li>
+<li>Answer approvals and questions in sw8shop, not by voice.</li>
+<li>There is one call at a time. A new call ends the old one, also on another device.</li>
+<li>A call lasts 2 hours at most. It ends when you hang up, close the window, or stop or restart the agent, and after 60 seconds without a connection.</li>
+</ul>
+<p>In a terminal, <code>sw8shop agent hang-up NAME</code> ends a call. You cannot start one there.</p>
 <h2>Codex's shared server</h2>
 <p>Codex agents run on the shared Codex server of the Mac, the one that Remote Control uses. If it does not run, sw8shop starts it as Codex does, and never stops it. If you turned <code>daemon_auto_start</code> off in Codex, start the server yourself.</p>
 <h2>Remote Control</h2>
 <p>To turn on Remote Control, open Codex in a terminal with <code>codex</code>, type <code>/rc</code> and choose <b>Enable</b>. <b>Disable</b> in the same menu turns it off. Codex keeps your choice for its shared server, also after a restart. Remote Control needs a ChatGPT login, not an API key. To add a new device, choose <b>Add device</b> in <code>/rc</code> and type the code that Codex shows on that device.</p>
 <p>sw8shop has no switch for it, because Remote Control belongs to the shared server. Every Codex conversation on the computer runs there: the agents of every project and your own Codex sessions. A switch in sw8shop would change it for all of them. When sw8shop starts the server, the server keeps your setting.</p>
 <p>Do not turn it off with <code>codex remote-control stop</code>. That stops the whole shared server, and every Codex agent with it.</p>
-<h2>Questions and conversations</h2>
+<h2>Questions, updates and conversations</h2>
 <p>A question from Codex, such as an approval or a choice, also appears in the agent's chat. The first answer counts, from the terminal or from the window.</p>
 <p>When Codex's sandbox refuses a command, such as a commit or a <code>sw8shop</code> command, Codex asks by itself to run it outside the sandbox. With <b>Approve for me</b> its reviewer decides. With <b>Ask me</b> or <b>Read only</b> you decide.</p>
+<p>sw8shop updates a Codex that you installed with npm or with Codex's own installer. For Homebrew, bun, pnpm and vp it shows the command. If you turned Codex's own update check off, sw8shop does not look for a newer version.</p>
 <p>The conversation of each Codex agent is in the project folder. When you move the project to another computer, the agent continues there once Codex is signed in.</p>
 <p class="next">Next: <a href="/docs/addons/antigravity/">Antigravity</a></p>
   </article></main>

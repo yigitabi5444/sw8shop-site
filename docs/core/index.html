@@ -64,6 +64,10 @@
 <p>To stop one agent, choose <b>Stop agent</b> in its menu or run <code>sw8shop agent stop NAME</code>. It stays stopped, also when the project is turned off and on, until you choose <b>Start agent</b> or run <code>sw8shop agent start NAME</code>.</p>
 <p>To remove an agent, run <code>sw8shop agent remove NAME</code>. This ends it and removes it from the project. Its conversation stays, and <code>AGENTS.md</code> does not change.</p>
 <p>To rename, run <code>sw8shop agent rename AGENT NAME</code> or <code>sw8shop project rename PROJECT NAME</code>, or right-click the row in the window, long press on the phone, and choose <b>Rename…</b>. The conversations, settings and data stay, the project folder keeps its name and place, and nothing restarts. A CLI that runs keeps the old names until its next start, for example in Remote Control. The agent's head and <code>sw8shop agent ls</code> say so, and <b>Restart</b> in the head starts it with the new name.</p>
+<h2>Update Claude Code, Codex and Antigravity</h2>
+<p>When a newer version of an agent's CLI is out, the sidebar shows a row such as <b>Update Codex</b> in the group of the computer. Click it to install the new version. The agents of that CLI then restart in their conversations.</p>
+<p>If some of them work, sw8shop names them first. Choose <b>Update when they are idle</b>, or <b>Update now</b> to stop their turns. If sw8shop cannot update an install itself, for example one from Homebrew, the row shows the command to run.</p>
+<p>In a terminal, <code>sw8shop agent update-cli</code> shows the versions, and <code>sw8shop agent update-cli codex</code> updates Codex. While its agents work, this changes nothing and names them. Then add <code>--when-idle</code> or <code>--now</code>.</p>
 <h2>Move a project to another Mac</h2>
 <ol>
 <li>Turn the project off.</li>
