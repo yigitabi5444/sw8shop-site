@@ -1,4 +1,4 @@
-52e93044bb9bd956ad45593814e0ae7b4a4b3ba5b43d30cad811ab87c8e3f4fb  addons.json
+995d8132d4d99e35bdffa2fa7c38332d0992143c040525fc6c9f75401fab2aa0  addons.json
 844b309ed2487f06b4de0c909997361bf4a2ccc13e03f81e0b433248a43bc4fd  sw8shop-addon-claude-0.1.10-macos-arm64.tar.gz
 9cf671da43396c809b52d9fa62abc1e90d566d313111e61ac6e953fa73f0f76e  sw8shop-addon-claude-0.1.11-macos-arm64.tar.gz
 0ee424528d1718fc91f3f53142a244cffc959d354f0314f1b519dadbc1323b3a  sw8shop-addon-claude-0.1.12-macos-arm64.tar.gz
@@ -15,5 +15,7 @@ dfc9967ca71202fb49be08143530086533b0361ca309a507a2da6159020f86f1  sw8shop-addon-
 12dc0a0a1dfaa8d07da36d434337e144fff75bf1c27195c02314f7789307069a  sw8shop-addon-claude-0.1.17-windows-x64.tar.gz
 f1dbbae719a78f87848e669b2cf827d5a593298d754b751f7df8e1b63bc98e8c  sw8shop-addon-claude-0.1.18-macos-arm64.tar.gz
 ab35a8d9a3098bd4c790c599f8737e67b21ad9c1e6f31b1446a18a5c40dc9194  sw8shop-addon-claude-0.1.18-windows-x64.tar.gz
+4b0e270006a04afbd1b77734c7a810182cc266098a4ad140774cef16c96bf569  sw8shop-addon-claude-0.1.19-macos-arm64.tar.gz
+a995088c27d836def4501d4b59b175a0aecf87e320ca0bb9318389919d0b42c1  sw8shop-addon-claude-0.1.19-windows-x64.tar.gz
 0ea8414a9449e698002cd89998fb2fa3df8d0ca0aa0fda9f80330c45d949b974  sw8shop-addon-claude-0.1.8-macos-arm64.tar.gz
 d4818806e4bc8240e741c4351e8200c7a89703d4c24c2c184511ecaadba2acc9  sw8shop-addon-claude-0.1.9-macos-arm64.tar.gz
