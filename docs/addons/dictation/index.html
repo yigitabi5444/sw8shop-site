@@ -63,6 +63,18 @@
 <p>If a recording fails, choose <b>Try again</b> or <b>Discard</b>.</p>
 <h2>Privacy</h2>
 <p>The model runs on the computer of the agent. Recordings and texts go to no outside service. A recording is deleted once its text is there. One that failed, or in which nobody speaks, stays until you choose <b>Discard</b>.</p>
+<h2>Calls</h2>
+<p>With Dictation in the project, you can also call the agents that have no voice of their own, such as Claude Code agents. Codex agents have <a href="/docs/addons/codex/">their own</a>.</p>
+<p>You talk with the agent itself, in its conversation. What you say is a message in its chat, and it speaks its answer sentence by sentence. Talk over it and it stops.</p>
+<p>Calls need a second download on the setup page, the voice, 1.1 GB. There you also choose the <b>Voice for calls</b>, Ximena or Rodrigo. The voice uses about 1.5 GB of memory during a call. On Windows, a fast call needs a graphics chip.</p>
+<p>The speech model, the voice and the detection of the end of your speech all run on the computer of the agent. Nothing goes to an outside service.</p>
+<p>The sound goes straight between your device and that computer when it can. If it cannot, it goes through the SSH connection that sw8shop already has. It can then come a little later, and stutter in a weak network. You need no VPN, but one such as Tailscale can give better sound outside your own network. <code>sw8shop daemon firewall</code> shows if the firewall of the computer lets the sound in directly.</p>
+<h2>Models</h2>
+<ul>
+<li>Speech: Whisper large-v3, Apache-2.0. The file for Windows comes from whisper.cpp, MIT.</li>
+<li>Voice: ZONOS3-Mini by Zyphra, Apache-2.0.</li>
+<li>End of speech: Smart Turn by Pipecat, BSD-2-Clause.</li>
+</ul>
 <h2>Speed and memory</h2>
 <p>These times were measured with the model already in memory:</p>
 <div class="table"><table>
@@ -79,7 +91,7 @@ sw8shop agent dictate NAME --retry ID
 sw8shop agent dictate NAME --discard ID</pre>
 <p>The file is a WAV with 16 kHz, mono and 16 bits. <code>sw8shop agent chat NAME --json</code> shows the message box and the recordings that wait or failed.</p>
 <h2>Remove</h2>
-<p><code>sw8shop addon uninstall dictation</code> also deletes the model.</p>
+<p><code>sw8shop addon uninstall dictation</code> also deletes the models.</p>
   </article></main>
 </div>
 <footer><div class="wrap">sw8shop</div></footer>

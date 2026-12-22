@@ -49,7 +49,7 @@
   </ul></nav>
   <main id="main"><article>
 <h1>Machine store</h1>
-<p>A machine is this computer, a remote sw8shop or an SSH host. This addon adds a <b>Machine store</b> tab to the project. It shows the machines of this computer with their memory, CPU, GPU and disk, and which of them the project uses.</p>
+<p>A machine is this computer, a remote sw8shop or an SSH host. This addon adds a <b>Machine store</b> tab to the page of the computer and to each project that uses it. It shows the machines of the computer with their memory, CPU, GPU and disk. In a project it also shows which of them the project uses.</p>
 <h2>The machines of a computer</h2>
 <p>sw8shop keeps one list of machines for the whole computer, so a machine that you add once shows in every project. A remote sw8shop joins the list when you pair with it, as described in <a href="/docs/core/">Core</a>. Add an SSH host in the tab, or in a terminal:</p>
 <pre class="terminal" tabindex="0">sw8shop machine ls
@@ -65,6 +65,7 @@ sw8shop machine remove TARGET</pre>
 <pre class="terminal" tabindex="0">sw8shop addon run machines list
 sw8shop addon run machines add TARGET [NAME]
 sw8shop addon run machines values [TARGET]</pre>
+<p>Without a project, <code>sw8shop addon run --computer machines values</code> reads the values of this computer.</p>
 <p>A machine that an agent adds is on for its project and off for the others. <code>values</code> without a <code>TARGET</code> reads this computer.</p>
 <p>The project keeps only the IDs of its machines, no address or login. Moved to another computer, a project keeps its remote sw8shops on, and its SSH hosts start off there.</p>
 <h2>From SSH store</h2>

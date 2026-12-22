@@ -67,7 +67,7 @@
 <tr><td>App</td><td><code>%USERPROFILE%\.local\bin\sw8-app.exe</code>, in the Start menu as <b>sw8shop</b></td></tr>
 <tr><td>Data</td><td><code>%USERPROFILE%\.sw8shop</code></td></tr></tbody></table></div>
 <p>The Windows folder also gets Microsoft's console for the terminals (<code>conpty.dll</code>, <code>OpenConsole.exe</code> and its license) and <code>sw8shop-uninstall.ps1</code>.</p>
-<p>It installs no addons. Install them in the app on the <b>Addons</b> page, or see <a href="/docs/addons/">Addons</a>. Claude Code, Codex and Antigravity themselves are not included.</p>
+<p>It installs no addons. Install them in the app in the computer's <b>Addons</b> tab, or see <a href="/docs/addons/">Addons</a>. Claude Code, Codex and Antigravity themselves are not included.</p>
 <h2>What the script does</h2>
 <ol>
 <li>Downloads the release for your system from <code>sw8shop.com</code>.</li>
@@ -77,11 +77,11 @@
 </ol>
 <p>It installs for your user only and needs no administrator rights. On macOS it does not change your shell profile. The app is not notarized by Apple, and the Windows programs are not signed. Windows SmartScreen does not ask, but Smart App Control, if it is on, can block them. You can read <a href="/install">the macOS script</a> or <a href="/install.ps1">the Windows script</a> first.</p>
 <h2>Update</h2>
-<p>In the app, open <b>Settings</b>, choose the computer, then <b>Check for updates</b> and <b>Install</b>. Or run:</p>
+<p>In the app, click the computer in the sidebar, open <b>Settings</b>, then choose <b>Check for updates</b> and <b>Install</b>. Or run:</p>
 <pre class="terminal" tabindex="0">sw8shop update</pre>
 <p>An update installs the newest release of the command line tool and the app, then the newest version of each official addon that you installed, before the agents start again.</p>
 <p>A new release stops all agents and terminals. The new version starts the agents again, each in its conversation. Plain terminals end. An open window uses the new version when you open it again.</p>
-<p>Addons can get a new version without a new release. <b>Update</b> on the <b>Addons</b> page or <code>sw8shop addon update</code> installs it and stops nothing. A running agent uses the new version from its next start. Until then the window and <code>sw8shop agent ls</code> show the version that it waits for.</p>
+<p>Addons can get a new version without a new release. <b>Update</b> in the computer's <b>Addons</b> tab or <code>sw8shop addon update</code> installs it and stops nothing. A running agent uses the new version from its next start. Until then the window and <code>sw8shop agent ls</code> show the version that it waits for.</p>
 <p>With <b>Install updates automatically</b> or <code>sw8shop update --auto on</code>, a computer checks when sw8shop starts and once a day. It installs only when its agents are idle and no terminal, project setup chat or addon page is open there.</p>
 <h2>Update from 0.1.12 or older</h2>
 <p>These versions cannot update to a newer one by themselves. Run the install command above once. Later versions update themselves.</p>
