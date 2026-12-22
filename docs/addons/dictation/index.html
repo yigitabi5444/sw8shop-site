@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictation · sw8shop docs</title>
+<meta name="description" content="The official Dictation addon for sw8shop.">
+<link rel="canonical" href="https://sw8shop.com/docs/addons/dictation/">
+<meta property="og:title" content="Dictation · sw8shop docs">
+<meta property="og:description" content="The official Dictation addon for sw8shop.">
+<meta property="og:site_name" content="sw8shop">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sw8shop.com/docs/addons/dictation/">
+<meta property="og:image" content="https://sw8shop.com/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="sw8shop. Your project folder keeps its agents.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7eedd">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/tektur-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="logo" href="/" aria-label="sw8shop home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 371 63" role="img" aria-label="sw8shop">
+  <path fill="currentColor" fill-rule="evenodd" d="M7 47V5l16 10V5l16 10V5l18 11v31zM11 20h12v10h-12zM26 20h12v10h-12zM41 20h12v10h-12zM11 33h12v10h-12zM26 33h12v10h-12zM41 33h12v10h-12zM3 51h58v8h-58zM14.5 23.5h2.5v4h-2.5zM19 23.5h2.5v4h-2.5zM28.5 23.5h2.5v4h-2.5zM33 23.5h2.5v4h-2.5zM42.5 23.5h2.5v4h-2.5zM47 23.5h2.5v4h-2.5zM14.5 36.5h2.5v4h-2.5zM19 36.5h2.5v4h-2.5zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5zM42.5 36.5h2.5v4h-2.5zM47 36.5h2.5v4h-2.5z"/><path fill="#e8743b" fill-rule="evenodd" d="M26 33h12v10h-12zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5z"/>
+  <g transform="translate(74 59) scale(0.0657)"><g transform="scale(1 -1)" fill="currentColor"><path transform="translate(0 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(592 0)" d="M117 0 30 560H173L233 120H270L348 506H492L570 120H607L667 560H810L723 0H495L420 360L345 0Z"/><path transform="translate(1432 0)" d="M208 413H454V584H208ZM192 116H476V309H192ZM146 0 38 108V298L123 366L58 417V592L166 700H496L604 592V417L539 366L624 298V108L516 0Z"/><path transform="translate(2094 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(2686 0)" d="M52 0V700H194V560H458L568 450V0H426V440H194V0Z"/><path transform="translate(3306 0)" d="M45 106V454L151 560H449L555 454V106L449 0H151ZM187 116H413V444H187Z"/><path transform="translate(3906 0)" d="M52 -140V560H461L575 446V114L461 0H194V-140ZM433 440H194V120H433Z"/></g></g>
+</svg></a>
+  <nav aria-label="Main"><a href="/docs/" aria-current="true">Docs</a> <a href="/docs/install/">Install</a></nav>
+</header>
+<div class="docs wrap">
+  <nav aria-label="Docs"><ul>
+    <li><a href="/docs/">Getting started</a></li>
+    <li><a href="/docs/install/">Installation</a></li>
+    <li><a href="/docs/core/">Core</a></li>
+    <li><a href="/docs/iphone/">iPhone</a></li>
+    <li><a href="/docs/addons/">Addons</a></li>
+    <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
+    <li><a class="sub" href="/docs/addons/codex/">Codex</a></li>
+    <li><a class="sub" href="/docs/addons/antigravity/">Antigravity</a></li>
+    <li><a class="sub" href="/docs/addons/files/">Files</a></li>
+    <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
+    <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
+    <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
+    <li><a class="sub" href="/docs/addons/dictation/" aria-current="page">Dictation</a></li>
+  </ul></nav>
+  <main id="main"><article>
+<h1>Dictation</h1>
+<p>With this addon you speak a message to an agent instead of typing it. It works in the window and on the phone, for agents with a chat, also on a remote sw8shop. The computer of the agent does the work. A Mac needs macOS 15 or later for it.</p>
+<h2>Set up</h2>
+<ol>
+<li>Add Dictation to the project.</li>
+<li>Press the microphone, <b>Dictate</b>, in an agent's message box and choose <b>Set up…</b>.</li>
+<li>Choose <b>Download</b>. This gets the speech model, Whisper large-v3, from Hugging Face: 1.6 GB on a Mac, 1.1 GB on Windows. The download goes on when you close the page.</li>
+<li>Press <b>Dictate</b> again. The system asks once if sw8shop may use the microphone.</li>
+</ol>
+<h2>Dictate a message</h2>
+<p>Press <b>Dictate</b>, speak, and choose <b>Send recording</b>, or <b>Cancel</b> to drop it. The text arrives at the end of the message box, on every device that shows this agent. Nothing goes to the agent until you send the message.</p>
+<p>A recording can last 6 minutes. You can start the next one while the last one still becomes text, and the texts arrive in the order in which you sent the recordings. Dictation finds the language itself. To write names and terms right, it takes them from the last 20 messages of the agent's chat, on the agent's computer. It was tested with English and with Turkish that has English words in it.</p>
+<p>If a recording fails, choose <b>Try again</b> or <b>Discard</b>.</p>
+<h2>Privacy</h2>
+<p>The model runs on the computer of the agent. Recordings and texts go to no outside service. A recording is deleted once its text is there. One that failed, or in which nobody speaks, stays until you choose <b>Discard</b>.</p>
+<h2>Speed and memory</h2>
+<p>These times were measured with the model already in memory:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Speech</th><th scope="col">Mac with M4</th><th scope="col">Windows laptop with RTX 4060</th></tr></thead>
+<tbody><tr><td>3 seconds</td><td>1.2 seconds</td><td>0.4 seconds</td></tr>
+<tr><td>9 seconds</td><td>1.5 seconds</td><td>0.6 seconds</td></tr>
+<tr><td>29 seconds</td><td>2.7 seconds</td><td>1.4 seconds</td></tr>
+<tr><td>3 minutes</td><td>about 18 seconds</td><td>9.3 seconds</td></tr></tbody></table></div>
+<p>On Windows, Dictation uses the graphics chip. The weaker chip of the same laptop needed 4.7 seconds for 29 seconds of speech. Without a usable chip, expect about 14 seconds for each 30 seconds of speech.</p>
+<p>The model uses about 2.1 GB of memory on a Mac, 2.7 GB at most, and about 2 GB of graphics memory on Windows. It leaves the memory 30 seconds after the last use. To change that, up to 1 hour, set <b>Keep the model in memory for</b> on the setup page.</p>
+<h2>In a terminal</h2>
+<pre class="terminal" tabindex="0">sw8shop agent dictate NAME FILE.wav
+sw8shop agent dictate NAME --retry ID
+sw8shop agent dictate NAME --discard ID</pre>
+<p>The file is a WAV with 16 kHz, mono and 16 bits. <code>sw8shop agent chat NAME --json</code> shows the message box and the recordings that wait or failed.</p>
+<h2>Remove</h2>
+<p><code>sw8shop addon uninstall dictation</code> also deletes the model.</p>
+  </article></main>
+</div>
+<footer><div class="wrap">sw8shop</div></footer>
+<script src="/site.js"></script>
+</body>
+</html>
