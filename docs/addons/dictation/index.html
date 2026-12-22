@@ -62,12 +62,12 @@
 <p>A recording can last 6 minutes. You can start the next one while the last one still becomes text, and the texts arrive in the order in which you sent the recordings. Dictation finds the language itself. To write names and terms right, it takes them from the last 20 messages of the agent's chat, on the agent's computer. It was tested with English and with Turkish that has English words in it.</p>
 <p>If a recording fails, choose <b>Try again</b> or <b>Discard</b>.</p>
 <h2>Privacy</h2>
-<p>The model runs on the computer of the agent. Recordings and texts go to no outside service. A recording is deleted once its text is there. One that failed, or in which nobody speaks, stays until you choose <b>Discard</b>.</p>
+<p>The model runs on the computer of the agent. The sound goes only between your own devices. The text that you send is a message to the agent, so it goes to the company of the agent, such as Anthropic for Claude Code. A recording is deleted once its text is there. One that failed, or in which nobody speaks, stays until you choose <b>Discard</b>.</p>
 <h2>Calls</h2>
 <p>With Dictation in the project, you can also call the agents that have no voice of their own, such as Claude Code agents. Codex agents have <a href="/docs/addons/codex/">their own</a>.</p>
 <p>You talk with the agent itself, in its conversation. What you say is a message in its chat, and it speaks its answer sentence by sentence. Talk over it and it stops.</p>
 <p>Calls need a second download on the setup page, the voice, 1.1 GB. There you also choose the <b>Voice for calls</b>, Ximena or Rodrigo. The voice uses about 1.5 GB of memory during a call. On Windows, a fast call needs a graphics chip.</p>
-<p>The speech model, the voice and the detection of the end of your speech all run on the computer of the agent. Nothing goes to an outside service.</p>
+<p>The speech model, the voice and the detection of the end of your speech all run on the computer of the agent. The sound goes to no outside service. What you say goes to the agent as text, and so to its company. See <a href="/privacy/">Privacy</a>.</p>
 <p>The sound goes straight between your device and that computer when it can. If it cannot, it goes through the SSH connection that sw8shop already has. It can then come a little later, and stutter in a weak network. You need no VPN, but one such as Tailscale can give better sound outside your own network. <code>sw8shop daemon firewall</code> shows if the firewall of the computer lets the sound in directly.</p>
 <h2>Models</h2>
 <ul>
