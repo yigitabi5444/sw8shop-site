@@ -42,7 +42,7 @@
 <li><b>Codex:</b> OpenAI (<a href="https://openai.com/policies/privacy-policy/">privacy policy</a>)</li>
 <li><b>Antigravity:</b> Google (<a href="https://policies.google.com/privacy">privacy policy</a>)</li>
 </ul>
-<p>With your message goes what the agent needs for its answer: the conversation so far, and the files, commands and results that the agent works with. If you set another provider in the agent's program, it goes to that provider.</p>
+<p>With your message goes what the agent needs for its answer: the conversation so far, files that you attach, and the files, commands and results that the agent works with. If you set another provider in the agent's program, it goes to that provider.</p>
 <p>That company uses and keeps the data under its own policy and your settings there. sw8shop cannot change or delete what it has.</p>
 
 <h2>Your voice</h2>
@@ -63,11 +63,12 @@
 </ul>
 <p>The addresses, the names and the settings stay until you delete the app, also after you forget a computer in it. The app does not store your chats or files. It reads them from your computer. The list and the settings can be in your iPhone's backup.</p>
 <p>The app asks for the <b>microphone</b> for dictation and calls, for the <b>local network</b> to find and reach your computers, and for <b>notifications</b> to tell you when an agent needs you.</p>
+<p>The app gets only the photos and files that you choose. A photo can contain the place where you took it. iOS shows this when you choose the photo, and you can turn it off there. When you save a picture from a chat, the app asks to <b>add to your photos</b>. With that it can only add pictures, not see yours.</p>
 <p>If you test the app with TestFlight, Apple gives the developer crash reports and the feedback that you send. They are used only to repair and improve the app.</p>
 
 <h2>What your computer keeps</h2>
 <ul>
-<li><b>The project folder:</b> your files, and in its hidden folder <code>.sw8shop</code> the agents' settings and conversations, notes and the encrypted secrets.</li>
+<li><b>The project folder:</b> your files, and in its hidden folder <code>.sw8shop</code> the agents' settings and conversations, notes, the encrypted secrets, and copies of the files that you send from your phone or another computer.</li>
 <li><b>The hidden folder <code>.sw8shop</code> in your home folder:</b> the list of projects and computers, messages that you have not sent, waiting notifications, recordings that are not text yet, addons, voice models and logs.</li>
 <li><b>The hidden folder <code>.ssh</code> in your home folder:</b> the keys of the phones and computers that you let in.</li>
 <li><b>The agents' own programs</b> keep their logins and data in their own folders. Codex, for example, keeps a list with the title and first message of each conversation in <code>.codex</code>.</li>
@@ -77,7 +78,7 @@
 <h2>Other connections</h2>
 <p>These requests carry no name and nothing from your projects. As with every download, the other side sees your IP address and which file you ask for.</p>
 <ul>
-<li><b>sw8shop.com</b> for updates and official addons: when you ask for them, and once a day if automatic updates are on. This website is hosted by GitHub (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>). It sets no cookies.</li>
+<li><b>sw8shop.com</b> for updates and official addons: when you ask for them, and by itself when sw8shop starts and once a day, to see if there is a new version. You cannot turn this off. It installs nothing without your click, unless you turn on automatic updates. This website is hosted by GitHub (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>). It sets no cookies.</li>
 <li><b>Anthropic, npm, Homebrew, GitHub or Google</b> to see if a newer version of an agent's program is out.</li>
 <li><b>Hugging Face</b> for the voice models, only when you press the download button.</li>
 </ul>
@@ -86,7 +87,7 @@
 <h2>Delete everything</h2>
 <ol>
 <li><b>Computers:</b> in sw8shop, remove the other computers that you added. Both sides then forget each other's keys.</li>
-<li><b>iPhone:</b> forget your computers in the app, then delete the app. Delete its calls in Recents too. The app's SSH key can stay in the iPhone's Keychain, where no other app can read it. It opens nothing after the next step.</li>
+<li><b>iPhone:</b> forget your computers in the app, then delete the app. Delete its calls in Recents too. The app's SSH key can stay in the iPhone's Keychain, where no other app can read it. A new install replaces it, and it opens nothing after the next step.</li>
 <li><b>The phone's key on each computer:</b> delete the line with <code>sw8shop:</code> and the name of your phone in <code>.ssh/authorized_keys</code>. If you are an administrator on Windows, it is in <code>%ProgramData%\ssh\administrators_authorized_keys</code>.</li>
 <li><b>sw8shop:</b> <a href="/docs/install/">uninstall it</a>, then delete the folder <code>.sw8shop</code> in your home folder. This also deletes the voice models. On a Mac, also delete <code>~/Library/WebKit/sw8shop</code> and <code>~/Library/Caches/sw8shop</code>, where the window keeps its web data.</li>
 <li><b>Projects:</b> delete the folder <code>.sw8shop</code> in each project folder. This deletes the agents' conversations there.</li>

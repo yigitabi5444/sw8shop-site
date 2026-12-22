@@ -58,6 +58,8 @@
 <li>The app shows the host key of the computer. If it is your computer, choose <b>Connect to this computer</b>. The password goes out only then. On the computer, <code>ssh-keyscan -t ed25519 localhost | ssh-keygen -lf -</code> shows the same key.</li>
 </ol>
 <p>The password lets the iPhone in once. sw8shop does not keep it. After that the app logs in with its own key, which stays on the iPhone and can only reach sw8shop on that computer.</p>
+<h2>Files and pictures</h2>
+<p>Choose <b>+</b> beside the message box, then <b>Photo Library</b> or <b>Choose Files</b>. The files are copied to the agent's computer and go with your message. Tap a picture in a chat to see it full screen, and choose <b>Share</b> there to save or send it.</p>
 <h2>Turn on SSH</h2>
 <p>On a Mac, turn on <b>Remote Login</b> in System Settings &gt; General &gt; Sharing.</p>
 <p>On Windows, add <b>OpenSSH Server</b> in Settings &gt; System &gt; Optional features. Then open <b>Services</b>, set <b>OpenSSH SSH Server</b> to <b>Automatic</b> and start it. A Windows PC is not in the app's list, so type its name.</p>
@@ -73,6 +75,8 @@
 <li>Another phone call puts the call on hold, and it goes on afterwards.</li>
 </ul>
 <p>An agent cannot call you.</p>
+<h2>Updates</h2>
+<p>sw8shop 0.1.22 and the new version of the app need each other. If only one of them is new, the app says so and does not connect. Update the app in TestFlight and <a href="/docs/install/">sw8shop on the computer</a>.</p>
 <h2>A changed computer</h2>
 <p>The app remembers the key of each computer. If it changes, the app stops connecting. Remove the computer in the app and add it again.</p>
 <p class="next">Next: <a href="/docs/addons/">Addons</a></p>
