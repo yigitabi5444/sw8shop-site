@@ -59,13 +59,29 @@
 <h2>Two modes</h2>
 <p>An agent runs in one of two modes. In <b>structured</b> mode, if its addon offers it, as Claude Code does, sw8shop runs the agent's CLI without a terminal and the window shows it as a chat. In <b>terminal</b> mode the CLI runs in its real terminal.</p>
 <p>In the chat, write in the box under it, or send a message with <code>sw8shop agent prompt NAME TEXT</code>. A message goes to the agent at once, also while it works, and it reads the message during its turn. sw8shop refuses a message only when the agent does not run or still starts, or when its CLI is in its terminal and shows a dialog or a typed line. The CLI can also refuse it for a moment, such as Codex during a <code>/review</code> or <code>/compact</code>. Then the reason shows and nothing is sent, so send it again later. <code>sw8shop agent interrupt NAME</code> stops the turn and prints the messages that the agent had not read yet, so that you can send them again. An Antigravity agent keeps such a message and reads it with your next one. Beside the box you choose the model, the effort and the permission mode. A question of the CLI, such as a permission request, appears as a card above the box. The first answer counts, also one from the Claude app. Files that the agent sends appear in the chat, and so do pictures of the project that it shows in an answer. Scroll up to read earlier messages. The agent's head shows its signals, such as Remote Control, and a signal with a switch turns on or off there.</p>
-<p>To send files with a message, choose <b>+</b> beside the box, drop them on the chat or paste them. You can also send them without a text. In a terminal, add <code>--file PATH</code> to <code>sw8shop agent prompt</code>, once for each file or folder.</p>
+<p>To send files with a message, choose <b>+</b> beside the box, drop them on the chat or paste them. You can also send them without a text. In a terminal, add <code>--file PATH</code> to <code>sw8shop agent prompt</code>, once for each file or folder. An agent that uses this command can add only files and folders inside its project.</p>
+<p>For a long message in a terminal, write <code>-</code> in the place of the text, and the command reads it from its input:</p>
+<pre class="terminal" tabindex="0">sw8shop agent prompt NAME - &lt;&lt;'EOF'
+Your message,
+on several lines.
+EOF</pre>
 <ul>
 <li>If the agent runs on the same computer, it gets the path of the file or folder. No copy is made.</li>
 <li>From your phone or another computer, each file is copied into the project's folder <code>.sw8shop/files</code> and stays there as long as the agent. A file can have up to 2 GB. Folders work only on the agent's own computer.</li>
 <li>On a Mac, the agent gets a HEIC picture as a JPEG, because not every CLI can open HEIC.</li>
 </ul>
 <p>Click a picture in the chat to see it large. There you can zoom and go through the pictures of the same message.</p>
+<p>Under the last message of a turn, the chat shows how long the agent worked and thought. The time in which it waited for your answer does not count. A turn under 10 seconds, or one from before sw8shop 0.1.24, has no time. While the agent works, a clock runs above the message box.</p>
+<h2>Commands without a question</h2>
+<p>Agents use the <code>sw8shop</code> command to work together. These harmless commands of it run without a permission question, at every permission level:</p>
+<ul>
+<li><code>agent prompt</code>, <code>ls</code>, <code>chat</code>, <code>read</code> and <code>wait</code></li>
+<li><code>project ls</code>, <code>addon ls</code> and <code>notify</code></li>
+<li><code>addon run</code>, only for the actions that the project's addons offer to agents. <code>sw8shop addon ls</code> shows them. Others, such as removing a machine, ask.</li>
+<li>the commands with which a setup agent names its draft and shows or proposes the project</li>
+<li>the help, the skills and the version of <code>sw8shop</code></li>
+</ul>
+<p>This holds only for one plain command alone. Every other command asks as before, and so does one of these together with something else on its line. Secret store still asks you before an agent uses a secret.</p>
 <p><b>Terminal</b> in the agent's head moves its CLI into its terminal at once, in the same conversation, also in the middle of a turn. <b>Chat</b> moves it back once the CLI waits. A line typed in the terminal and not sent is lost. In a terminal, <code>sw8shop agent mode NAME terminal</code> and <code>sw8shop agent mode NAME structured</code> do the same, and <code>sw8shop agent mode NAME</code> shows the mode. <code>sw8shop agent attach NAME</code> opens the agent's terminal in yours, and moves it there first. Ctrl-] detaches.</p>
 <p>In the project's <b>Settings</b>, <b>Turn off</b> ends its agents and terminals. The agents and their chats stay, and <b>Turn on</b> starts them again.</p>
 <p>To stop one agent, choose <b>Stop agent</b> in its menu or run <code>sw8shop agent stop NAME</code>. It stays stopped, also when the project is turned off and on, until you choose <b>Start agent</b> or run <code>sw8shop agent start NAME</code>.</p>
