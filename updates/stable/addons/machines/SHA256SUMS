@@ -1,4 +1,4 @@
-66b3db746c750691ebaf0a3ae304005b21e0505809b6e5054e361e4cea26455e  addons.json
+bb939340fa8fe6c4f31fef0601ee0e4853239fbfd2c78746c0e7b1c3b9c8e85a  addons.json
 7c6d693dcb3ddaaa8fda62d05ee7af0cf49757a76b32c67b28a030d30e929907  sw8shop-addon-machines-0.1.0-macos-arm64.tar.gz
 18a59a4be5da73a86fb578f44f020b7f5276bc902f5b6c9d45df4e44b8bd3e52  sw8shop-addon-machines-0.1.0-windows-x64.tar.gz
 e03eb0e0aef87143daebd982ef7b10c21da59664c3cb7c5af001e040695c99c6  sw8shop-addon-machines-0.1.1-macos-arm64.tar.gz
@@ -7,3 +7,5 @@ e03eb0e0aef87143daebd982ef7b10c21da59664c3cb7c5af001e040695c99c6  sw8shop-addon-
 fdd97dd39c193271c068cd32b6bd477c217282ec43c9a1cf20f54d66aec33ac4  sw8shop-addon-machines-0.1.2-windows-x64.tar.gz
 ef4b3ef53f3577a5878bf1c24ed694868686036c48d0935008b8b5bd204d95fc  sw8shop-addon-machines-0.1.3-macos-arm64.tar.gz
 d383525a9bb7f2361e13be2f2dfb3db9ddb153b947448f51574bc047ff57ab40  sw8shop-addon-machines-0.1.3-windows-x64.tar.gz
+5fcd787f9066415b285248d0add820623e14eb6a9e03592e1dbb3889d06ddd0f  sw8shop-addon-machines-0.1.4-macos-arm64.tar.gz
+9bcd1141abf58303039e7e3dfbf1c3f6fcefd0d301f38493b0596f235814463a  sw8shop-addon-machines-0.1.4-windows-x64.tar.gz
