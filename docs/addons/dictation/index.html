@@ -73,13 +73,19 @@
 <h2>Calls</h2>
 <p>With Dictation in the project, you can also call the agents that have no voice of their own, such as Claude Code agents. Codex agents have <a href="/docs/addons/codex/">their own</a>.</p>
 <p>You talk with the agent itself, in its conversation. What you say is a message in its chat, and it speaks its answer sentence by sentence. Talk over it and it stops.</p>
-<p>Calls need a second download on the setup page, the voice, 1.1 GB. There you also choose the <b>Voice</b>, Ximena or Rodrigo. <b>Speed of the voice</b> goes from 1x to 2x and starts at 1.5x. A change holds from the next call on. The voice uses about 1.5 GB of memory during a call. On Windows, a fast call needs a graphics chip.</p>
+<p>Calls need a second download on the setup page, the voice. <b>Voice model</b> has two choices:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Model</th><th scope="col">Start of the answer</th><th scope="col">Voices</th><th scope="col">Download</th><th scope="col">Memory in a call</th></tr></thead>
+<tbody><tr><td><b>ZONOS3-Mini</b>, the default</td><td>At once</td><td>Ximena, Rodrigo</td><td>1.1 GB</td><td>about 1.2 GB</td></tr>
+<tr><td><b>Supertonic 3</b></td><td>Later, most of all while the computer is busy</td><td>Female 1 to 5, Male 1 to 5</td><td>0.4 GB</td><td>about 0.5 GB</td></tr></tbody></table></div>
+<p>After you choose the other model, download it there. The old one works until the new one is ready and is then deleted. The license of Supertonic 3 forbids some uses, and you must keep to it. Read <a href="https://huggingface.co/Supertone/supertonic-3">its license</a> before you choose it.</p>
+<p><b>Voice</b> sets who speaks. <b>Speed of the voice</b> goes from 1x to 2x and starts at 1.5x. A change holds from the next call on. On Windows, a fast call needs a graphics chip.</p>
 <p>The speech model, the voice and the detection of the end of your speech all run on the computer of the agent. The sound goes to no outside service. What you say goes to the agent as text, and so to its company. See <a href="/privacy/">Privacy</a>.</p>
 <p>The sound goes straight between your device and that computer when it can. If it cannot, it goes through the SSH connection that sw8shop already has. It can then come a little later, and stutter in a weak network. You need no VPN, but one such as Tailscale can give better sound outside your own network. <code>sw8shop daemon firewall</code> shows if the firewall of the computer lets the sound in directly.</p>
 <h2>Models</h2>
 <ul>
 <li>Speech: Whisper large-v3 and large-v3-turbo by OpenAI. The files for a Mac are Apache-2.0. The files for Windows come from whisper.cpp, MIT.</li>
-<li>Voice: ZONOS3-Mini by Zyphra, Apache-2.0.</li>
+<li>Voice: ZONOS3-Mini by Zyphra, Apache-2.0, or Supertonic 3 by Supertone, OpenRAIL-M, with ONNX Runtime by Microsoft, MIT.</li>
 <li>End of speech: Smart Turn by Pipecat, BSD-2-Clause.</li>
 </ul>
 <h2>Speed and memory</h2>
