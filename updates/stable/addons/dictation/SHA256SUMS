@@ -1,13 +1,3 @@
-858bf9b175c6543f6ff047aae35ef3deb428f4f8c4562fb852c727f9ce8c43eb  addons.json
-136c60431de7037fec2d25745f5064043a8a30c1cccf78987ef3ce18f2dd4b30  sw8shop-addon-dictation-0.1.0-macos-arm64.tar.gz
-cc21319be90ba7e054661c90837acba92058b28d8f04e52ebc7bf3e0163b20c9  sw8shop-addon-dictation-0.1.0-windows-x64.tar.gz
-1e61ac0ba9a0157cf0596fd03219d34c13f68e224a3b7eddd359d573a6103f08  sw8shop-addon-dictation-0.2.0-macos-arm64.tar.gz
-2eeb7da909f83616bf474b3a83a03155b263743f4bd92b00d7b674973397a221  sw8shop-addon-dictation-0.2.0-windows-x64.tar.gz
-b0fa2400bbe106970483cf85acc72830b6603f04526441e07bbefb64fc37a29f  sw8shop-addon-dictation-0.2.1-macos-arm64.tar.gz
-b73bf356502c3b9d3ed4d708eb1d2799e12257e96768c111a9490ad53aa14f20  sw8shop-addon-dictation-0.2.1-windows-x64.tar.gz
-8ac82f0b110a0529f983f43c526c3eed8823a2cd1edddbf633021f4ac90ab826  sw8shop-addon-dictation-0.3.0-macos-arm64.tar.gz
-af1233a7b07ff213c702c82fc042364219a65ee39b0bc9942adeb3bdb225679f  sw8shop-addon-dictation-0.3.0-windows-x64.tar.gz
-406546290dbe21ff611a3d711d4691b40b180bab00c8c0492dde7048cb04695f  sw8shop-addon-dictation-0.4.0-macos-arm64.tar.gz
-c4ca2f4b4fd7c70ad956a4f931c734c4bdb51879f17a893f0eb98b86f2ea879c  sw8shop-addon-dictation-0.4.0-windows-x64.tar.gz
+14a3290f0cd9190876e44285b10f83be3e505a9616cdf34e66fb5c65e9b25eeb  addons.json
 c2e27012bafbfe95f9e7a64c8845520c1f8db333c57d35377a3443d397bc0cc3  sw8shop-addon-dictation-0.4.1-macos-arm64.tar.gz
 426d35b44d4f8bf5c69d344cc57d5103c1e8f47148d5189b27898044b2cd71f7  sw8shop-addon-dictation-0.4.1-windows-x64.tar.gz
