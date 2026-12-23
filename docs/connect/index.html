@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect a computer · sw8shop docs</title>
+<meta name="description" content="Use the sw8shop of another computer over your own ssh, step by step for macOS and Windows.">
+<link rel="canonical" href="https://sw8shop.com/docs/connect/">
+<meta property="og:title" content="Connect a computer · sw8shop docs">
+<meta property="og:description" content="Use the sw8shop of another computer over your own ssh, step by step for macOS and Windows.">
+<meta property="og:site_name" content="sw8shop">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sw8shop.com/docs/connect/">
+<meta property="og:image" content="https://sw8shop.com/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="sw8shop. Your project folder keeps its agents.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7eedd">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/tektur-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="logo" href="/" aria-label="sw8shop home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 371 63" role="img" aria-label="sw8shop">
+  <path fill="currentColor" fill-rule="evenodd" d="M7 47V5l16 10V5l16 10V5l18 11v31zM11 20h12v10h-12zM26 20h12v10h-12zM41 20h12v10h-12zM11 33h12v10h-12zM26 33h12v10h-12zM41 33h12v10h-12zM3 51h58v8h-58zM14.5 23.5h2.5v4h-2.5zM19 23.5h2.5v4h-2.5zM28.5 23.5h2.5v4h-2.5zM33 23.5h2.5v4h-2.5zM42.5 23.5h2.5v4h-2.5zM47 23.5h2.5v4h-2.5zM14.5 36.5h2.5v4h-2.5zM19 36.5h2.5v4h-2.5zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5zM42.5 36.5h2.5v4h-2.5zM47 36.5h2.5v4h-2.5z"/><path fill="#e8743b" fill-rule="evenodd" d="M26 33h12v10h-12zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5z"/>
+  <g transform="translate(74 59) scale(0.0657)"><g transform="scale(1 -1)" fill="currentColor"><path transform="translate(0 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(592 0)" d="M117 0 30 560H173L233 120H270L348 506H492L570 120H607L667 560H810L723 0H495L420 360L345 0Z"/><path transform="translate(1432 0)" d="M208 413H454V584H208ZM192 116H476V309H192ZM146 0 38 108V298L123 366L58 417V592L166 700H496L604 592V417L539 366L624 298V108L516 0Z"/><path transform="translate(2094 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(2686 0)" d="M52 0V700H194V560H458L568 450V0H426V440H194V0Z"/><path transform="translate(3306 0)" d="M45 106V454L151 560H449L555 454V106L449 0H151ZM187 116H413V444H187Z"/><path transform="translate(3906 0)" d="M52 -140V560H461L575 446V114L461 0H194V-140ZM433 440H194V120H433Z"/></g></g>
+</svg></a>
+  <nav aria-label="Main"><a href="/docs/" aria-current="true">Docs</a> <a href="/docs/install/">Install</a></nav>
+</header>
+<div class="docs wrap">
+  <nav aria-label="Docs"><ul>
+    <li><a href="/docs/">Getting started</a></li>
+    <li><a href="/docs/install/">Installation</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
+    <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/" aria-current="page">Connect a computer</a></li>
+    <li><a href="/docs/iphone/">iPhone</a></li>
+    <li><a href="/docs/addons/">Addons</a></li>
+    <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
+    <li><a class="sub" href="/docs/addons/codex/">Codex</a></li>
+    <li><a class="sub" href="/docs/addons/antigravity/">Antigravity</a></li>
+    <li><a class="sub" href="/docs/addons/files/">Files</a></li>
+    <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
+    <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
+    <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
+    <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
+  </ul></nav>
+  <main id="main"><article>
+<h1>Connect a computer</h1>
+<p>sw8shop connects to another computer with your own <code>ssh</code>. It creates no keys and changes no SSH settings for this connection.</p>
+<p>If <code>ssh NAME</code> already works in a terminal without a password, connect the computer:</p>
+<ol>
+<li>Install sw8shop on the other computer and open it once.</li>
+<li>Choose <b>Add a remote sw8shop…</b> in the sidebar.</li>
+<li>Enter the same <code>NAME</code>, such as <code>me@studio.local</code>, and choose <b>Connect</b>.</li>
+</ol>
+<p>In a terminal, run <code>sw8shop machine connect NAME</code>. sw8shop refuses this command from an agent. The projects of the connected computer show in the sidebar, and you use them like your own.</p>
+<p>The connection goes one way. The other computer does not see this one, unless you also connect it from there.</p>
+<p>After you connect, everybody who controls your account on this computer can use your account on the other one. This includes every agent on this computer.</p>
+<h2>Set up ssh for a new computer</h2>
+<p><code>ssh</code> is a program of macOS and Windows that logs in to another computer over the network. Do these steps once for each computer:</p>
+<ol>
+<li><a href="#no_answer">Turn on the SSH server there.</a></li>
+<li><a href="#host_key">Log in once here and compare the fingerprint.</a></li>
+<li><a href="#login">Add your key there.</a></li>
+<li>Run <code>ssh NAME</code> here. It must log in without a question.</li>
+<li>Connect the computer in sw8shop as described above.</li>
+</ol>
+<p>If sw8shop names a problem, go to its section below. In the sections below, <b>here</b> means the computer that you use now, and <b>there</b> means the computer that you want to reach.</p>
+<p>The iPhone uses its own key. See <a href="/docs/iphone/">iPhone</a>.</p>
+<h2>Find a computer</h2>
+<p><code>sw8shop machine find</code> lists computers that you can connect. From your local network, it lists those that run sw8shop. From your Tailscale network, it also lists computers without sw8shop.</p>
+<p>If both computers use a VPN such as Tailscale, the connection also works when you are not at home.</p>
+<h2 id="no_answer">It does not answer</h2>
+<p>Check that the computer is on, awake, and in the same network or VPN. If <code>ssh</code> does not find its name, use its IP address. Then turn on the SSH server there.</p>
+<p><b>On a Mac,</b> open System Settings &gt; General &gt; Sharing and turn on <b>Remote Login</b>. The info button beside it shows who can log in and the command for it, such as <code>ssh me@studio.local</code>.</p>
+<p><b>On Windows,</b> open PowerShell with <b>Run as administrator</b> and run:</p>
+<div class="commands"><div class="command"><code>Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0; Start-Service sshd; Set-Service -Name sshd -StartupType Automatic</code></div></div>
+<p>This command also opens the Windows firewall for SSH. On some systems, this applies only to a network with the profile <b>Private</b>. If the network is your own, choose <b>Private network</b> in Settings &gt; Network &amp; internet.</p>
+<p>The <code>NAME</code> of the PC is your user name there, <code>@</code> and the name of the PC. This command shows it:</p>
+<div class="commands"><div class="command"><code>"$env:USERNAME@$(hostname)"</code></div></div>
+<h2 id="host_key">This computer does not know the other one yet</h2>
+<p>Log in once in a terminal here, with the name of the other computer:</p>
+<div class="commands"><div class="command"><code>ssh me@studio.local</code></div></div>
+<p><code>ssh</code> shows the fingerprint of the other computer and asks if you want to continue. Before you answer, show the fingerprint there. On a Mac, run:</p>
+<div class="commands"><div class="command"><code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code></div></div>
+<p>On Windows, run this in PowerShell with <b>Run as administrator</b>:</p>
+<div class="commands"><div class="command"><code>ssh-keygen -lf $env:ProgramData\ssh\ssh_host_ed25519_key.pub</code></div></div>
+<p>If both fingerprints are the same, type <code>yes</code>. If they are different, type <code>no</code>. If <code>ssh</code> then asks for a password, press Ctrl+C and continue with <a href="#login">the key</a>.</p>
+<h2 id="host_key_changed">The key of the computer changed</h2>
+<p>Somebody installed the computer again, or another computer answers under its name. Find out which one is true and compare the fingerprint as above. If it is your computer, delete the old key here, then log in once again:</p>
+<div class="commands"><div class="command"><code>ssh-keygen -R studio.local</code></div></div>
+<h2 id="login">The computer asks for a password</h2>
+<p>sw8shop needs a login with an SSH key. Show your public key here, in Terminal or in PowerShell:</p>
+<div class="commands"><div class="command"><code>cat ~/.ssh/id_ed25519.pub</code></div></div>
+<p>An older key can have the name <code>id_ecdsa.pub</code> or <code>id_rsa.pub</code>. If you have no key, create one, then run the command above again:</p>
+<div class="commands"><div class="command"><code>ssh-keygen -t ed25519</code></div></div>
+<p><code>ssh-keygen</code> asks where to save the key. Press Enter to use the suggested place. It then asks for a passphrase, which protects the key if somebody copies its file. If you set one, you must also <a href="#passphrase">load the key</a>. If you do not want one, press Enter twice.</p>
+<p>The file with <code>.pub</code> holds the public key in one line, and others can see it. Never give away the file without <code>.pub</code>.</p>
+<p>Then add the public key there. This gives this computer, and every agent on it, a full login there. In the command for the system of the other computer, replace <code>KEY</code> with your line.</p>
+<p><b>On a Mac:</b></p>
+<div class="commands"><div class="command"><code>mkdir -p -m 700 ~/.ssh; printf '\n%s\n' 'KEY' &gt;&gt; ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys</code></div></div>
+<p>If both computers are Macs, you can run this command here instead. It asks once for your password there:</p>
+<div class="commands"><div class="command"><code>ssh-copy-id me@studio.local</code></div></div>
+<p><b>On Windows with an administrator account,</b> run this in PowerShell with <b>Run as administrator</b>. The first account of a PC is an administrator account.</p>
+<div class="commands"><div class="command"><code>$f = "$env:ProgramData\ssh\administrators_authorized_keys"; Add-Content -Force $f "`nKEY"; icacls $f /inheritance:r /grant "*S-1-5-32-544:F" /grant "*S-1-5-18:F"</code></div></div>
+<p>This key opens every administrator account there. Windows reads the keys of administrators only from this file, and only if nobody else can change the file. The end of the command sets these rights. The two numbers identify the administrators and the system in every language of Windows.</p>
+<p><b>On Windows with a standard account,</b> run this in PowerShell:</p>
+<div class="commands"><div class="command"><code>New-Item -Force -ItemType Directory "$env:USERPROFILE\.ssh"; Add-Content -Force "$env:USERPROFILE\.ssh\authorized_keys" "`nKEY"</code></div></div>
+<p>Check the login here with <code>ssh me@studio.local</code>. It must work without a password. Type <code>exit</code> to leave.</p>
+<h3 id="passphrase">A key with a passphrase</h3>
+<p>On a Mac, store the passphrase in your keychain:</p>
+<div class="commands"><div class="command"><code>ssh-add --apple-use-keychain ~/.ssh/id_ed25519</code></div></div>
+<p>Add these lines to the file <code>~/.ssh/config</code>, so that <code>ssh</code> uses the keychain:</p>
+<pre class="terminal" tabindex="0">Host *
+  AddKeysToAgent yes
+  UseKeychain yes</pre>
+<p>On Windows, run these commands in PowerShell with <b>Run as administrator</b>:</p>
+<div class="commands"><div class="command"><code>Set-Service -Name ssh-agent -StartupType Automatic</code></div>
+<div class="command"><code>Start-Service ssh-agent</code></div>
+<div class="command"><code>ssh-add $env:USERPROFILE\.ssh\id_ed25519</code></div></div>
+<p>Check the login with <code>ssh me@studio.local</code>. It must work without a question. If it still asks for the passphrase, sw8shop cannot connect with this key.</p>
+<h2 id="not_installed">sw8shop is not installed there</h2>
+<p><a href="/docs/install/">Install it</a> there and open it once.</p>
+<h2 id="other">Another error</h2>
+<p>sw8shop shows the message of <code>ssh</code>. To see each step of the connection, run this in a terminal here:</p>
+<div class="commands"><div class="command"><code>ssh -v me@studio.local</code></div></div>
+<h2>Use a short name</h2>
+<p>To write only <code>studio</code> in <code>ssh</code> and in sw8shop, add these lines to the file <code>~/.ssh/config</code> here:</p>
+<pre class="terminal" tabindex="0">Host studio
+  HostName studio.local
+  User me</pre>
+<h2>End the access</h2>
+<p>To remove the computer from sw8shop, choose <b>Forget…</b> in its <b>Settings</b>, or run <code>sw8shop machine remove NAME</code>. Your <code>ssh</code> login there stays. To end the login, delete the line with your key there. The section <a href="#login">The computer asks for a password</a> names the file.</p>
+<p id="logins">Up to version 0.1.25, sw8shop created the logins itself, and each computer could log in to the other one. These logins still work after the update. The <b>Settings</b> of <b>This computer</b> list them under <b>Can log in here</b>, together with your phones. <b>Remove…</b> ends a login. An open SSH session continues until it closes. In a terminal, use <code>sw8shop machine logins</code> and <code>sw8shop machine logins --remove NAME</code>.</p>
+<p>More information is available from <a href="https://support.apple.com/guide/mac-help/mchlp1066/mac">Apple on Remote Login</a> and from Microsoft on <a href="https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse">the SSH server</a> and <a href="https://learn.microsoft.com/windows-server/administration/openssh/openssh_keymanagement">keys</a>.</p>
+<p class="next">Next: <a href="/docs/iphone/">iPhone</a></p>
+  </article></main>
+</div>
+<footer><div class="wrap">sw8shop <a href="/privacy/">Privacy</a></div></footer>
+<script src="/site.js"></script>
+</body>
+</html>

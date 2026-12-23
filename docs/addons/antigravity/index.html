@@ -34,8 +34,11 @@
   <nav aria-label="Docs"><ul>
     <li><a href="/docs/">Getting started</a></li>
     <li><a href="/docs/install/">Installation</a></li>
-    <li><a href="/docs/core/">Core</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
     <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
     <li><a href="/docs/iphone/">iPhone</a></li>
     <li><a href="/docs/addons/">Addons</a></li>
     <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
@@ -46,19 +49,33 @@
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
     <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
     <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Antigravity</h1>
-<p>This addon runs Google Antigravity agents and keeps their conversations in the project folder. It also plans new projects from your prompt.</p>
-<p>It uses Antigravity's own CLI, <code>agy</code>, which must be <a href="https://antigravity.google/docs/getting-started/">installed</a> on the computer that runs the agents.</p>
-<h2>Sign in</h2>
-<p>You use your own Google account. Click the computer in the sidebar, choose its <b>Addons</b> tab and open <b>Antigravity account</b>. Choose <b>Sign in</b>, approve it in your browser, and paste the code that the browser shows. Antigravity keeps the login on that computer. While Antigravity is signed out or Google refuses its login, <b>Sign in</b> is also in the agent's menu.</p>
+<p>This addon runs Google Antigravity agents. It can also plan new projects with you. It uses Antigravity's command line program, <code>agy</code>.</p>
+<h2>Set up</h2>
+<ol>
+<li><a href="https://antigravity.google/docs/getting-started/">Install Antigravity</a> on the computer that runs the agents.</li>
+<li>Click the computer in the sidebar, open its <b>Addons</b> tab and open <b>Antigravity account</b>.</li>
+<li>Choose <b>Sign in</b> and approve the login in your browser with your Google account.</li>
+<li>Paste the code that the browser shows. Antigravity keeps the login on that computer.</li>
+</ol>
+<p>If Antigravity is signed out or Google refuses the login, <b>Sign in</b> also shows under <b>⋯</b> at the top of the chat. If the agent did not start for this reason, start it again after you sign in. If Google refused the login during a conversation, send your message again.</p>
 <h2>Chat and terminal</h2>
-<p>In the chat, <code>agy</code> runs without a terminal. <b>Terminal</b> in the agent's head opens the same conversation in Antigravity's own terminal.</p>
-<p>In a folder that you have not trusted in Antigravity, the agent first asks you to answer Antigravity's question in the terminal. After that it returns to the chat by itself. A new project in your projects folder, or one from a draft, needs no question.</p>
-<p>If you stop a turn, a message that Antigravity had not read stays in the conversation. It reads that message with your next one, so do not send it again.</p>
+<p>To open the same conversation in Antigravity's own terminal, choose <b>⋯</b> at the top of the chat, then <b>Open its terminal</b>.</p>
+<p>If you have not trusted a folder in Antigravity, the agent asks you to answer Antigravity's question in the terminal. After your answer, the agent returns to the chat. Antigravity does not ask for a new project in your projects folder or for one from a draft.</p>
+<p>If you stop a turn, a message that Antigravity had not read stays in the conversation. Antigravity reads it with your next message, so do not send it again.</p>
+<h2>Conversations</h2>
+<p>Antigravity keeps each conversation in its own folder on the computer. The project folder gets a copy after each turn, so the conversation moves with the project. The list of <code>agy</code> also shows these conversations.</p>
+<p>If you stop an agent in the middle of a turn, the project does not have the rest of that turn yet. Start the agent once before you copy the project folder. The rest of the turn is then in the project.</p>
+<p>If the same conversation continued in two places, sw8shop opens the newer one. The older one stays in the project's data, with <code>kept</code> in its name.</p>
+<p>If you remove an agent or delete the project's <code>.sw8shop</code>, the conversation stays in Antigravity's folder, <code>~/.gemini/antigravity-cli</code>. To delete it there, find its ID with <code>agy conversations list</code>. Then run <code>agy conversations clean --yes ID</code>.</p>
 <h2>Full access</h2>
-<p><b>Full access</b> in the list of permissions lets the agent do everything without a question. Antigravity can change this only when it starts. So a change to or from <b>Full access</b> holds from the agent's next start, and the chat says so. Restart the agent to have it at once.</p>
+<p>With the permission level <b>Full access</b>, the agent does everything without a question. Antigravity applies a change to or from this level only when it starts, and the chat says so. To apply it at once, restart the agent.</p>
 <p class="next">Next: <a href="/docs/addons/files/">Files</a></p>
   </article></main>
 </div>

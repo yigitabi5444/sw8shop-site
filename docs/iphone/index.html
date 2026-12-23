@@ -34,8 +34,11 @@
   <nav aria-label="Docs"><ul>
     <li><a href="/docs/">Getting started</a></li>
     <li><a href="/docs/install/">Installation</a></li>
-    <li><a href="/docs/core/">Core</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
     <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
     <li><a href="/docs/iphone/" aria-current="page">iPhone</a></li>
     <li><a href="/docs/addons/">Addons</a></li>
     <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
@@ -46,42 +49,66 @@
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
     <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
     <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>iPhone</h1>
-<p>The iPhone app is a preview for testers and not in the App Store. It shows the same screens as the desktop app and does the same things, on the computers that you add.</p>
+<p>The iPhone app shows the projects of your computers and has the same functions as the desktop app. It needs iOS 18.4 or later.</p>
+<h2>Get the app</h2>
+<p>We are preparing an open test of the app, and you cannot install it yet. This page will have the link when the test starts. The app is not in the App Store.</p>
 <h2>Add a remote sw8shop</h2>
+<p>Install sw8shop on the computer and <a href="#ssh">turn on SSH</a> there. The iPhone must be in the same network, or use a VPN such as Tailscale.</p>
 <ol>
-<li>Turn on SSH on the computer, as described below. sw8shop must be installed there.</li>
-<li>In the app, choose <b>Add a remote sw8shop…</b> in the sidebar. Pick a Mac from the list, or type the name or address of the computer, such as <code>mypc.local</code>.</li>
-<li>Enter your user name and password on that computer, then choose <b>Connect</b>.</li>
-<li>The app shows the host key of the computer. If it is your computer, choose <b>Connect to this computer</b>. The password goes out only then. On the computer, <code>ssh-keyscan -t ed25519 localhost | ssh-keygen -lf -</code> shows the same key.</li>
+<li>Open the app. It says who gets your data. Choose <b>Agree and continue</b>.</li>
+<li>Choose <b>Add a remote sw8shop…</b> in the sidebar.</li>
+<li>Choose a computer from the list, or type its name or address, such as <code>mypc.local</code>.</li>
+<li>Enter your user name on that computer and choose <b>Connect</b>. The app shows the host key of the computer.</li>
+<li>To compare the host key, run <code>ssh-keyscan -t ed25519 localhost | ssh-keygen -lf -</code> on the computer.</li>
+<li>If both keys are the same, choose <b>Connect to this computer</b>.</li>
+<li>If the app asks for your password on that computer, enter it and choose <b>Connect</b> again.</li>
 </ol>
-<p>The password lets the iPhone in once. sw8shop does not keep it. After that the app logs in with its own key, which stays on the iPhone and can only reach sw8shop on that computer.</p>
-<h2>Files and pictures</h2>
-<p>Choose <b>+</b> beside the message box, then <b>Photo Library</b> or <b>Choose Files</b>. The files are copied to the agent's computer and go with your message. Tap a picture in a chat to see it full screen, and choose <b>Share</b> there to save or send it.</p>
-<h2>Turn on SSH</h2>
+<p>The app uses the password once and does not keep it. After that, it logs in with its own key, which stays on the iPhone. This key opens only sw8shop on that computer. Through the agents and terminals of sw8shop, the phone can run commands and read and change files there.</p>
+<h3>Remove the access</h3>
+<p>Choose <b>Forget…</b> in the computer's <b>Settings</b> in the app. If the computer does not answer, the login of the phone stays there. Then open sw8shop on that computer and remove the phone under <b>Can log in here</b> in the <b>Settings</b> of <b>This computer</b>. In a terminal there, run <code>sw8shop machine logins --remove NAME</code>.</p>
+<h2 id="ssh">Turn on SSH</h2>
 <p>On a Mac, turn on <b>Remote Login</b> in System Settings &gt; General &gt; Sharing.</p>
-<p>On Windows, add <b>OpenSSH Server</b> in Settings &gt; System &gt; Optional features. Then open <b>Services</b>, set <b>OpenSSH SSH Server</b> to <b>Automatic</b> and start it. A Windows PC is not in the app's list, so type its name.</p>
+<p>On Windows, open PowerShell with <b>Run as administrator</b> and run:</p>
+<div class="commands"><div class="command"><code>Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0; Start-Service sshd; Set-Service -Name sshd -StartupType Automatic</code></div></div>
+<p>The list in the app shows a Windows PC only through Tailscale. For this, turn on Tailscale on the iPhone and connect one computer first. Without Tailscale, type the name of the PC.</p>
 <h2>A computer without SSH passwords</h2>
-<p>If the computer takes no password over SSH, or the login fails, choose <b>Let this phone in without a password</b>. The app shows a command that starts with <code>sw8shop peer allow iPhone</code>. Copy it, paste it in a terminal on that computer, then choose <b>Try again</b>. On Windows, an administrator account needs a terminal that runs as administrator.</p>
+<p>If the computer accepts no password over SSH, the app shows a command that starts with <code>sw8shop peer allow iPhone</code>. If the app asks for a password that you do not have, choose <b>No password there?</b> to see the command.</p>
+<ol>
+<li>Copy the command.</li>
+<li>Run it on that computer in a terminal outside sw8shop. On Windows, open the terminal with <b>Run as administrator</b>.</li>
+<li>Choose <b>Connect again</b> in the app.</li>
+</ol>
+<h2>Plan a project</h2>
+<p>You can plan a new project on the phone, but use a computer for it if you can. On the phone, the proposal leaves little room for the chat.</p>
+<h2>Files and pictures</h2>
+<p>Choose <b>+</b> beside the message box, then <b>Photo Library</b> or <b>Choose Files</b>. The app copies the files to the agent's computer and sends them with your message. Tap a picture in a chat to enlarge it. Choose <b>Share</b> there to save or send it.</p>
 <h2>Calls</h2>
-<p>You can call an agent from the app, as <a href="/docs/addons/codex/">Codex</a> and <a href="/docs/addons/dictation/">Dictation</a> describe. The call is a normal iPhone call with the name <code>PROJECT/AGENT</code>. It goes on while the phone is locked, and a headset such as AirPods can carry the sound.</p>
-<p>During a call, the app shows a screen of its own: who speaks, what the agent does now, and the pictures that it sends. <b>Mute</b>, <b>Hang up</b> and the sound are at the bottom. If the agent asks you something, choose <b>Answer</b> to go to its question. Swipe down to make the call small and use the app, and tap the bar to bring the screen back.</p>
-<p><b>Speaker</b> turns the loudspeaker on or off. If AirPods, a headset or a car is connected, it shows a list of where the sound can go.</p>
-<p>While you hold the phone to your ear, the side button ends the call, as in every iPhone call. To lock the phone and go on talking, turn on <b>Speaker</b> first, or turn on <b>Prevent Lock to End Call</b> in Settings &gt; Accessibility &gt; Touch.</p>
-<p>We have not tried these parts on a real iPhone yet:</p>
+<p>You can call an agent from the app. <a href="/docs/addons/codex/">Codex</a> and <a href="/docs/addons/dictation/">Dictation</a> describe what a call needs. The iPhone shows it as a normal call with the name <code>PROJECT/AGENT</code>. The call continues while the phone is locked.</p>
+<p>During a call, the app shows who speaks, what the agent does and the pictures that it sends. <b>Mute</b>, <b>Hang up</b> and the sound are at the bottom. If the agent asks something, choose <b>Answer</b> to open the question. Swipe down to use the rest of the app during the call. Tap the bar to open the call again.</p>
+<p>We have not confirmed these functions on a real iPhone yet:</p>
 <ul>
-<li>A tap on the call's entry in Recents calls the same agent again.</li>
-<li>The car can carry the sound, as in any call. There is no CarPlay app, and Siri cannot start a call.</li>
-<li>A call over mobile data.</li>
-<li>Another phone call puts the call on hold, and it goes on afterwards.</li>
+<li>You tap the entry of a call in Recents to call the same agent again.</li>
+<li>You use <b>Speaker</b>, AirPods or the side button as described above.</li>
+<li>A car plays the sound of the call.</li>
+<li>You call over mobile data.</li>
+<li>Another phone call puts the call on hold, and the call continues afterwards.</li>
 </ul>
-<p>An agent cannot call you.</p>
+<p><b>Speaker</b> turns the loudspeaker on or off. If AirPods, a headset or a car is connected, it shows a list of sound outputs.</p>
+<p>While you hold the phone to your ear, the side button ends the call. This is the same in every iPhone call. To lock the phone during a call, turn on <b>Speaker</b> first. You can also turn on <b>Prevent Lock to End Call</b> in Settings &gt; Accessibility &gt; Touch.</p>
+<p>Agents cannot call you. sw8shop has no CarPlay app, and Siri cannot start a call.</p>
+<h2>Notifications</h2>
+<p>The app shows notifications only while it is open. If it is closed, they wait on the computer until you open the app.</p>
 <h2>Updates</h2>
-<p>The app and the computer both need version 0.1.22 or later. From 0.1.22 on, different versions work together. If one of them is too old for something, the app says where to update. Update the app in TestFlight and <a href="/docs/install/">sw8shop on the computer</a>.</p>
-<h2>A changed computer</h2>
-<p>The app remembers the key of each computer. If it changes, the app stops connecting. Remove the computer in the app and add it again.</p>
+<p>The app and the computer both need version 0.1.22 or later. From this version on, different versions work together. If one of them is too old for a function, the app says which one to update. Update the app in TestFlight, and <a href="/docs/update/">update sw8shop on the computer</a>.</p>
+<h2>The key of a computer changed</h2>
+<p>The app remembers the host key of each computer. If the key changes, the app does not connect. Check first that it is your computer, for example after a new installation. Then remove the computer in the app and add it again.</p>
 <p class="next">Next: <a href="/docs/addons/">Addons</a></p>
   </article></main>
 </div>

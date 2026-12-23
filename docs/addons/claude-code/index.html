@@ -34,8 +34,11 @@
   <nav aria-label="Docs"><ul>
     <li><a href="/docs/">Getting started</a></li>
     <li><a href="/docs/install/">Installation</a></li>
-    <li><a href="/docs/core/">Core</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
     <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
     <li><a href="/docs/iphone/">iPhone</a></li>
     <li><a href="/docs/addons/">Addons</a></li>
     <li><a class="sub" href="/docs/addons/claude-code/" aria-current="page">Claude Code</a></li>
@@ -46,22 +49,37 @@
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
     <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
     <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Claude Code</h1>
-<p>This addon runs Claude Code agents and keeps their conversations in the project folder. It also plans new projects from your prompt.</p>
-<p>Claude Code must be installed and signed in on the Mac that runs the agents. To check the login, click the computer in the sidebar, choose its <b>Addons</b> tab and open <b>Claude Code account</b>.</p>
-<p>The addon marks the folders that sw8shop makes as trusted in Claude Code's settings: the folder of each draft and of each new project. So their agents do not each ask on their first start.</p>
+<p>This addon runs Claude Code agents and keeps their conversations in the project folder. It can also plan new projects with you.</p>
+<h2>Set up</h2>
+<p>Install Claude Code on the computer that runs the agents, and sign in there. To check the login, click the computer in the sidebar and open its <b>Addons</b> tab. Then open <b>Claude Code account</b>.</p>
 <h2>Controls</h2>
-<p>The menu of an agent has these controls:</p>
+<p><b>⋯</b> at the top of an agent's chat shows the controls that fit at that moment:</p>
 <ul>
-<li><b>Sign in</b>, if the Claude login expired.</li>
-<li><b>Open Claude's first-time setup</b>.</li>
-<li><b>Turn on</b> or <b>turn off Remote Control</b>, also with the switch beside Remote Control in the agent's head. In structured mode this happens at once. In terminal mode the agent starts again with the same conversation, so let it finish its work first.</li>
+<li><b>Sign in</b> opens the login of Claude Code.</li>
+<li><b>Open Claude's first-time setup</b> opens the questions that Claude Code asks on a new computer.</li>
+<li><b>Turn on Remote Control</b> and <b>Turn off Remote Control</b> let you use the agent from the Claude app, or stop this. The top of the chat also has a switch for it. In the chat, the change applies at once. If the agent is in its terminal, it restarts in the same conversation, so wait until its work is done.</li>
 </ul>
-<p>In Remote Control and in the Claude app, each agent shows as <code>PROJECT/AGENT</code>, for example <code>shop/lead</code>.</p>
+<p>In the Claude app, each agent has the name <code>PROJECT/AGENT</code>, for example <code>shop/lead</code>.</p>
+<h2>Questions in the terminal</h2>
+<p>Claude Code asks some questions only in its terminal. To answer one, choose <b>⋯</b> at the top of the chat, then <b>Open its terminal</b>. After your answer, choose <b>Back to chat</b>.</p>
+<h3>Trust</h3>
+<p>Claude asks once for each Git repository if you trust it, including a repository in a trusted folder. A worktree counts as its main repository. The chat says that the question waits, and it starts after your answer. Claude does not ask for the folders that sw8shop creates for drafts and new projects, because the addon marks them as trusted.</p>
+<h3>MCP servers</h3>
+<p>The project's file <code>.mcp.json</code> can name MCP servers. A chat starts without the servers that you have not allowed, and names them. Allow them in the terminal. After you allow a server, Claude does not ask again, even if the project changes its command, for example after a <code>git pull</code>. If sw8shop cannot read a <code>.mcp.json</code> file, Claude starts without MCP servers, and the chat says so.</p>
+<h3>Imports</h3>
+<p>Claude asks before <code>CLAUDE.md</code> imports files from outside the project. The chat does not say that this question waits. If the agent does not use such a file, open its terminal.</p>
+<h2>Browser tools</h2>
+<p>Claude's browser tools are off in the terminal of an agent, unless you turned them on in Claude Code before.</p>
 <h2>Full access</h2>
-<p><b>Full access</b> in the list of permissions lets the agent do everything without a question. Claude Code takes it only when it starts, so restart the agent to have it at once. Its conversation goes on. You can leave full access at any time, without a restart.</p>
+<p>With the permission level <b>Full access</b>, the agent does almost everything without a question. Claude still asks before a few actions, such as deleting your home folder, and where one of your rules requires it. On the phone, the app asks you once before it sets this level.</p>
+<p>Claude Code turns on <b>Full access</b> only when it starts. To use it at once, restart the agent. Its conversation continues. You can change to another level at any time without a restart.</p>
 <p class="next">Next: <a href="/docs/addons/codex/">Codex</a></p>
   </article></main>
 </div>

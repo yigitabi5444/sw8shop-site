@@ -34,8 +34,11 @@
   <nav aria-label="Docs"><ul>
     <li><a href="/docs/">Getting started</a></li>
     <li><a href="/docs/install/">Installation</a></li>
-    <li><a href="/docs/core/">Core</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
     <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
     <li><a href="/docs/iphone/">iPhone</a></li>
     <li><a href="/docs/addons/">Addons</a></li>
     <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
@@ -46,65 +49,78 @@
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
     <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
     <li><a class="sub" href="/docs/addons/dictation/" aria-current="page">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Dictation</h1>
-<p>With this addon you speak a message to an agent instead of typing it. It works in the window and on the phone, for agents with a chat, also on a remote sw8shop. The computer of the agent does the work. A Mac needs macOS 15 or later for it.</p>
+<p>With Dictation, you speak a message to an agent, and it becomes text in the message box. Dictation also lets you call agents that have no voice of their own, such as Claude Code agents. It works on computers, on the phone and for agents on a remote sw8shop.</p>
+<p>The computer of the agent does the work. If that computer is a Mac, it needs Apple silicon and macOS 15 or later.</p>
 <h2>Set up</h2>
 <ol>
-<li>Add Dictation to the project.</li>
-<li>Press the microphone, <b>Dictate</b>, in an agent's message box and choose <b>Set up…</b>.</li>
-<li>Choose <b>Download</b>. This gets the speech model from Hugging Face, 1.6 GB on a Mac and 1.1 GB on Windows, or the smaller one described below. The download goes on when you close the page.</li>
-<li>Press <b>Dictate</b> again. The system asks once if sw8shop may use the microphone.</li>
+<li>Turn on Dictation in the project's <b>Addons</b> tab.</li>
+<li>Press the microphone, <b>Dictate</b>, in the message box of an agent and choose <b>Set up…</b>.</li>
+<li>Choose <b>Download dictation</b>. To make calls too, choose <b>Download dictation and calls</b>. You can close the page during the download.</li>
+<li>Wait while the page says <b>Preparing…</b>. This can take some minutes.</li>
+<li>Press <b>Dictate</b> again. The system asks once if sw8shop can use the microphone.</li>
 </ol>
-<h2>Speech model</h2>
-<p>On the setup page, <b>Speech model</b> has two choices, for dictation and calls:</p>
-<div class="table"><table>
-<thead><tr><th scope="col">Model</th><th scope="col">Good for</th><th scope="col">Download</th><th scope="col">Memory</th></tr></thead>
-<tbody><tr><td><b>Large v3</b>, the default</td><td>The most accurate text</td><td>1.6 GB on a Mac, 1.1 GB on Windows</td><td>about 2 GB</td></tr>
-<tr><td><b>Large v3 turbo</b></td><td>Speed. It gets fewer names and English terms right.</td><td>0.9 GB on a Mac, 0.6 GB on Windows</td><td>about 1 GB</td></tr></tbody></table></div>
-<p>After you choose the other model, download it there. The old model works until the new one is ready and is then deleted.</p>
 <h2>Dictate a message</h2>
-<p>Press <b>Dictate</b>, speak, and choose <b>Send recording</b>, or <b>Cancel</b> to drop it. The text arrives at the end of the message box, on every device that shows this agent. Nothing goes to the agent until you send the message.</p>
-<p>A recording can last 6 minutes. You can start the next one while the last one still becomes text, and the texts arrive in the order in which you sent the recordings. Dictation finds the language itself. To write names and terms right, it takes them from the last 20 messages of the agent's chat, on the agent's computer. It was tested with English and with Turkish that has English words in it.</p>
-<p>If a recording fails, choose <b>Try again</b> or <b>Discard</b>.</p>
-<h2>Privacy</h2>
-<p>The model runs on the computer of the agent. The sound goes only between your own devices. The text that you send is a message to the agent, so it goes to the company of the agent, such as Anthropic for Claude Code. A recording is deleted once its text is there. One that failed, or in which nobody speaks, stays until you choose <b>Discard</b>.</p>
-<h2>Calls</h2>
-<p>With Dictation in the project, you can also call the agents that have no voice of their own, such as Claude Code agents. Codex agents have <a href="/docs/addons/codex/">their own</a>.</p>
-<p>You talk with the agent itself, in its conversation. What you say is a message in its chat, and it speaks its answer sentence by sentence. Talk over it and it stops.</p>
-<p>Calls need a second download on the setup page, the voice. <b>Voice model</b> has two choices:</p>
+<ol>
+<li>Press <b>Dictate</b> and speak. A recording can last 6 minutes.</li>
+<li>Choose <b>Send recording</b>, or <b>Cancel</b> to delete it. The text appears at the end of the message box, on every device that shows this agent.</li>
+<li>Check the text and send the message. The agent gets nothing before that.</li>
+</ol>
+<p>You can start the next recording before the text of the last one arrives. The texts appear in the order in which you sent the recordings. If a recording fails, choose <b>Try again</b> or <b>Discard</b>.</p>
+<p>Dictation detects the language. To write names and terms correctly, it uses the last 20 messages of the chat.</p>
+<h2>Call an agent</h2>
+<p>Choose <b>Call</b> at the top of the chat. You talk with the agent in its own conversation. The chat shows what you say as a message, and the agent speaks its answer. If you speak while it speaks, it stops. <a href="/docs/addons/codex/">Codex</a> agents use their own voice.</p>
+<h2>Speech model</h2>
+<p>The speech model turns your voice into text, for dictation and calls. Choose it on the setup page:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Model</th><th scope="col">Difference</th><th scope="col">Download</th><th scope="col">Memory</th></tr></thead>
+<tbody><tr><td><b>Large v3</b>, the default</td><td>It writes the most accurate text.</td><td>1.6 GB on a Mac, 1.1 GB on Windows</td><td>about 2 GB</td></tr>
+<tr><td><b>Large v3 turbo</b></td><td>It is faster. It gets fewer names and English terms right.</td><td>0.9 GB on a Mac, 0.6 GB on Windows</td><td>about 1 GB</td></tr></tbody></table></div>
+<p>Large v3 uses 2.7 GB at most on a Mac. On Windows, it uses graphics memory. A model leaves the memory 30 seconds after its last use. You can set up to 1 hour with <b>Keep it in memory for</b> on the setup page.</p>
+<h2>Voice for calls</h2>
+<p>A call also needs a voice. Choose the <b>Voice model</b> on the setup page:</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Model</th><th scope="col">Start of the answer</th><th scope="col">Voices</th><th scope="col">Download</th><th scope="col">Memory in a call</th></tr></thead>
 <tbody><tr><td><b>ZONOS3-Mini</b>, the default</td><td>At once</td><td>Ximena, Rodrigo</td><td>1.1 GB</td><td>about 1.2 GB</td></tr>
-<tr><td><b>Supertonic 3</b></td><td>Later, most of all while the computer is busy</td><td>Female 1 to 5, Male 1 to 5</td><td>0.4 GB</td><td>about 0.5 GB</td></tr></tbody></table></div>
-<p>After you choose the other model, download it there. The old one works until the new one is ready and is then deleted. The license of Supertonic 3 forbids some uses, and you must keep to it. Read <a href="https://huggingface.co/Supertone/supertonic-3">its license</a> before you choose it.</p>
-<p><b>Voice</b> sets who speaks. <b>Speed of the voice</b> goes from 1x to 2x and starts at 1.5x. A change holds from the next call on. On Windows, a fast call needs a graphics chip.</p>
-<p>The speech model, the voice and the detection of the end of your speech all run on the computer of the agent. The sound goes to no outside service. What you say goes to the agent as text, and so to its company. See <a href="/privacy/">Privacy</a>.</p>
-<p>The sound goes straight between your device and that computer when it can. If it cannot, it goes through the SSH connection that sw8shop already has. It can then come a little later, and stutter in a weak network. You need no VPN, but one such as Tailscale can give better sound outside your own network. <code>sw8shop daemon firewall</code> shows if the firewall of the computer lets the sound in directly.</p>
-<h2>Models</h2>
-<ul>
-<li>Speech: Whisper large-v3 and large-v3-turbo by OpenAI. The files for a Mac are Apache-2.0. The files for Windows come from whisper.cpp, MIT.</li>
-<li>Voice: ZONOS3-Mini by Zyphra, Apache-2.0, or Supertonic 3 by Supertone, OpenRAIL-M, with ONNX Runtime by Microsoft, MIT.</li>
-<li>End of speech: Smart Turn by Pipecat, BSD-2-Clause.</li>
-</ul>
-<h2>Speed and memory</h2>
-<p>These times were measured with Whisper large-v3 already in memory:</p>
+<tr><td><b>Supertonic 3</b></td><td>Later, especially when the computer is busy</td><td>Female 1 to 5, Male 1 to 5</td><td>0.4 GB on a Mac, 0.5 GB on Windows</td><td>about 0.5 GB</td></tr></tbody></table></div>
+<p>The license of Supertonic 3 forbids some uses, and you must follow it. Read <a href="https://huggingface.co/supertone-oss-archive/supertonic-3">the license</a> before you choose this model.</p>
+<p><b>Voice</b> sets who speaks. <b>Speed of the voice</b> goes from 1x to 2x, and the default is 1.5x. A change applies from the next call.</p>
+<p>If you choose another speech model or voice model, download it on the setup page. The old model works until the new one is ready. Dictation then deletes the old one.</p>
+<h2>Sound of a call</h2>
+<p>The sound goes directly between your device and the computer of the agent if the network allows it. If not, it goes through the SSH connection of sw8shop. The sound can then lag, or stutter in a weak network. On a Mac, <code>sw8shop daemon firewall</code> shows if the firewall lets the sound in directly.</p>
+<p>The call needs no VPN of its own, but your device must reach the computer. Outside your own network, a VPN such as Tailscale can also improve the sound. On Windows, calls need a graphics chip to be fast.</p>
+<h2>Privacy</h2>
+<p>All models run on the computer of the agent. The sound stays between your own devices. The text is a message to the agent, so the company of the agent gets it, such as Anthropic for Claude Code. This applies to dictated messages that you send and to everything that you say in a call.</p>
+<p>Dictation deletes a recording when its text arrives. If a recording fails or contains no speech, it stays until you choose <b>Discard</b>. See <a href="/privacy/">Privacy</a>.</p>
+<h2>Speed</h2>
+<p>We measured these times with Large v3 already in memory:</p>
 <div class="table"><table>
-<thead><tr><th scope="col">Speech</th><th scope="col">Mac with M4</th><th scope="col">Windows laptop with RTX 4060</th></tr></thead>
+<thead><tr><th scope="col">Speech</th><th scope="col">A recent Mac</th><th scope="col">A PC with a mid-range graphics card</th></tr></thead>
 <tbody><tr><td>3 seconds</td><td>1.2 seconds</td><td>0.4 seconds</td></tr>
 <tr><td>9 seconds</td><td>1.5 seconds</td><td>0.6 seconds</td></tr>
 <tr><td>29 seconds</td><td>2.7 seconds</td><td>1.4 seconds</td></tr>
 <tr><td>3 minutes</td><td>about 18 seconds</td><td>9.3 seconds</td></tr></tbody></table></div>
-<p>On Windows, Dictation uses the graphics chip. The weaker chip of the same laptop needed 4.7 seconds for 29 seconds of speech. Without a usable chip, expect about 14 seconds for each 30 seconds of speech.</p>
-<p>Whisper large-v3 uses about 2.1 GB of memory on a Mac, 2.7 GB at most, and about 2 GB of graphics memory on Windows. A model leaves the memory 30 seconds after the last use. To change that, up to 1 hour, set <b>Keep it in memory for</b> on the setup page.</p>
+<p>On Windows, Dictation uses the graphics chip. A weaker graphics chip needed 4.7 seconds for 29 seconds of speech. Without a usable graphics chip, 30 seconds of speech take about 14 seconds.</p>
 <h2>In a terminal</h2>
 <pre class="terminal" tabindex="0">sw8shop agent dictate NAME FILE.wav
 sw8shop agent dictate NAME --retry ID
 sw8shop agent dictate NAME --discard ID</pre>
-<p>The file is a WAV with 16 kHz, mono and 16 bits. <code>sw8shop agent chat NAME --json</code> shows the message box and the recordings that wait or failed.</p>
+<p>The file must be a WAV with 16 kHz, mono and 16 bits. <code>sw8shop agent chat NAME --json</code> shows the message box and the recordings that wait or failed.</p>
 <h2>Remove</h2>
-<p><code>sw8shop addon uninstall dictation</code> also deletes the models.</p>
+<p>On the setup page, <b>Remove calls</b> deletes the voice. After that, <b>Remove dictation</b> deletes the speech model. <code>sw8shop addon uninstall dictation</code> deletes both.</p>
+<h2>Licenses of the models</h2>
+<ul>
+<li>Speech uses Whisper large-v3 and large-v3-turbo by OpenAI. The files for a Mac have the Apache-2.0 license. The files for Windows come from whisper.cpp and have the MIT license.</li>
+<li>The voice ZONOS3-Mini by Zyphra has the Apache-2.0 license. Supertonic 3 by Supertone has the OpenRAIL-M license. It uses ONNX Runtime by Microsoft with the MIT license.</li>
+<li>Smart Turn by Pipecat detects the end of your speech. It has the BSD-2-Clause license.</li>
+</ul>
+<p class="next">Next: <a href="/docs/commands/">Commands</a></p>
   </article></main>
 </div>
 <footer><div class="wrap">sw8shop <a href="/privacy/">Privacy</a></div></footer>

@@ -36,24 +36,31 @@
     <p class="lead">sw8shop stores your coding agents, their roles and their conversations next to your code. Move the folder to another Mac and the whole team continues there.</p>
     <div class="commands"><div class="command"><span class="os">macOS</span><code>curl -fsSL https://sw8shop.com/install | sh</code></div>
 <div class="command"><span class="os">Windows</span><code>irm https://sw8shop.com/install.ps1 | iex</code></div></div>
-    <p class="fine">For Macs with Apple silicon and Windows 11 on x64. Works with your own Claude Code.</p>
+    <p class="fine">For Macs with Apple silicon and Windows 11 on x64. Works with your own Claude Code, Codex and Antigravity.</p>
   </div>
   <div class="wrap">
     <picture class="shot">
-      <source media="(max-width: 40rem)" srcset="/images/agent-phone.png" width="1200" height="1340">
-      <img src="/images/agent.png" width="2240" height="1340" alt="The storefront project in sw8shop, with four agents and a dev server. The cart agent needs an answer: its terminal shows a code change and asks to run the cart tests.">
+      <source media="(max-width: 40rem)" srcset="/images/chat.png" width="780" height="1688">
+      <img src="/images/window.png" width="2360" height="1520" alt="The project storefront in sw8shop, with four agents. The chat of the agent cart shows its code change, a message from the reviewer, and a question: may it run the cart tests?">
     </picture>
   </div>
+
+  <section class="part wrap" aria-labelledby="existing">
+    <div>
+      <h2 id="existing">Start with the project you have</h2>
+      <p>Give the setup agent your folder and say what you want. It reads the project and proposes a team: who owns what, the rules and the first task. Your files stay where they are, and nothing changes before you approve.</p>
+      <p>If you have no project yet, say what you want to build.</p>
+    </div>
+    <picture class="shot">
+      <source media="(max-width: 40rem)" srcset="/images/existing-phone.png" width="702" height="988">
+      <img src="/images/existing.png" width="2360" height="1212" loading="lazy" alt="A chat with the setup agent. The user named the folder ~/code/storefront and asked to turn it into a sw8shop project. Beside the chat is the proposal: the existing folder, the changed file AGENTS.md, and the agents lead, cart, checkout and reviewer with what each one owns.">
+    </picture>
+  </section>
 
   <section class="part split wrap" aria-labelledby="folder">
     <div>
       <h2 id="folder">The team is part of the project</h2>
-      <p>Usually the code is in one place and the chats of your agents are in another, tied to one computer. In sw8shop they share a folder.</p>
-      <dl>
-        <dt>Move it</dt><dd>The agents resume the same conversations on the other Mac.</dd>
-        <dt>Copy it</dt><dd>You get a second team that knows everything so far and goes its own way.</dd>
-        <dt>Delete it</dt><dd>The project and its agents are gone.</dd>
-      </dl>
+      <p>Usually the code is in one place and the chats of your agents are in another, tied to one computer. In sw8shop they share a folder. Move it to another Mac, and the agents continue the same conversations. Copy it, and you get a second team that knows everything so far.</p>
     </div>
     <div class="tree" role="img" aria-label="The folder storefront contains src, tests and .sw8shop. The .sw8shop folder holds the agents lead, cart, checkout and reviewer with their roles, their conversations, and the project's addons and settings.">
       <b>storefront/</b>
@@ -71,13 +78,30 @@
     </div>
   </section>
 
-  <section class="part split wrap" aria-labelledby="team">
+  <section class="part split wrap" aria-labelledby="phone">
     <div>
-      <h2 id="team">One prompt sets up the whole project</h2>
-      <p>Write what you want to build. You get a proposal for the folders, the agents, what each one owns, the rules and the first task.</p>
-      <p>Change what you like. Nothing is created before you approve.</p>
+      <h2 id="phone">Your agents on your phone</h2>
+      <p>The iPhone app shows the same projects and the same chats. Read what an agent did, answer its question and give it the next task.</p>
+      <p><b>You can also call an agent.</b> Talk about the work while it continues, from the phone or at the computer. Codex agents have their own voice. The Dictation addon gives a voice to the others.</p>
+      <p class="fine">iPhone app: open test in preparation</p>
     </div>
-    <div class="shot"><img src="/images/team.png" width="1640" height="1710" loading="lazy" alt="A proposal for a new project named storefront, with its folders, four agents and what each one owns, a first task and a rule: never merge without passing tests."></div>
+    <div class="phones">
+      <img src="/images/chat.png" width="780" height="1688" loading="lazy" alt="The chat of the agent cart on the iPhone, with its code change and a question: may it run the cart tests?">
+      <img src="/images/call.png" width="780" height="1688" loading="lazy" alt="A call with the agent cart on the iPhone. It speaks while it runs the cart tests. Below are the keys Mute, Hang up and Speaker.">
+    </div>
+  </section>
+
+  <section class="part split wrap" aria-labelledby="computers">
+    <div>
+      <h2 id="computers">All your computers in one window</h2>
+      <p>Connect a Mac in the office or a Windows laptop at home. Their projects show beside those of this computer, and their agents continue when you close the window.</p>
+      <p>sw8shop connects over your own <code>ssh</code>. If your computers are in a Tailscale network, sw8shop finds them there, and the connection also works away from home.</p>
+      <p><a href="/docs/connect/">Connect a computer</a></p>
+    </div>
+    <picture class="shot">
+      <source media="(max-width: 40rem)" srcset="/images/computers-phone.png" width="780" height="1688">
+      <img src="/images/computers.png" width="1400" height="1280" loading="lazy" alt="The sidebar of sw8shop lists This computer, studio and laptop, each with a project and its agents. The chat of the agent server on studio is open. The project website on laptop needs an answer.">
+    </picture>
   </section>
 
   <section class="last" aria-labelledby="install">

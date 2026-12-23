@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installation · sw8shop docs</title>
-<meta name="description" content="Supported systems, what the sw8shop installer does, where it puts files and how to update.">
+<meta name="description" content="Supported systems, what the sw8shop installer does and where it puts files.">
 <link rel="canonical" href="https://sw8shop.com/docs/install/">
 <meta property="og:title" content="Installation · sw8shop docs">
-<meta property="og:description" content="Supported systems, what the sw8shop installer does, where it puts files and how to update.">
+<meta property="og:description" content="Supported systems, what the sw8shop installer does and where it puts files.">
 <meta property="og:site_name" content="sw8shop">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sw8shop.com/docs/install/">
@@ -34,8 +34,11 @@
   <nav aria-label="Docs"><ul>
     <li><a href="/docs/">Getting started</a></li>
     <li><a href="/docs/install/" aria-current="page">Installation</a></li>
-    <li><a href="/docs/core/">Core</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
     <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
     <li><a href="/docs/iphone/">iPhone</a></li>
     <li><a href="/docs/addons/">Addons</a></li>
     <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
@@ -46,56 +49,47 @@
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
     <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
     <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Installation</h1>
+<p>Run this command in Terminal on a Mac, or in PowerShell on Windows:</p>
 <div class="commands"><div class="command"><span class="os">macOS</span><code>curl -fsSL https://sw8shop.com/install | sh</code></div>
 <div class="command"><span class="os">Windows</span><code>irm https://sw8shop.com/install.ps1 | iex</code></div></div>
 <h2>Supported systems</h2>
-<p>macOS on Apple silicon, and Windows 11 on x64. We have not tested yet which macOS version is the oldest that works. Windows 10 may work if it has OpenSSH 8.1 or newer, which checks the signature, but we have not tested it. Intel Macs, Windows on Arm and Linux are not supported.</p>
+<p>sw8shop supports macOS on Apple silicon and Windows 11 on x64. It does not support Intel Macs, Windows on Arm or Linux.</p>
+<p>We do not know the oldest macOS version that works. We have not tested Windows 10. It needs at least OpenSSH 8.1 to check the signature.</p>
 <h2>What it installs</h2>
-<p>On macOS:</p>
+<p>The installer puts these files on a Mac:</p>
 <div class="table"><table>
 <thead><tr><th scope="col">What</th><th scope="col">Where</th></tr></thead>
 <tbody><tr><td>Command line tool</td><td><code>~/.local/bin/sw8shop</code></td></tr>
 <tr><td>App</td><td><code>~/Applications/sw8shop.app</code></td></tr>
 <tr><td>Data</td><td><code>~/.sw8shop</code></td></tr></tbody></table></div>
-<p>On Windows:</p>
+<p>It puts these files on Windows:</p>
 <div class="table"><table>
 <thead><tr><th scope="col">What</th><th scope="col">Where</th></tr></thead>
 <tbody><tr><td>Command line tool</td><td><code>%USERPROFILE%\.local\bin\sw8shop.exe</code></td></tr>
 <tr><td>App</td><td><code>%USERPROFILE%\.local\bin\sw8-app.exe</code>, in the Start menu as <b>sw8shop</b></td></tr>
 <tr><td>Data</td><td><code>%USERPROFILE%\.sw8shop</code></td></tr></tbody></table></div>
-<p>The Windows folder also gets Microsoft's console for the terminals (<code>conpty.dll</code>, <code>OpenConsole.exe</code> and its license) and <code>sw8shop-uninstall.ps1</code>.</p>
-<p>It installs no addons. Install them in the app in the computer's <b>Addons</b> tab, or see <a href="/docs/addons/">Addons</a>. Claude Code, Codex and Antigravity themselves are not included. Install at least one of them and sign in with your own account: <a href="https://code.claude.com/docs">Claude Code</a>, <a href="https://developers.openai.com/codex">Codex</a> or <a href="https://antigravity.google/docs/getting-started/">Antigravity</a>.</p>
+<p>In these docs, <code>.sw8shop</code> in your home folder holds the data of the computer. Each project folder has its own <code>.sw8shop</code> with the data of the project.</p>
+<p>On Windows, the folder <code>.local\bin</code> also gets <code>sw8shop-uninstall.ps1</code> and Microsoft's console for the terminals. The console has the files <code>conpty.dll</code> and <code>OpenConsole.exe</code>, and its license.</p>
+<p>The installer does not install <a href="/docs/addons/">addons</a> or agent programs. Install at least one agent program and sign in with your own account: <a href="https://code.claude.com/docs">Claude Code</a>, <a href="https://developers.openai.com/codex">Codex</a> or <a href="https://antigravity.google/docs/getting-started/">Antigravity</a>.</p>
+<p>sw8shop has the MIT license. Parts made by others keep their own licenses. Their texts are in <code>sw8shop-LICENSES.txt</code> beside the command line tool.</p>
 <h2>What the script does</h2>
 <ol>
-<li>Downloads the release for your system from <code>sw8shop.com</code>.</li>
-<li>Checks its signature and checksums with <code>ssh-keygen</code>. If one is wrong, it installs nothing.</li>
-<li>The new <code>sw8shop</code> installs itself in the places above. If sw8shop was already running, it starts the new version in its place, and the agents start again in their conversations. If that fails, the old version stays.</li>
-<li>On macOS, if <code>sw8shop</code> is not in your <code>PATH</code>, it adds a link or prints the line to add. On Windows, it adds the folder to your user <code>PATH</code>.</li>
+<li>The script downloads the release for your system from <code>sw8shop.com</code>.</li>
+<li>It checks the signature and the checksums with <code>ssh-keygen</code>. If one is wrong, it installs nothing.</li>
+<li>The new <code>sw8shop</code> installs itself in the places above. If sw8shop already runs, the new version replaces it, and the agents start again in their conversations. If the new version fails to start, the old version stays.</li>
+<li>On a Mac, if <code>sw8shop</code> is not in your <code>PATH</code>, it adds a link or prints the line to add. On Windows, it adds the folder to your user <code>PATH</code>.</li>
 </ol>
-<p>It installs for your user only and needs no administrator rights. On macOS it does not change your shell profile. The app is not notarized by Apple, and the Windows programs are not signed. Windows SmartScreen does not ask, but Smart App Control, if it is on, can block them. You can read <a href="/install">the macOS script</a> or <a href="/install.ps1">the Windows script</a> first.</p>
-<h2>Update</h2>
-<p>sw8shop looks for a new version when it starts and once a day. It asks <code>sw8shop.com</code> and sends no name, ID or version of yours. You cannot turn this off, but it installs nothing without your click, unless you turn on automatic updates.</p>
-<p>When there is a new version, <b>Update sw8shop</b> shows under the computer in the sidebar, on the phone too. Click it and confirm. If agents work at that moment, you can choose <b>Update when they are idle</b>. The computer's <b>Settings</b> also have <b>Check for updates</b> and <b>Install</b>. Or run:</p>
-<pre class="terminal" tabindex="0">sw8shop update --check
-sw8shop update
-sw8shop update --when-idle
-sw8shop update --cancel</pre>
-<p>The first only looks, and the second installs at once. The third installs when no agent there works, and the last ends that waiting.</p>
-<p>An update installs the newest release of the command line tool and the app, then the newest version of each official addon that you installed, before the agents start again.</p>
-<p>A new release stops all agents and terminals. The new version starts the agents again, each in its conversation. Plain terminals end. An open window uses the new version when you open it again.</p>
-<p>Addons can get a new version without a new release. <b>Update</b> in the computer's <b>Addons</b> tab or <code>sw8shop addon update</code> installs it and stops nothing. A running agent uses the new version from its next start. Until then the window and <code>sw8shop agent ls</code> show the version that it waits for.</p>
-<p>With <b>Install updates automatically</b> or <code>sw8shop update --auto on</code>, a computer installs new versions of sw8shop and the official addons by itself. It installs sw8shop only when its agents are idle and no terminal, project setup chat or addon page is open there.</p>
-<h2>Update from 0.1.12 or older</h2>
-<p>These versions cannot update to a newer one by themselves. Run the install command above once. Later versions update themselves.</p>
-<h2>Uninstall</h2>
-<p>On a Mac, close the sw8shop window and run this in Terminal:</p>
-<pre class="terminal" tabindex="0">sw8shop uninstall</pre>
-<p>This stops sw8shop with all its agents and removes the app, the command and the link that the installer made. Your data in <code>~/.sw8shop</code> and your project folders stay, and a new install goes on with them.</p>
-<p>On Windows, uninstall <b>sw8shop</b> in Settings &gt; Apps &gt; Installed apps. This stops sw8shop and removes its programs and entries. Your data in <code>%USERPROFILE%\.sw8shop</code> and your project folders stay.</p>
-<p class="next">Next: <a href="/docs/core/">Core</a></p>
+<p>The script installs sw8shop for your user only and needs no administrator rights. It does not change your shell profile on a Mac. You can read <a href="/install">the macOS script</a> or <a href="/install.ps1">the Windows script</a> before you run it.</p>
+<p>Apple has not notarized the app, and the Windows programs are not signed. Windows SmartScreen does not ask. If Smart App Control is on, it can block them.</p>
+<p>To update or uninstall sw8shop, see <a href="/docs/update/">Update and remove</a>.</p>
+<p class="next">Next: <a href="/docs/projects/">Projects and agents</a></p>
   </article></main>
 </div>
 <footer><div class="wrap">sw8shop <a href="/privacy/">Privacy</a></div></footer>

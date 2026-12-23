@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting started · sw8shop docs</title>
-<meta name="description" content="Install sw8shop and create your first project.">
+<meta name="description" content="Install sw8shop, create a project and give its agents their first task.">
 <link rel="canonical" href="https://sw8shop.com/docs/">
 <meta property="og:title" content="Getting started · sw8shop docs">
-<meta property="og:description" content="Install sw8shop and create your first project.">
+<meta property="og:description" content="Install sw8shop, create a project and give its agents their first task.">
 <meta property="og:site_name" content="sw8shop">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sw8shop.com/docs/">
@@ -34,8 +34,11 @@
   <nav aria-label="Docs"><ul>
     <li><a href="/docs/" aria-current="page">Getting started</a></li>
     <li><a href="/docs/install/">Installation</a></li>
-    <li><a href="/docs/core/">Core</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
     <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
     <li><a href="/docs/iphone/">iPhone</a></li>
     <li><a href="/docs/addons/">Addons</a></li>
     <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
@@ -46,23 +49,69 @@
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
     <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
     <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Getting started</h1>
-<p>You need a Mac with Apple silicon or a PC with Windows 11 on x64, with <a href="https://code.claude.com/docs">Claude Code</a>, <a href="https://developers.openai.com/codex">Codex</a> or <a href="https://antigravity.google/docs/getting-started/">Antigravity</a> installed and signed in.</p>
-<h2>1. Install</h2>
+<p>A sw8shop project is a folder with a team of AI agents. Follow these steps to install sw8shop, create a project and give its agents the first task.</p>
+<h2>1. Prepare an agent program</h2>
+<p>You need a Mac with Apple silicon, or a PC with Windows 11 on x64. sw8shop runs agent programs with your own account. Install at least one of these programs on that computer and sign in:</p>
+<ul>
+<li><a href="https://code.claude.com/docs">Claude Code</a></li>
+<li><a href="https://developers.openai.com/codex">Codex</a></li>
+<li><a href="https://antigravity.google/docs/getting-started/">Antigravity</a></li>
+</ul>
+<h2>2. Install sw8shop</h2>
+<p>Run this command in Terminal on a Mac, or in PowerShell on Windows:</p>
 <div class="commands"><div class="command"><span class="os">macOS</span><code>curl -fsSL https://sw8shop.com/install | sh</code></div>
 <div class="command"><span class="os">Windows</span><code>irm https://sw8shop.com/install.ps1 | iex</code></div></div>
-<h2>2. Open the app</h2>
-<p>On a Mac, open <code>sw8shop.app</code> in the Applications folder of your home folder. On Windows, open <b>sw8shop</b> in the Start menu.</p>
-<h2>3. Install addons</h2>
-<p>sw8shop comes without addons. Click your computer in the sidebar, open its <b>Addons</b> tab and install the ones you want, at least Claude Code, Codex or Antigravity.</p>
-<h2>4. Create a project</h2>
-<p>In the sidebar, open the group of your Mac and choose <b>+ Start new project</b>. Choose an agent, a model and an effort level, then describe what you want to build.</p>
-<p>The agent proposes the folders, the team and the addons beside the chat. Change the proposal or ask for changes, then choose <b>Create project</b>. Nothing is created before that.</p>
-<p>Until then it is a draft in the sidebar. The agent gives it a name, which also becomes the name of the project. To choose your own, right-click the draft, or press it long on the phone, and choose <b>Rename…</b>. The same menu deletes it.</p>
-<p>All agents of the new project start and wait for their first task. New projects go into <code>~/sw8shop/</code>. To choose another folder, use <b>Change…</b> beside <b>New projects</b> in the computer's <b>Settings</b> tab, or <code>sw8shop project folder PATH</code>. The projects that exist stay where they are. For a sw8shop project in another folder, choose <b>Open existing project…</b>. To go on with the Claude Code, Codex or Antigravity conversations of a folder, see <a href="/docs/import/">Import agents</a>.</p>
-<p>In a terminal, <code>sw8shop project create NAME</code> makes an empty project that is off, in the folder of new projects. With <code>--path PATH</code> it uses that folder, such as a repository, or makes it. <code>sw8shop --help</code> ends with the next steps: add addons and agents, then turn the project on.</p>
+<h2>3. Open the app</h2>
+<p>On a Mac, the app is in the Applications folder of your home folder. To open it from Terminal, run <code>open ~/Applications/sw8shop.app</code>. On Windows, open <b>sw8shop</b> in the Start menu.</p>
+<h2>4. Install an addon</h2>
+<p>sw8shop needs an addon for each agent program, and it comes without addons.</p>
+<ol>
+<li>Click your computer in the sidebar.</li>
+<li>Open the <b>Addons</b> tab.</li>
+<li>Install the addon with the name of your agent program.</li>
+</ol>
+<p>Install <b>Files</b> too if you want to see the project's files in the app. You can install the <a href="/docs/addons/">other addons</a> later.</p>
+<h2>5. Plan the project</h2>
+<ol>
+<li>In the sidebar, choose <b>+ Start new project</b>.</li>
+<li>Under the text box, choose the agent program, a model and an effort level.</li>
+<li>Write what you want to build.</li>
+<li>If you have files for the project, add them with <b>+ Files or folders</b>.</li>
+<li>Send the message. A setup agent answers and asks for the facts that it needs.</li>
+<li>Read the proposal beside the chat. It shows the folders, the agents, what each agent owns, the rules and the addons.</li>
+<li>If you want changes, ask for them in the chat, or choose <b>Edit</b> and change the proposal yourself.</li>
+<li>Choose <b>Create project</b>. sw8shop creates nothing before this step.</li>
+</ol>
+<p>sw8shop puts the project into the folder <code>sw8shop</code> in your home folder. Before you create it, the project is a draft in the sidebar. To rename or delete a draft, right-click it.</p>
+<h2>6. Give the first task</h2>
+<p>Agents run under your user account and can change files and run commands. A new agent does much of this without a question, even if your own settings of the agent program are stricter. To make an agent ask more, choose a stricter <a href="/docs/permissions/">permission level</a> beside its message box first.</p>
+<p>All agents of the new project start and wait for a task. The app opens the chat of the first agent, which leads the team. If the proposal had a first task, it is in the message box. Read or change it, then press Enter. The agents can write to each other, so the lead can give work to the others.</p>
+<h2>7. Answer an agent</h2>
+<p>If an agent waits for you, the sidebar shows <b>!</b> and the question at its name. Open the agent and answer the card above the message box. If an agent of another project waits, a button in the sidebar names that project.</p>
+<p>You can close the app while the agents work. They work only while the computer is awake. If the computer slept and an agent stands still, send it a message.</p>
+<h2 id="existing">Use a folder that you already have</h2>
+<p>sw8shop can set up the project in an existing folder, such as a repository with your code.</p>
+<ol>
+<li>Choose <b>+ Start new project</b>.</li>
+<li>Add the folder with <b>+ Files or folders</b>, or write its path.</li>
+<li>Write that the project belongs in this folder, and say what the team must do. Send the message.</li>
+<li>Read the proposal. It names the files that change. The setup agent also finds your old conversations in the folder and proposes to continue them.</li>
+<li>Choose <b>Create project</b>. Your files stay where they are. sw8shop adds the team and its rules to <code>AGENTS.md</code> and keeps your text.</li>
+</ol>
+<h2>Other ways to start</h2>
+<ul>
+<li>If you want to know more about old conversations, read <a href="/docs/import/">Import agents</a>.</li>
+<li>If a folder is already a sw8shop project, for example from another computer, choose <b>Open existing project…</b>.</li>
+<li>If you want an empty project or prefer the terminal, <a href="/docs/projects/#terminal">create a project in a terminal</a>.</li>
+</ul>
+<p>Read <a href="/docs/projects/">Projects and agents</a> next.</p>
 <p class="next">Next: <a href="/docs/install/">Installation</a></p>
   </article></main>
 </div>

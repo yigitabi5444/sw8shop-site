@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands · sw8shop docs</title>
+<meta name="description" content="Every sw8shop command with an example.">
+<link rel="canonical" href="https://sw8shop.com/docs/commands/">
+<meta property="og:title" content="Commands · sw8shop docs">
+<meta property="og:description" content="Every sw8shop command with an example.">
+<meta property="og:site_name" content="sw8shop">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sw8shop.com/docs/commands/">
+<meta property="og:image" content="https://sw8shop.com/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="sw8shop. Your project folder keeps its agents.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7eedd">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/tektur-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="logo" href="/" aria-label="sw8shop home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 371 63" role="img" aria-label="sw8shop">
+  <path fill="currentColor" fill-rule="evenodd" d="M7 47V5l16 10V5l16 10V5l18 11v31zM11 20h12v10h-12zM26 20h12v10h-12zM41 20h12v10h-12zM11 33h12v10h-12zM26 33h12v10h-12zM41 33h12v10h-12zM3 51h58v8h-58zM14.5 23.5h2.5v4h-2.5zM19 23.5h2.5v4h-2.5zM28.5 23.5h2.5v4h-2.5zM33 23.5h2.5v4h-2.5zM42.5 23.5h2.5v4h-2.5zM47 23.5h2.5v4h-2.5zM14.5 36.5h2.5v4h-2.5zM19 36.5h2.5v4h-2.5zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5zM42.5 36.5h2.5v4h-2.5zM47 36.5h2.5v4h-2.5z"/><path fill="#e8743b" fill-rule="evenodd" d="M26 33h12v10h-12zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5z"/>
+  <g transform="translate(74 59) scale(0.0657)"><g transform="scale(1 -1)" fill="currentColor"><path transform="translate(0 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(592 0)" d="M117 0 30 560H173L233 120H270L348 506H492L570 120H607L667 560H810L723 0H495L420 360L345 0Z"/><path transform="translate(1432 0)" d="M208 413H454V584H208ZM192 116H476V309H192ZM146 0 38 108V298L123 366L58 417V592L166 700H496L604 592V417L539 366L624 298V108L516 0Z"/><path transform="translate(2094 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(2686 0)" d="M52 0V700H194V560H458L568 450V0H426V440H194V0Z"/><path transform="translate(3306 0)" d="M45 106V454L151 560H449L555 454V106L449 0H151ZM187 116H413V444H187Z"/><path transform="translate(3906 0)" d="M52 -140V560H461L575 446V114L461 0H194V-140ZM433 440H194V120H433Z"/></g></g>
+</svg></a>
+  <nav aria-label="Main"><a href="/docs/" aria-current="true">Docs</a> <a href="/docs/install/">Install</a></nav>
+</header>
+<div class="docs wrap">
+  <nav aria-label="Docs"><ul>
+    <li><a href="/docs/">Getting started</a></li>
+    <li><a href="/docs/install/">Installation</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
+    <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
+    <li><a href="/docs/iphone/">iPhone</a></li>
+    <li><a href="/docs/addons/">Addons</a></li>
+    <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
+    <li><a class="sub" href="/docs/addons/codex/">Codex</a></li>
+    <li><a class="sub" href="/docs/addons/antigravity/">Antigravity</a></li>
+    <li><a class="sub" href="/docs/addons/files/">Files</a></li>
+    <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
+    <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
+    <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
+    <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/" aria-current="page">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
+  </ul></nav>
+  <main id="main"><article>
+<h1>Commands</h1>
+<p>Almost everything that sw8shop does in the app also works in a terminal. You can start a call only in the app. Agents can use most of these commands, and <a href="/docs/permissions/">Permissions</a> lists the exceptions. <code>sw8shop --help</code> lists them, and <code>sw8shop agent prompt --help</code> explains one.</p>
+<ul>
+<li>In a project's folder, a command means that project. Elsewhere, add <code>--project NAME</code>.</li>
+<li><code>--json</code> gives the output as JSON for a script.</li>
+<li>A command starts sw8shop in the background if it does not run, except over <code>ssh</code>.</li>
+<li><code>sw8shop --skill</code> prints the guide for agents. An agent outside sw8shop, such as Claude Desktop, can read it to work with your projects.</li>
+</ul>
+<h2>Projects</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody><tr><td><code>sw8shop project create shop</code></td><td>Makes an empty project that is off. <code>--path FOLDER</code> uses that folder.</td></tr>
+<tr><td><code>sw8shop project open ~/code/shop</code></td><td>Opens a folder that is a project already.</td></tr>
+<tr><td><code>sw8shop project ls</code></td><td>Lists the projects.</td></tr>
+<tr><td><code>sw8shop project on shop</code></td><td>Turns the project on and starts its agents.</td></tr>
+<tr><td><code>sw8shop project off shop</code></td><td>Ends everything in the project. Agents and chats stay.</td></tr>
+<tr><td><code>sw8shop project rename shop store</code></td><td>Changes the name. The folder keeps its name.</td></tr>
+<tr><td><code>sw8shop project delete shop</code></td><td>Ends the project and forgets it. The folder stays, unless you add <code>--trash</code>.</td></tr>
+<tr><td><code>sw8shop project conversations FOLDER</code></td><td>Lists old conversations that can become <a href="/docs/import/">agents</a>.</td></tr></tbody></table></div>
+<h2>Agents</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody><tr><td><code>sw8shop agent add amy --provider claude</code></td><td>Adds an agent. Also <code>--model</code>, <code>--effort</code>, <code>--folder</code> and <code>--continue ID</code>.</td></tr>
+<tr><td><code>sw8shop agent ls</code></td><td>Lists the agents and their states.</td></tr>
+<tr><td><code>sw8shop agent start amy</code></td><td>Starts a stopped agent. <code>--new</code> starts a new conversation.</td></tr>
+<tr><td><code>sw8shop agent stop amy</code></td><td>Stops it until you start it again.</td></tr>
+<tr><td><code>sw8shop agent restart amy</code></td><td>Starts its program again in the same conversation.</td></tr>
+<tr><td><code>sw8shop agent archive amy</code></td><td>Puts it away. <code>agent unarchive amy</code> brings it back.</td></tr>
+<tr><td><code>sw8shop agent rename amy bea</code></td><td>Changes the name.</td></tr>
+<tr><td><code>sw8shop agent set amy --model MODEL</code></td><td>Changes <code>--model</code>, <code>--effort</code>, <code>--permission</code> or <code>--folder</code>. <code>agent chat amy --json</code> lists the values.</td></tr>
+<tr><td><code>sw8shop agent remove amy</code></td><td>Takes it out of the project. You cannot bring it back. Archive it instead if you may want it back.</td></tr>
+<tr><td><code>sw8shop agent update-cli</code></td><td>Shows or <a href="/docs/update/#cli">updates</a> the agent programs.</td></tr></tbody></table></div>
+<h2>Talk with an agent</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody><tr><td><code>sw8shop agent prompt amy "TEXT"</code></td><td>Sends a message. <code>--file PATH</code> adds a file, <code>--wait</code> waits for the end of the turn, and <code>-</code> reads the text from stdin.</td></tr>
+<tr><td><code>sw8shop agent wait amy --until idle</code></td><td>Waits for a state. <code>blocked</code> is <b>Needs you</b> in the app. The others are <code>idle</code>, <code>working</code>, <code>error</code>, <code>stopped</code> and <code>done</code>. Only addons from others use <code>done</code>.</td></tr>
+<tr><td><code>sw8shop agent chat amy</code></td><td>Prints the conversation.</td></tr>
+<tr><td><code>sw8shop agent interrupt amy</code></td><td>Stops the turn.</td></tr>
+<tr><td><code>sw8shop agent attach amy</code></td><td>Opens its terminal in yours. Ctrl-] leaves it. <code>--observe</code> only watches.</td></tr>
+<tr><td><code>sw8shop agent mode amy structured</code></td><td>Moves it back to the chat. <code>terminal</code> moves it into its terminal.</td></tr>
+<tr><td><code>sw8shop agent read amy</code></td><td>Prints the last lines of its terminal.</td></tr>
+<tr><td><code>sw8shop agent send-keys amy 2 enter</code></td><td>Presses keys in its terminal.</td></tr>
+<tr><td><code>sw8shop agent control amy CONTROL</code></td><td>Uses a control of its addon, such as <code>remote_on</code> of Claude Code. <code>agent ls --json</code> lists the controls of each agent.</td></tr>
+<tr><td><code>sw8shop agent dictate amy FILE.wav</code></td><td>Turns a recording into text in the message box.</td></tr>
+<tr><td><code>sw8shop agent hang-up amy</code></td><td>Ends your call with it.</td></tr></tbody></table></div>
+<h2>Addons</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody><tr><td><code>sw8shop addon ls</code></td><td>In a project, lists its addons and their actions. Elsewhere, lists the installed ones. <code>--official</code> lists the official ones.</td></tr>
+<tr><td><code>sw8shop addon install files</code></td><td>Installs the newest official one on this computer. <code>./FOLDER</code> installs one from a folder.</td></tr>
+<tr><td><code>sw8shop addon enable files</code></td><td>Adds it to the project. <code>addon disable files</code> takes it out.</td></tr>
+<tr><td><code>sw8shop addon update</code></td><td>Updates the official addons.</td></tr>
+<tr><td><code>sw8shop addon uninstall files</code></td><td>Removes it from this computer.</td></tr>
+<tr><td><code>sw8shop addon run machines values</code></td><td>Runs an action of an addon.</td></tr></tbody></table></div>
+<h2>Secrets</h2>
+<p>These need <a href="/docs/addons/secrets/">Secret store</a> in the project.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody><tr><td><code>sw8shop secret create</code></td><td>Makes the vault. <code>secret trust</code> confirms one that came with the project.</td></tr>
+<tr><td><code>sw8shop secret add API_KEY ask</code></td><td>Adds a secret. <code>session</code> instead of <code>ask</code> allows an agent once for its session.</td></tr>
+<tr><td><code>sw8shop secret run API_KEY -- ./deploy.sh</code></td><td>Runs a command with the secret.</td></tr>
+<tr><td><code>sw8shop secret ls</code></td><td>Lists the secrets and the open requests.</td></tr>
+<tr><td><code>sw8shop secret accept ID</code></td><td>Allows a request. <code>secret deny ID</code> denies it.</td></tr>
+<tr><td><code>sw8shop secret mode API_KEY session</code></td><td>Changes how it asks.</td></tr>
+<tr><td><code>sw8shop secret delete API_KEY</code></td><td>Deletes it for good.</td></tr></tbody></table></div>
+<h2>Other computers</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody><tr><td><code>sw8shop machine find</code></td><td>Lists computers on your local network and on Tailscale.</td></tr>
+<tr><td><code>sw8shop machine connect me@studio.local</code></td><td>Connects a <a href="/docs/connect/">computer with sw8shop</a>.</td></tr>
+<tr><td><code>sw8shop machine add me@server</code></td><td>Adds a machine without sw8shop that you reach with <code>ssh</code>.</td></tr>
+<tr><td><code>sw8shop machine ls</code></td><td>Lists the machines.</td></tr>
+<tr><td><code>sw8shop machine rename me@server build</code></td><td>Gives it another name.</td></tr>
+<tr><td><code>sw8shop machine remove me@server</code></td><td>Takes it out of the list.</td></tr>
+<tr><td><code>sw8shop machine logins</code></td><td>Lists the phones and computers that can log in here. <code>--remove NAME</code> ends such a login.</td></tr></tbody></table></div>
+<h2>Terminals and notifications</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody><tr><td><code>sw8shop terminal start -- npm run dev</code></td><td>Runs a command in the background of the project.</td></tr>
+<tr><td><code>sw8shop terminal ls</code></td><td>Lists the terminals.</td></tr>
+<tr><td><code>sw8shop terminal attach ID</code></td><td>Opens one in yours. Ctrl-] leaves it.</td></tr>
+<tr><td><code>sw8shop terminal kill ID</code></td><td>Ends it.</td></tr>
+<tr><td><code>sw8shop notify "TEXT"</code></td><td>Sends you a notification. <code>--image FILE</code> adds a PNG, JPEG or GIF up to 10 MB.</td></tr></tbody></table></div>
+<h2>This computer</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody><tr><td><code>sw8shop settings</code></td><td>Shows the settings of this computer.</td></tr>
+<tr><td><code>sw8shop settings notifications off</code></td><td>Turns notifications <code>on</code> or <code>off</code>.</td></tr>
+<tr><td><code>sw8shop settings discovery off</code></td><td>Shows or hides this computer on the local network.</td></tr>
+<tr><td><code>sw8shop settings auto-update on</code></td><td>Lets sw8shop install updates by itself.</td></tr>
+<tr><td><code>sw8shop settings projects-folder ~/code</code></td><td>Sets the folder for new projects.</td></tr>
+<tr><td><code>sw8shop update</code></td><td>Installs the newest version. See <a href="/docs/update/">Update and remove</a>.</td></tr>
+<tr><td><code>sw8shop uninstall</code></td><td>Removes sw8shop, on a Mac.</td></tr>
+<tr><td><code>sw8shop daemon status</code></td><td>Shows if sw8shop runs. <code>daemon stop</code> stops it with all agents.</td></tr>
+<tr><td><code>sw8shop daemon firewall</code></td><td>Shows on a Mac if the firewall lets the sound of calls in directly.</td></tr></tbody></table></div>
+<p class="next">Next: <a href="/docs/update/">Update and remove</a></p>
+  </article></main>
+</div>
+<footer><div class="wrap">sw8shop <a href="/privacy/">Privacy</a></div></footer>
+<script src="/site.js"></script>
+</body>
+</html>

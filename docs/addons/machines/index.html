@@ -34,8 +34,11 @@
   <nav aria-label="Docs"><ul>
     <li><a href="/docs/">Getting started</a></li>
     <li><a href="/docs/install/">Installation</a></li>
-    <li><a href="/docs/core/">Core</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
     <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
     <li><a href="/docs/iphone/">iPhone</a></li>
     <li><a href="/docs/addons/">Addons</a></li>
     <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
@@ -46,30 +49,42 @@
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
     <li><a class="sub" href="/docs/addons/machines/" aria-current="page">Machine store</a></li>
     <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Machine store</h1>
-<p>A machine is this computer, a remote sw8shop or an SSH host. This addon adds a <b>Machine store</b> tab to the page of the computer and to each project that uses it. It shows the machines of the computer with their memory, CPU, GPU and disk. In a project it also shows which of them the project uses.</p>
-<h2>The machines of a computer</h2>
-<p>sw8shop keeps one list of machines for the whole computer, so a machine that you add once shows in every project. A remote sw8shop joins the list when you pair with it, as described in <a href="/docs/core/">Core</a>. Add an SSH host in the tab, or in a terminal:</p>
+<p>This addon adds a <b>Machine store</b> tab to the page of the computer and to each project that uses it. The tab shows your machines with their memory, CPU, GPU and disk. In a project, it also shows which machines the project uses.</p>
+<p>A machine is one of these:</p>
+<ul>
+<li>This computer</li>
+<li>A remote sw8shop, which is another computer with sw8shop that you <a href="/docs/connect/">connected</a></li>
+<li>An SSH host, which is a computer without sw8shop that you reach with <code>ssh</code></li>
+</ul>
+<h2>The list of machines</h2>
+<p>sw8shop keeps one list for the whole computer, so every project shows the same machines. A remote sw8shop joins the list when you connect to it. Add an SSH host in the tab or in a terminal:</p>
 <pre class="terminal" tabindex="0">sw8shop machine ls
 sw8shop machine add TARGET [NAME]
 sw8shop machine rename TARGET [NAME]
 sw8shop machine remove TARGET</pre>
-<p><code>TARGET</code> is what you give <code>ssh</code>: an alias of your SSH settings or <code>user@host</code>. Set up the login and the host key on this computer, outside sw8shop. Adding a machine that is already in the list changes nothing, and <code>rename</code> without a <code>NAME</code> clears the name.</p>
-<p>In the tab, <b>Rename</b> changes the name and <b>Remove</b> takes a machine out after you confirm. It then goes from every project of this computer. A remote sw8shop also goes from the sidebar and loses this computer's key. Added again, it is a new machine, on only in the project that adds it.</p>
+<p><code>TARGET</code> is the name that you give to <code>ssh</code>: an alias from your SSH settings, or <code>user@host</code>. Set up the login and the host key on this computer first. <a href="/docs/connect/">Connect a computer</a> shows how. If the machine is already in the list, <code>add</code> changes nothing. <code>rename</code> without a <code>NAME</code> removes the name.</p>
+<p>In the tab, <b>Rename</b> changes the name. <b>Remove</b> asks you, then takes the machine out of the list and out of every project of this computer. A remote sw8shop also disappears from the sidebar. Your <code>ssh</code> login there stays. If you add the machine again, it is a new machine and on only in that project.</p>
 <h2>Memory, CPU, GPU and disk</h2>
-<p>The tab reads the values when it opens and when you choose <b>Refresh</b>, never in the background. It reads this computer directly and every other machine through your own <code>ssh</code>, without prompts, and shows a connection or login failure beside the machine. GPU values on Linux come only from NVIDIA cards. Linux is not tested.</p>
+<p>The tab reads the values when it opens and when you choose <b>Refresh</b>. It reads other machines through your own <code>ssh</code> and asks for no password. If a connection or login fails, the tab shows this beside the machine. On Linux, it shows GPU values only for NVIDIA cards. We have not tested Linux.</p>
 <h2>Machines of a project</h2>
-<p>Each project turns machines on or off for itself. Its agents get the machines that are on, and connect to them with the normal <code>ssh</code> command. The switch decides what the agents are told, not what they can reach.</p>
+<p>Turn machines on or off for each project. The agents of the project learn about the machines that are on, and connect to them with <code>ssh</code>. The switch does not block access: an agent can still reach a machine that is off if your <code>ssh</code> can.</p>
 <pre class="terminal" tabindex="0">sw8shop addon run machines list
 sw8shop addon run machines add TARGET [NAME]
 sw8shop addon run machines values [TARGET]</pre>
-<p>Without a project, <code>sw8shop addon run --computer machines values</code> reads the values of this computer.</p>
-<p>A machine that an agent adds is on for its project and off for the others. <code>values</code> without a <code>TARGET</code> reads this computer.</p>
-<p>The project keeps only the IDs of its machines, no address or login. Moved to another computer, a project keeps its remote sw8shops on, and its SSH hosts start off there.</p>
-<h2>From SSH store</h2>
-<p>Machine store replaces SSH store. In a project that used SSH store, run <code>sw8shop addon remove ssh</code> and <code>sw8shop addon add machines</code>. On its first run there, Machine store takes the addresses of SSH store, each one on for that project.</p>
+<p>If an agent adds a machine, it is on for the agent's project and off for the others. <code>values</code> without a <code>TARGET</code> reads this computer. Outside a project, run <code>sw8shop addon run --computer machines values</code>.</p>
+<p>The project folder keeps only the IDs of its machines, without addresses or logins. If you move the project to another computer, its remote sw8shops stay on and its SSH hosts are off.</p>
+<h2>Change from SSH store</h2>
+<p>Machine store replaces SSH store. In a project that used SSH store, run these commands:</p>
+<pre class="terminal" tabindex="0">sw8shop addon disable ssh
+sw8shop addon enable machines</pre>
+<p>When Machine store runs there for the first time, it takes over the addresses of SSH store and turns them on for that project.</p>
 <p class="next">Next: <a href="/docs/addons/dictation/">Dictation</a></p>
   </article></main>
 </div>

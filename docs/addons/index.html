@@ -34,8 +34,11 @@
   <nav aria-label="Docs"><ul>
     <li><a href="/docs/">Getting started</a></li>
     <li><a href="/docs/install/">Installation</a></li>
-    <li><a href="/docs/core/">Core</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
     <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
     <li><a href="/docs/iphone/">iPhone</a></li>
     <li><a href="/docs/addons/" aria-current="page">Addons</a></li>
     <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
@@ -46,19 +49,14 @@
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
     <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
     <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Addons</h1>
-<p>An addon adds one ability to a project, such as running an agent program or a tab for its files. Choose the addons of a project in its <b>Addons</b> tab.</p>
-<p>Each Mac installs its own addons. The project folder records which ones the project uses and keeps their data. If an addon is missing on a Mac, it waits until it is installed there. Addons run with the permissions of your account, so install only addons that you trust.</p>
-<h2>Install and update</h2>
-<p>Click a computer in the sidebar to open its page. Its <b>Addons</b> tab lists the official addons with <b>Install</b> or <b>Update</b>. A project's <b>Addons</b> tab offers <b>Install</b> for one that the project uses and the Mac lacks.</p>
-<pre class="terminal" tabindex="0">sw8shop addon official
-sw8shop addon download ID
-sw8shop addon update
-sw8shop addon uninstall ID</pre>
-<p>The first lists the official addons, the second installs one and the third updates all. The last removes an addon from this computer once no project here uses it.</p>
-<p>To remove an addon that projects still use, choose <b>Uninstall…</b> beside it in the computer's <b>Addons</b> tab, or add <code>--everywhere</code> to the command. This stops its agents, ends its calls and takes it out of every project on this computer. The window first shows what it stops and deletes. What the addon wrote in a project stays there, and the agents stay with their conversations. They can start again when the addon is back.</p>
+<p>An addon adds a feature to a project, such as an agent program or a tab for its files. Install an addon once on each computer, then turn it on in each project that needs it.</p>
 <h2>Official addons</h2>
 <div class="table"><table>
 <thead><tr><th scope="col">Addon</th><th scope="col">What it does</th></tr></thead>
@@ -70,6 +68,26 @@ sw8shop addon uninstall ID</pre>
 <tr><td><a href="/docs/addons/secrets/">Secret store</a></td><td>Keeps the project's secrets encrypted and gives one to an agent's command when you allow it.</td></tr>
 <tr><td><a href="/docs/addons/machines/">Machine store</a></td><td>Shows the machines of this computer with their memory, CPU, GPU and disk, and which of them the project uses.</td></tr>
 <tr><td><a href="/docs/addons/dictation/">Dictation</a></td><td>Turns your speech into text in an agent's message box, and lets you call agents such as Claude Code.</td></tr></tbody></table></div>
+<h2>Install an addon</h2>
+<ol>
+<li>Click the computer in the sidebar and open its <b>Addons</b> tab.</li>
+<li>Choose <b>Install</b> beside the addon.</li>
+<li>Open a project, then its <b>Addons</b> tab, and tick the addon.</li>
+</ol>
+<pre class="terminal" tabindex="0">sw8shop addon ls --official
+sw8shop addon install notes
+sw8shop addon enable notes --project shop
+sw8shop addon disable notes --project shop
+sw8shop addon update
+sw8shop addon uninstall notes</pre>
+<p>Every project on a computer uses the newest version that is installed there. <code>addon update</code> updates all official addons. If you turn an addon off in a project, its data in the project stays.</p>
+<p>The project folder records which addons the project uses. If one is missing on a computer, the project's <b>Addons</b> tab offers to install it.</p>
+<h2>Uninstall an addon</h2>
+<p><code>addon uninstall</code> refuses an addon that a project on this computer uses. To take it out of all projects too, choose <b>Uninstall…</b> in the computer's <b>Addons</b> tab, or add <code>--everywhere</code>. This stops the agents of the addon and ends its calls. The app first shows what it stops and deletes.</p>
+<p>The data of the addon in a project stays. Its agents stay too, with their conversations, and can start again after you install the addon again.</p>
+<h2>Addons from others</h2>
+<p>An addon runs programs with all rights of your user account. Install only addons that you trust. Before sw8shop installs an addon that is not from sw8shop, it asks you. An agent cannot answer this question.</p>
+<pre class="terminal" tabindex="0">sw8shop addon install ./FOLDER</pre>
 <p class="next">Next: <a href="/docs/addons/claude-code/">Claude Code</a></p>
   </article></main>
 </div>

@@ -71,7 +71,7 @@
 <li><b>The project folder:</b> your files, and in its hidden folder <code>.sw8shop</code> the agents' settings and conversations, notes, the encrypted secrets, and copies of the files that you send from your phone or another computer.</li>
 <li><b>The hidden folder <code>.sw8shop</code> in your home folder:</b> the list of projects and computers, messages that you have not sent, waiting notifications, recordings that are not text yet, addons, voice models and logs.</li>
 <li><b>The hidden folder <code>.ssh</code> in your home folder:</b> the keys of the phones and computers that you let in.</li>
-<li><b>The agents' own programs</b> keep their logins and data in their own folders. Codex, for example, keeps a list with the title and first message of each conversation in <code>.codex</code>.</li>
+<li><b>The agents' own programs</b> keep their logins and data in their own folders. Codex, for example, keeps a list with the title and first message of each conversation in <code>.codex</code>. Antigravity keeps the conversations of its agents in its own folder, and the project folder has a copy.</li>
 </ul>
 <p>All of it stays until you delete it.</p>
 
@@ -80,17 +80,17 @@
 <ul>
 <li><b>sw8shop.com</b> for updates and official addons: when you ask for them, and by itself when sw8shop starts and once a day, to see if there is a new version. You cannot turn this off. It installs nothing without your click, unless you turn on automatic updates. This website is hosted by GitHub (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>). It sets no cookies.</li>
 <li><b>Anthropic, npm, Homebrew, GitHub or Google</b> to see if a newer version of an agent's program is out.</li>
-<li><b>Hugging Face</b> for the voice models, only when you press the download button.</li>
+<li><b>Hugging Face</b> for the voice models, and for the voice Supertonic 3 also <b>GitHub</b>, only when you press the download button.</li>
 </ul>
 <p>On your local network, sw8shop shows the name of your computer and a random number, so that your other computers find it. The agents' own programs make more connections, which their companies describe.</p>
 
 <h2>Delete everything</h2>
 <ol>
-<li><b>Computers:</b> in sw8shop, remove the other computers that you added. Both sides then forget each other's keys.</li>
+<li><b>Computers:</b> in sw8shop, forget the other computers that you added. Your own <code>ssh</code> logins there stay. <a href="/docs/connect/">Connect a computer</a> says how to end them.</li>
 <li><b>iPhone:</b> forget your computers in the app, then delete the app. Delete its calls in Recents too. The app's SSH key can stay in the iPhone's Keychain, where no other app can read it. A new install replaces it, and it opens nothing after the next step.</li>
-<li><b>The phone's key on each computer:</b> delete the line with <code>sw8shop:</code> and the name of your phone in <code>.ssh/authorized_keys</code>. If you are an administrator on Windows, it is in <code>%ProgramData%\ssh\administrators_authorized_keys</code>.</li>
-<li><b>sw8shop:</b> <a href="/docs/install/">uninstall it</a>, then delete the folder <code>.sw8shop</code> in your home folder. This also deletes the voice models. On a Mac, also delete <code>~/Library/WebKit/sw8shop</code> and <code>~/Library/Caches/sw8shop</code>, where the window keeps its web data.</li>
-<li><b>Projects:</b> delete the folder <code>.sw8shop</code> in each project folder. This deletes the agents' conversations there.</li>
+<li><b>Logins on each computer:</b> in the <b>Settings</b> of <b>This computer</b>, remove each phone and computer under <b>Can log in here</b>. Then look for lines with <code>sw8shop:</code> in <code>.ssh/authorized_keys</code> and delete those that are left. If you are an administrator on Windows, the file is <code>%ProgramData%\ssh\administrators_authorized_keys</code>.</li>
+<li><b>sw8shop:</b> <a href="/docs/update/#uninstall">uninstall it</a>, then delete the folder <code>.sw8shop</code> in your home folder. This also deletes the voice models. On a Mac, also delete <code>~/Library/WebKit/sw8shop</code> and <code>~/Library/Caches/sw8shop</code>, where the window keeps its web data.</li>
+<li><b>Projects:</b> delete the folder <code>.sw8shop</code> in each project folder. This deletes the agents' conversations there. Those of Antigravity also stay in <code>.gemini/antigravity-cli</code> in your home folder, until you delete them there.</li>
 <li><b>The companies:</b> delete your conversations or your account at Anthropic, OpenAI or Google, and the data of their programs on your computer.</li>
 </ol>
 
@@ -99,7 +99,7 @@
 
 <h2>Contact</h2>
 <p>sw8shop, <a href="mailto:privacy@sw8shop.com">privacy@sw8shop.com</a></p>
-<p class="fine">Last changed: 22 December 2026</p>
+<p class="fine">Last changed: 23 December 2026</p>
 </article></main>
 <footer><div class="wrap">sw8shop <a href="/privacy/">Privacy</a></div></footer>
 <script src="/site.js"></script>

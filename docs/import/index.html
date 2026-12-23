@@ -34,8 +34,11 @@
   <nav aria-label="Docs"><ul>
     <li><a href="/docs/">Getting started</a></li>
     <li><a href="/docs/install/">Installation</a></li>
-    <li><a href="/docs/core/">Core</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
     <li><a href="/docs/import/" aria-current="page">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
     <li><a href="/docs/iphone/">iPhone</a></li>
     <li><a href="/docs/addons/">Addons</a></li>
     <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
@@ -46,45 +49,60 @@
     <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
     <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
     <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
   </ul></nav>
   <main id="main"><article>
 <h1>Import agents</h1>
-<p>If you already worked in a folder with Claude Code, Codex or Antigravity, sw8shop can make that folder a project. Your old conversations then go on as its agents.</p>
-<p>This needs sw8shop 0.1.18 and the newest addons. Run <code>sw8shop update</code> first. We have not tried it on Windows or with very large histories yet.</p>
-<h2>Close the old agents first</h2>
-<p>Close the program that has the conversation open. sw8shop continues a copy, so an open original would go its own way, and both could change the same files. A turn in progress is cut in the copy. sw8shop marks a conversation that is open, but it cannot tell for Antigravity, or for Claude Code on Windows.</p>
+<p>sw8shop can continue your conversations from Claude Code, Codex and Antigravity as agents. The folder where you had them becomes a project.</p>
+<p>We have not tested the import on Windows or with very large histories.</p>
+<h2>Before you import</h2>
+<p>Close the agent program that has the conversation open. sw8shop continues a copy of the conversation. If the original stays open, both can change the same files. If you import during a turn, the copy ends in the middle of that turn.</p>
+<p>sw8shop marks conversations that are open. It cannot detect this for Antigravity, or for Claude Code on Windows.</p>
 <h2>In the app</h2>
 <ol>
 <li>Choose <b>+ Start new project</b>.</li>
-<li>Add the folder with <b>+ Files or folders</b>, or write its path, and say that its agents should come in.</li>
-<li>The setup agent reads the folder and its old conversations. It proposes those that look like lasting agents.</li>
-<li>Check the proposal. It shows which conversation each agent continues and which files change. Under <b>Other conversations in this folder</b>, <b>Add</b> makes one more of them an agent.</li>
-<li>Choose <b>Create project</b>. The project is made in that folder and its agents start.</li>
+<li>Add the folder with <b>+ Files or folders</b>, or write its path.</li>
+<li>Write that you want to import its agents, and send the message. The setup agent reads the folder and its conversations, and proposes agents.</li>
+<li>Check which conversation each agent continues and which files change.</li>
+<li>If a conversation is missing, find it under <b>Other conversations in this folder</b> and choose <b>Add</b>.</li>
+<li>Choose <b>Create project</b>. sw8shop makes the project in that folder and starts its agents.</li>
 </ol>
 <h2>In a terminal</h2>
 <p>List the conversations of a folder:</p>
 <pre class="terminal" tabindex="0">sw8shop project conversations FOLDER</pre>
-<p>Then make the project and add an agent for each conversation that you want, by its ID:</p>
+<p>Create the project, then add one agent for each conversation. <code>ID</code> is the ID from the list:</p>
 <pre class="terminal" tabindex="0">sw8shop project create NAME --path FOLDER
-sw8shop addon add claude --project NAME
+sw8shop addon install claude
+sw8shop addon enable claude --project NAME
 sw8shop agent add AGENT --provider claude --continue ID --project NAME
 sw8shop project on NAME</pre>
-<p>For the others, write <code>codex</code> or <code>antigravity</code> instead of <code>claude</code>. The agent starts in the folder where the conversation began, unless you add <code>--folder PATH</code>. It uses the default model of its CLI, unless you add <code>--model</code>. If the folder is a sw8shop project already, only <code>agent add</code> is needed, and <code>addon add</code> if the project does not have that addon yet.</p>
+<p>For another agent program, write <code>codex</code> or <code>antigravity</code> instead of <code>claude</code>.</p>
+<ul>
+<li>The agent starts in the folder where the conversation began. To change this, add <code>--folder PATH</code>.</li>
+<li>The agent uses the default model of its program. To change this, add <code>--model MODEL</code>.</li>
+<li>If the folder is already a sw8shop project, run only <code>agent add</code>. If the project does not have the addon, run <code>addon enable</code> first.</li>
+</ul>
 <h2>What changes</h2>
 <ul>
-<li>The conversation is copied into <code>.sw8shop</code> in the folder, and the chat shows the old messages. For Claude Code, its memory of the folder comes along. In a Git repository that is the memory of the whole repository.</li>
-<li>The originals stay as they are, and you can still use them without sw8shop. Logins are not copied.</li>
-<li>In the app, the team and its rules are added at the end of <code>AGENTS.md</code>, and <code>CLAUDE.md</code> gets the line <code>@AGENTS.md</code>. Your own text stays. The terminal way changes neither file.</li>
+<li>sw8shop copies the conversation into <code>.sw8shop</code> in the folder, and the chat shows the old messages.</li>
+<li>For Claude Code, sw8shop also copies its memory of the folder. In a Git repository, this is the memory of the whole repository.</li>
+<li>The original conversations do not change, and you can still use them without sw8shop. sw8shop does not copy logins.</li>
+<li>The app adds the team and its rules at the end of <code>AGENTS.md</code>, and the line <code>@AGENTS.md</code> to <code>CLAUDE.md</code>. Your own text stays. The commands in a terminal change neither file.</li>
 </ul>
-<p><code>.sw8shop</code> then holds your full conversations. In a Git repository, decide if you ignore or commit it, and do not publish it by accident.</p>
+<p>After the import, <code>.sw8shop</code> holds your full conversations. <a href="/docs/projects/#git">Projects in Git</a> says when Git can see them.</p>
 <h2>Limits</h2>
-<ul>
-<li><b>Claude Code:</b> the list has the 500 newest conversations of a folder. A memory folder that you set in Claude Code's own settings does not come along.</li>
-<li><b>Codex:</b> archived conversations, subagents and <code>codex exec</code> runs are not in the list. sw8shop refuses a compressed conversation, or one whose parent file is missing, and says why. For a conversation in Codex's older format, the chat does not show the earlier commands, but the agent still knows them.</li>
-<li><b>Antigravity:</b> you must be signed in to see its conversations. The list has only those of its CLI, <code>agy</code>, without empty ones and subagents. If <code>agy</code> keeps writing to a conversation, sw8shop refuses it, so try again when the turn has ended.</li>
-<li>If <code>AGENTS.md</code> or <code>CLAUDE.md</code> is a link to a file outside the folder, the app does not create the project until you replace the link with a file.</li>
-</ul>
-<p class="next">Next: <a href="/docs/iphone/">iPhone</a></p>
+<h3>Claude Code</h3>
+<p>The list has the 500 newest conversations of a folder. sw8shop does not copy a memory folder that you set in Claude Code's own settings.</p>
+<h3>Codex</h3>
+<p>The list does not have archived conversations, subagents or <code>codex exec</code> runs. sw8shop refuses a compressed conversation and one whose parent file is missing, and shows the reason. If a conversation has Codex's older format, the chat does not show its earlier commands. The agent still knows them.</p>
+<h3>Antigravity</h3>
+<p>Sign in to Antigravity to see its conversations. The list has only conversations of its command line program, <code>agy</code>. It does not have empty conversations or subagents. If <code>agy</code> still writes to a conversation, sw8shop refuses it. Try again after the turn ends.</p>
+<h3>Linked files</h3>
+<p>If <code>AGENTS.md</code> or <code>CLAUDE.md</code> is a link to a file outside the folder, the app does not create the project. Replace the link with a file first.</p>
+<p class="next">Next: <a href="/docs/chat/">Chat, terminal and calls</a></p>
   </article></main>
 </div>
 <footer><div class="wrap">sw8shop <a href="/privacy/">Privacy</a></div></footer>

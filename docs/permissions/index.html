@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permissions · sw8shop docs</title>
+<meta name="description" content="What an agent may do in sw8shop, when it asks you and what it can reach.">
+<link rel="canonical" href="https://sw8shop.com/docs/permissions/">
+<meta property="og:title" content="Permissions · sw8shop docs">
+<meta property="og:description" content="What an agent may do in sw8shop, when it asks you and what it can reach.">
+<meta property="og:site_name" content="sw8shop">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sw8shop.com/docs/permissions/">
+<meta property="og:image" content="https://sw8shop.com/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="sw8shop. Your project folder keeps its agents.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7eedd">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/tektur-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="logo" href="/" aria-label="sw8shop home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 371 63" role="img" aria-label="sw8shop">
+  <path fill="currentColor" fill-rule="evenodd" d="M7 47V5l16 10V5l16 10V5l18 11v31zM11 20h12v10h-12zM26 20h12v10h-12zM41 20h12v10h-12zM11 33h12v10h-12zM26 33h12v10h-12zM41 33h12v10h-12zM3 51h58v8h-58zM14.5 23.5h2.5v4h-2.5zM19 23.5h2.5v4h-2.5zM28.5 23.5h2.5v4h-2.5zM33 23.5h2.5v4h-2.5zM42.5 23.5h2.5v4h-2.5zM47 23.5h2.5v4h-2.5zM14.5 36.5h2.5v4h-2.5zM19 36.5h2.5v4h-2.5zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5zM42.5 36.5h2.5v4h-2.5zM47 36.5h2.5v4h-2.5z"/><path fill="#e8743b" fill-rule="evenodd" d="M26 33h12v10h-12zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5z"/>
+  <g transform="translate(74 59) scale(0.0657)"><g transform="scale(1 -1)" fill="currentColor"><path transform="translate(0 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(592 0)" d="M117 0 30 560H173L233 120H270L348 506H492L570 120H607L667 560H810L723 0H495L420 360L345 0Z"/><path transform="translate(1432 0)" d="M208 413H454V584H208ZM192 116H476V309H192ZM146 0 38 108V298L123 366L58 417V592L166 700H496L604 592V417L539 366L624 298V108L516 0Z"/><path transform="translate(2094 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(2686 0)" d="M52 0V700H194V560H458L568 450V0H426V440H194V0Z"/><path transform="translate(3306 0)" d="M45 106V454L151 560H449L555 454V106L449 0H151ZM187 116H413V444H187Z"/><path transform="translate(3906 0)" d="M52 -140V560H461L575 446V114L461 0H194V-140ZM433 440H194V120H433Z"/></g></g>
+</svg></a>
+  <nav aria-label="Main"><a href="/docs/" aria-current="true">Docs</a> <a href="/docs/install/">Install</a></nav>
+</header>
+<div class="docs wrap">
+  <nav aria-label="Docs"><ul>
+    <li><a href="/docs/">Getting started</a></li>
+    <li><a href="/docs/install/">Installation</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
+    <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/" aria-current="page">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
+    <li><a href="/docs/iphone/">iPhone</a></li>
+    <li><a href="/docs/addons/">Addons</a></li>
+    <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
+    <li><a class="sub" href="/docs/addons/codex/">Codex</a></li>
+    <li><a class="sub" href="/docs/addons/antigravity/">Antigravity</a></li>
+    <li><a class="sub" href="/docs/addons/files/">Files</a></li>
+    <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
+    <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
+    <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
+    <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
+  </ul></nav>
+  <main id="main"><article>
+<h1>Permissions</h1>
+<p>The permission level of an agent decides what it can do without your approval. The agent program applies the level. sw8shop does not put agents in a sandbox, and each agent runs under your user account.</p>
+<h2>Permission levels</h2>
+<p>If you choose no level, sw8shop starts an agent with <b>Auto</b> in Claude Code and with <b>Approve for me</b> in Codex. In Antigravity's chat, it uses <b>Auto</b> where your account has it. This applies even if your own settings of the program are stricter.</p>
+<p>To choose a stricter level for an agent, use the list beside its message box. In a terminal, run <code>sw8shop agent set NAME --permission LEVEL</code>. To list the levels of an agent, run <code>sw8shop agent chat NAME --json</code>.</p>
+<h3>Claude Code</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Level</th><th scope="col">What the agent does without a question</th></tr></thead>
+<tbody><tr><td><b>Manual</b></td><td>It reads files in the project and runs commands that only read.</td></tr>
+<tr><td><b>Accept edits</b></td><td>It also edits files and runs simple file commands such as <code>mkdir</code>, <code>mv</code> and <code>cp</code>.</td></tr>
+<tr><td><b>Plan</b></td><td>It reads and makes a plan. It changes no files until you accept the plan.</td></tr>
+<tr><td><b>Auto</b>, the default</td><td>It does almost everything. A second model checks risky actions and can block them.</td></tr>
+<tr><td><b>Don't ask</b></td><td>It reads files in the project and does what you allowed before. It refuses everything else and does not ask.</td></tr>
+<tr><td><b>Full access</b></td><td>It does everything, except a few actions such as deleting your home folder.</td></tr></tbody></table></div>
+<h3>Codex</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Level</th><th scope="col">What the agent does without a question</th></tr></thead>
+<tbody><tr><td><b>Read only</b></td><td>It reads files and runs commands that change nothing.</td></tr>
+<tr><td><b>Ask me</b></td><td>It also changes files in its start folder and in temporary folders. Commands run in Codex's sandbox, by default without network. If the sandbox refuses a command, Codex asks you.</td></tr>
+<tr><td><b>Approve for me</b>, the default</td><td>It does the same as with <b>Ask me</b>. A second model answers the questions for you and can refuse.</td></tr>
+<tr><td><b>Full access</b></td><td>It does everything, without a sandbox.</td></tr></tbody></table></div>
+<p>At every level, Codex can read files outside the project, unless you limited this in Codex.</p>
+<h3>Antigravity</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Level</th><th scope="col">What the agent does without a question</th></tr></thead>
+<tbody><tr><td><b>Default</b></td><td>It reads files in its folder. It asks before each file change and each command.</td></tr>
+<tr><td><b>Accept edits</b></td><td>It also changes files in its folder. It asks before commands.</td></tr>
+<tr><td><b>Plan</b></td><td>It plans before it works, and asks before the same actions as <b>Default</b>.</td></tr>
+<tr><td><b>Auto</b></td><td>It edits files in its folder and runs commands in Antigravity's sandbox. It asks before risky commands outside the sandbox. We have not tested this level.</td></tr>
+<tr><td><b>Full access</b></td><td>It does everything.</td></tr></tbody></table></div>
+<p>Google offers <b>Auto</b> only to some accounts. A new agent starts with <b>Auto</b> if your account has it, and with <b>Default</b> if not. In Antigravity's terminal, your own setting applies.</p>
+<h2 id="always">Undo a lasting permission</h2>
+<p>A question can offer to allow something for longer, such as <b>Always allow</b>. The agent program keeps this permission.</p>
+<ul>
+<li><b>Claude Code</b> keeps rules for commands and web domains in <code>.claude/settings.local.json</code> in the Git repository. They apply to all agents there. To undo one, delete its line under <code>permissions</code> and <code>allow</code>, or type <code>/permissions</code> in the agent's terminal. A permission to edit files ends with the session.</li>
+<li><b>Codex</b> forgets a permission for a session when the agent stops or restarts. It keeps a permission for later sessions in <code>~/.codex/rules/default.rules</code>. This one applies to all your Codex sessions on the computer. To undo it, delete its line.</li>
+<li><b>Antigravity</b> offers no lasting permission in the chat. If you gave one in its terminal, delete its line in <code>~/.gemini/antigravity-cli/settings.json</code>.</li>
+</ul>
+<h2>Full access</h2>
+<p>With <b>Full access</b>, an agent does almost everything without a question. It can read, change and delete everything that you can on this computer. It can also reach every computer that you reach with <code>ssh</code>.</p>
+<p>An agent can ask any agent of its project for help, including one with more rights. Give <b>Full access</b> only in a project where you trust all agents.</p>
+<h2 id="free">Commands without a question</h2>
+<p>Agents use the <code>sw8shop</code> command to work together. An agent can run these commands without a question at every level:</p>
+<ul>
+<li><code>agent prompt</code>, <code>agent ls</code>, <code>agent chat</code>, <code>agent read</code> and <code>agent wait</code></li>
+<li><code>project ls</code>, <code>addon ls</code> and <code>notify</code></li>
+<li><code>addon run</code>, for actions that an addon offers to agents without a question. <code>sw8shop addon ls</code> shows them.</li>
+<li>The commands with which a setup agent names its draft and proposes the project</li>
+<li>The help, the skills and the version of <code>sw8shop</code></li>
+</ul>
+<p>This applies only if the agent runs one of these commands alone. If the line contains anything else, the permission level decides. The permission level also decides for all other commands.</p>
+<h2>What agents cannot do</h2>
+<p>sw8shop accepts these actions only from you:</p>
+<ul>
+<li>Give an agent a permission level that lets it work without questions, such as <b>Full access</b></li>
+<li><a href="/docs/connect/">Connect a computer</a></li>
+<li>Agree to an addon that is not from sw8shop</li>
+<li>Create or confirm the vault of <a href="/docs/addons/secrets/">Secret store</a></li>
+<li>Send a file from outside the agent's project with <code>agent prompt --file</code></li>
+</ul>
+<p>These rules prevent mistakes. They cannot stop a program under your account that wants to avoid them.</p>
+<h2>Other projects</h2>
+<p>To write to an agent of another project, an agent puts the project in front of the command:</p>
+<pre class="terminal" tabindex="0">sw8shop --project OTHER agent prompt NAME "TEXT"</pre>
+<p>The permission level of the agent decides if it can run this command without a question. The message arrives with <code>[PROJECT/NAME]</code> in front.</p>
+<h2>Secrets</h2>
+<p>Do not write passwords or API keys into a chat. The company of the agent gets them, and they stay in the conversation.</p>
+<p>Use <a href="/docs/addons/secrets/">Secret store</a> instead. An agent can then run a command with a secret and does not get the value in its chat. Allow only commands that you understand, because a command can pass the value on.</p>
+<p class="next">Next: <a href="/docs/connect/">Connect a computer</a></p>
+  </article></main>
+</div>
+<footer><div class="wrap">sw8shop <a href="/privacy/">Privacy</a></div></footer>
+<script src="/site.js"></script>
+</body>
+</html>

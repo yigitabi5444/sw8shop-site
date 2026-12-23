@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat, terminal and calls · sw8shop docs</title>
+<meta name="description" content="Write to an agent, send files, answer its questions, use its terminal and call it.">
+<link rel="canonical" href="https://sw8shop.com/docs/chat/">
+<meta property="og:title" content="Chat, terminal and calls · sw8shop docs">
+<meta property="og:description" content="Write to an agent, send files, answer its questions, use its terminal and call it.">
+<meta property="og:site_name" content="sw8shop">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sw8shop.com/docs/chat/">
+<meta property="og:image" content="https://sw8shop.com/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="sw8shop. Your project folder keeps its agents.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7eedd">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/tektur-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="logo" href="/" aria-label="sw8shop home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 371 63" role="img" aria-label="sw8shop">
+  <path fill="currentColor" fill-rule="evenodd" d="M7 47V5l16 10V5l16 10V5l18 11v31zM11 20h12v10h-12zM26 20h12v10h-12zM41 20h12v10h-12zM11 33h12v10h-12zM26 33h12v10h-12zM41 33h12v10h-12zM3 51h58v8h-58zM14.5 23.5h2.5v4h-2.5zM19 23.5h2.5v4h-2.5zM28.5 23.5h2.5v4h-2.5zM33 23.5h2.5v4h-2.5zM42.5 23.5h2.5v4h-2.5zM47 23.5h2.5v4h-2.5zM14.5 36.5h2.5v4h-2.5zM19 36.5h2.5v4h-2.5zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5zM42.5 36.5h2.5v4h-2.5zM47 36.5h2.5v4h-2.5z"/><path fill="#e8743b" fill-rule="evenodd" d="M26 33h12v10h-12zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5z"/>
+  <g transform="translate(74 59) scale(0.0657)"><g transform="scale(1 -1)" fill="currentColor"><path transform="translate(0 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(592 0)" d="M117 0 30 560H173L233 120H270L348 506H492L570 120H607L667 560H810L723 0H495L420 360L345 0Z"/><path transform="translate(1432 0)" d="M208 413H454V584H208ZM192 116H476V309H192ZM146 0 38 108V298L123 366L58 417V592L166 700H496L604 592V417L539 366L624 298V108L516 0Z"/><path transform="translate(2094 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(2686 0)" d="M52 0V700H194V560H458L568 450V0H426V440H194V0Z"/><path transform="translate(3306 0)" d="M45 106V454L151 560H449L555 454V106L449 0H151ZM187 116H413V444H187Z"/><path transform="translate(3906 0)" d="M52 -140V560H461L575 446V114L461 0H194V-140ZM433 440H194V120H433Z"/></g></g>
+</svg></a>
+  <nav aria-label="Main"><a href="/docs/" aria-current="true">Docs</a> <a href="/docs/install/">Install</a></nav>
+</header>
+<div class="docs wrap">
+  <nav aria-label="Docs"><ul>
+    <li><a href="/docs/">Getting started</a></li>
+    <li><a href="/docs/install/">Installation</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
+    <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/" aria-current="page">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
+    <li><a href="/docs/iphone/">iPhone</a></li>
+    <li><a href="/docs/addons/">Addons</a></li>
+    <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
+    <li><a class="sub" href="/docs/addons/codex/">Codex</a></li>
+    <li><a class="sub" href="/docs/addons/antigravity/">Antigravity</a></li>
+    <li><a class="sub" href="/docs/addons/files/">Files</a></li>
+    <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
+    <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
+    <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
+    <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
+  </ul></nav>
+  <main id="main"><article>
+<h1>Chat, terminal and calls</h1>
+<p>Click an agent to open its chat. The chat shows the whole conversation of the agent. Scroll up to read earlier messages.</p>
+<h2>Write to an agent</h2>
+<p>Press Enter to send a message. Press Shift+Enter to start a new line. The agent gets the message at once. If the agent works, it reads the message during its turn, so you can correct it while it works.</p>
+<p>Choose the model, the effort and the <a href="/docs/permissions/">permission level</a> beside the message box. While the agent works, a clock runs above the message box. After the turn, the chat shows how long the agent worked and thought. This time does not include the time in which the agent waited for you.</p>
+<pre class="terminal" tabindex="0">sw8shop agent prompt lead "Fix the failing test"
+sw8shop agent prompt lead "Fix the failing test" --wait
+sw8shop agent chat lead
+sw8shop agent interrupt lead</pre>
+<ul>
+<li><code>--wait</code> waits until the agent finishes or needs somebody.</li>
+<li><code>agent chat</code> prints the conversation.</li>
+<li><code>agent interrupt</code> stops the turn. It prints the messages that the agent had not read, so that you can send them again.</li>
+</ul>
+<p>To send a long message, write <code>-</code> instead of the text and give the text on stdin:</p>
+<pre class="terminal" tabindex="0">sw8shop agent prompt lead - &lt;&lt;'EOF'
+Your message,
+on several lines.
+EOF</pre>
+<p>sw8shop refuses a message if the agent does not run, if it still starts, or if its terminal shows a dialog. An agent program can also refuse a message for a short time. sw8shop then shows the reason. Send the message again later.</p>
+<h2>Files and pictures</h2>
+<p>To send files, choose <b>+</b> beside the message box, drop them on the chat, or paste them. In a terminal, add <code>--file PATH</code> once for each file or folder.</p>
+<ul>
+<li>If the agent runs on the same computer, it gets the path, and sw8shop makes no copy.</li>
+<li>If you send from a phone or another computer, sw8shop copies each file into <code>.sw8shop/files</code> in the project. The copy stays until you remove the agent. A file can have up to 2 GB. You can send a folder only from the agent's own computer.</li>
+<li>On a Mac, sw8shop converts a HEIC picture to JPEG, because some agent programs cannot open HEIC.</li>
+</ul>
+<p>The chat also shows the files and pictures that the agent sends. Click a picture to enlarge it. Use the arrow keys to see the next one, and <code>+</code>, <code>-</code> and <code>0</code> to zoom.</p>
+<p>A web address opens in your browser. A link to a project file opens in the <a href="/docs/addons/files/">Files</a> tab if the project has that addon.</p>
+<h2>Questions</h2>
+<p>If the agent asks something, such as a permission, a card appears above the message box. The agent waits until you answer. If you can answer in several places, such as sw8shop and the Claude app, the first answer counts.</p>
+<p>Some questions show only in the agent's terminal. The page of <a href="/docs/addons/claude-code/">Claude Code</a> lists them.</p>
+<p>If you chose <b>Always allow</b> and want to undo it, see <a href="/docs/permissions/#always">Permissions</a>.</p>
+<h2 id="limit">Limits of the provider</h2>
+<p>All agents of one agent program share the usage limit of your account there. If an agent reaches it, its turn ends and the chat shows the message of the provider. sw8shop does not start the turn again. After the reset, send the agent a message, and it continues in the same conversation.</p>
+<h2 id="terminal">The agent's terminal</h2>
+<p>Use the terminal of an agent program for what the chat does not show. To open it, choose <b>⋯</b> at the top of the chat, then <b>Open its terminal</b>. The conversation stays the same.</p>
+<p><b>Back to chat</b> returns to the chat at once or when the turn ends. If the terminal shows a dialog, the dialog ends without an answer. If you typed a line and did not send it, the line is lost.</p>
+<pre class="terminal" tabindex="0">sw8shop agent attach lead
+sw8shop agent mode lead structured</pre>
+<p><code>agent attach</code> opens the agent's terminal in your terminal. Press Ctrl-] to leave it. The agent continues. <code>agent mode NAME structured</code> returns the agent to the chat.</p>
+<p>A script can read the terminal with <code>agent read NAME</code> and press keys with <code>agent send-keys NAME 2 enter</code>. Use <code>agent attach</code> to type a password, because the text of <code>send-keys</code> stays in the history of your shell.</p>
+<h2>Other terminals</h2>
+<p>sw8shop can run other commands in the background of a project, such as a development server. They end when you turn the project off.</p>
+<pre class="terminal" tabindex="0">sw8shop terminal start -- npm run dev
+sw8shop terminal ls
+sw8shop terminal attach ID
+sw8shop terminal kill ID</pre>
+<h2>Calls and dictation</h2>
+<p>Choose <b>Call</b> at the top of the chat to talk with an agent. The agent answers by voice and continues its work. <a href="/docs/addons/codex/">Codex</a> agents have their own voice. For other agents, add <a href="/docs/addons/dictation/">Dictation</a> to the project. Dictation also turns your speech into text in the message box.</p>
+<h2>Notifications</h2>
+<p>sw8shop notifies you when an agent needs you, and when an agent stops at a limit of its provider. Every open app shows the notification, on computers and phones. If no app is open, the next one that you open shows it. The phone gets nothing while its app is closed. Agents and scripts can also send a notification:</p>
+<pre class="terminal" tabindex="0">sw8shop notify "The build is ready"</pre>
+<p>To turn notifications off, use the computer's <b>Settings</b> or run <code>sw8shop settings notifications off</code>.</p>
+<p class="next">Next: <a href="/docs/permissions/">Permissions</a></p>
+  </article></main>
+</div>
+<footer><div class="wrap">sw8shop <a href="/privacy/">Privacy</a></div></footer>
+<script src="/site.js"></script>
+</body>
+</html>
