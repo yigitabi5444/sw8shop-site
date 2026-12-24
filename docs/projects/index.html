@@ -76,7 +76,7 @@ sw8shop addon enable claude
 sw8shop agent add lead --provider claude
 sw8shop project on
 sw8shop agent prompt lead "Read the folder and tell me what you see."</pre>
-<p><code>project create</code> makes an empty project that is off. To use a folder that exists, such as a repository, add <code>--path FOLDER</code>. Run <code>addon install</code> once on each computer. For another agent program, write <code>codex</code> or <code>antigravity</code> instead of <code>claude</code>.</p>
+<p><code>project create</code> makes an empty project that is off. It refuses a name that another project on this computer has. To use a folder that exists, such as a repository, add <code>--path FOLDER</code>. Run <code>addon install</code> once on each computer. For another agent program, write <code>codex</code> or <code>antigravity</code> instead of <code>claude</code>.</p>
 <h2>Agents</h2>
 <p>An agent has a name and its own conversation. <code>AGENTS.md</code> describes its role. The agent runs in the background, so it continues when you close the app. If its program ends or sw8shop restarts, the agent continues its conversation.</p>
 <h3>Add an agent</h3>
@@ -120,7 +120,17 @@ sw8shop agent unarchive boss</pre>
 <p>Use the switch beside the project in the sidebar. The project's <b>Settings</b> tab has the same action as <b>Turn off</b> and <b>Turn on</b>. These settings are for this project only. The last line there has a button that opens the settings of its computer. In a terminal, run <code>sw8shop project off</code> or <code>sw8shop project on</code>.</p>
 <p>When you turn a project off, its agents and terminals end and the chats stay. When you turn it on, the agents start again.</p>
 <h2 id="restart">After a restart of the computer</h2>
-<p>sw8shop does not start by itself. Open the app, or run a command such as <code>sw8shop project ls</code> in a terminal on that computer. The agents of all projects that are on then start again in their conversations. A command over <code>ssh</code> does not start sw8shop.</p>
+<p>By default, sw8shop does not start by itself. Open the app, or run a command such as <code>sw8shop project ls</code> in a terminal on that computer. The agents of all projects that are on then start again in their conversations. A command over <code>ssh</code> does not start sw8shop.</p>
+<h3 id="login">Start at login</h3>
+<p>For a computer that is always on, let sw8shop start when you log in. Click the gear beside the computer in the sidebar and turn on <b>Start at login</b>. In a terminal on that computer, run:</p>
+<div class="commands"><div class="command"><code>sw8shop settings start-at-login on</code></div></div>
+<p>After each login, sw8shop then starts in the background without a window. The agents of all projects that are on continue, including those with <b>Full access</b>. You do not have to open anything.</p>
+<ul>
+<li>A computer that waits at its login screen starts nothing. Somebody must log in first.</li>
+<li>If the switch does not turn on, the system blocks sw8shop. Allow it on a Mac in System Settings &gt; General &gt; Login Items, or on Windows in Settings &gt; Apps &gt; Startup. If you turn it off there, sw8shop shows it as off.</li>
+<li>An agent cannot turn this setting on.</li>
+</ul>
+<h3>Sleep</h3>
 <p>sw8shop does not keep the computer awake. While the computer sleeps, no agent works and no phone can reach it.</p>
 <h2 id="move">Move or copy a project</h2>
 <ol>
