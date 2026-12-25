@@ -65,8 +65,8 @@ sw8shop agent prompt lead "Fix the failing test" --wait
 sw8shop agent chat lead
 sw8shop agent interrupt lead</pre>
 <ul>
-<li><code>--wait</code> waits until the agent finishes or needs somebody.</li>
-<li><code>agent chat</code> prints the conversation.</li>
+<li><code>--wait</code> waits until the agent finishes, needs somebody or stops at a limit, and prints its last message.</li>
+<li><code>agent chat</code> prints the conversation. <code>--last</code> prints only the last message of the agent, and <code>--last 3</code> the last three.</li>
 <li><code>agent interrupt</code> stops the turn. It prints the messages that the agent had not read, so that you can send them again.</li>
 </ul>
 <p>To send a long message, write <code>-</code> instead of the text and give the text on stdin:</p>
@@ -88,8 +88,21 @@ EOF</pre>
 <p>If the agent asks something, such as a permission, a card appears above the message box. The agent waits until you answer. If you can answer in several places, such as sw8shop and the Claude app, the first answer counts.</p>
 <p>Some questions show only in the agent's terminal. The page of <a href="/docs/addons/claude-code/">Claude Code</a> lists them.</p>
 <p>If you chose <b>Always allow</b> and want to undo it, see <a href="/docs/permissions/#always">Permissions</a>.</p>
+<h2 id="context">Context of an agent</h2>
+<p>An agent program keeps the conversation in a context of limited size. A button above the message box shows the context in use and the limit at which the program compacts by itself, such as <b>84k / 215k</b>. It shows <b>Context</b> if the program does not report the size.</p>
+<ul>
+<li><b>Compact</b> makes the program summarise the conversation, so that it takes less room. Claude Code and Antigravity also take a text that says what to keep and what to drop. Codex takes none.</li>
+<li><b>Clear conversation</b> starts a new, empty conversation. The old one stays in the project's data. The chat shows <b>Bring the old one back</b>.</li>
+<li><b>Compact by itself at</b> sets the limit, such as <code>215k</code> or <code>1m</code>. An empty field means the program's own value. Claude Code compacts about 30k before the number, and a number under 100k counts as 100k.</li>
+</ul>
+<p>While the agent works, <b>Compact</b> and <b>Clear conversation</b> run after the turn. Only one can wait, and you cannot cancel it. The chat shows who compacted or cleared the conversation.</p>
+<pre class="terminal" tabindex="0">sw8shop agent compact lead
+sw8shop agent clear lead
+sw8shop agent set lead --auto-compact 215k</pre>
+<p><code>agent compact</code> waits for the compaction and prints the context before and after. <code>agent clear</code> prints the command that brings the old conversation back. An agent can use these commands on itself or on other agents of its project. On itself, the command returns at once and runs when the turn ends.</p>
 <h2 id="limit">Limits of the provider</h2>
-<p>All agents of one agent program share the usage limit of your account there. If an agent reaches it, its turn ends and the chat shows the message of the provider. sw8shop does not start the turn again. After the reset, send the agent a message, and it continues in the same conversation.</p>
+<p>All agents of one agent program share the usage limit of your account there. If an agent reaches it, its turn ends and the chat shows the message of the provider. The agent then has the status <b>limit</b>. The list shows <b>Limit</b> under its name, with the time of the reset if the program gives it. sw8shop does not start the turn again. After the reset, the list shows <b>Cut off at the limit</b>. Send the agent a message, and it continues in the same conversation.</p>
+<p>The usage of each limit window shows in the computer's <b>Settings</b> under <b>Usage</b>, with the time of its reset. In a terminal, run <code>sw8shop usage</code>. The values are what the chats on that computer last reported. A value that a program does not report shows as unknown.</p>
 <h2 id="terminal">The agent's terminal</h2>
 <p>Use the terminal of an agent program for what the chat does not show. To open it, choose <b>⋯</b> at the top of the chat, then <b>Open its terminal</b>. The conversation stays the same.</p>
 <p><b>Back to chat</b> returns to the chat at once or when the turn ends. If the terminal shows a dialog, the dialog ends without an answer. If you typed a line and did not send it, the line is lost.</p>

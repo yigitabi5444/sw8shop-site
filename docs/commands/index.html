@@ -78,27 +78,30 @@
 <div class="table"><table>
 <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
 <tbody><tr><td><code>sw8shop agent add amy --provider claude</code></td><td>Adds an agent. Also <code>--model</code>, <code>--effort</code>, <code>--folder</code> and <code>--continue ID</code>.</td></tr>
-<tr><td><code>sw8shop agent ls</code></td><td>Lists the agents and their states.</td></tr>
+<tr><td><code>sw8shop agent ls</code></td><td>Lists the agents with their state, model, context and time of the last call to the model. <code>--archived</code> also lists archived agents.</td></tr>
 <tr><td><code>sw8shop agent start amy</code></td><td>Starts a stopped agent. <code>--new</code> starts a new conversation.</td></tr>
 <tr><td><code>sw8shop agent stop amy</code></td><td>Stops it until you start it again.</td></tr>
 <tr><td><code>sw8shop agent restart amy</code></td><td>Starts its program again in the same conversation.</td></tr>
 <tr><td><code>sw8shop agent archive amy</code></td><td>Puts it away. <code>agent unarchive amy</code> brings it back.</td></tr>
 <tr><td><code>sw8shop agent rename amy bea</code></td><td>Changes the name.</td></tr>
-<tr><td><code>sw8shop agent set amy --model MODEL</code></td><td>Changes <code>--model</code>, <code>--effort</code>, <code>--permission</code> or <code>--folder</code>. <code>agent chat amy --json</code> lists the values.</td></tr>
+<tr><td><code>sw8shop agent set amy --model MODEL</code></td><td>Changes <code>--model</code>, <code>--effort</code>, <code>--permission</code>, <code>--folder</code> or <code>--auto-compact</code>. Several names, such as <code>amy bea</code>, get the same change. <code>agent chat amy --json</code> lists the values.</td></tr>
+<tr><td><code>sw8shop agent compact amy "keep the plan"</code></td><td>Compacts the <a href="/docs/chat/#context">context</a>. The text is optional, and Codex takes none.</td></tr>
+<tr><td><code>sw8shop agent clear amy</code></td><td>Starts a new, empty conversation. <code>--back ID</code> returns to the old one.</td></tr>
+<tr><td><code>sw8shop agent clone amy bea</code></td><td>Adds an agent with the same settings and a copy of the conversation. Both go on separately.</td></tr>
 <tr><td><code>sw8shop agent remove amy</code></td><td>Takes it out of the project. You cannot bring it back. Archive it instead if you may want it back.</td></tr>
 <tr><td><code>sw8shop agent update-cli</code></td><td>Shows or <a href="/docs/update/#cli">updates</a> the agent programs.</td></tr></tbody></table></div>
 <h2>Talk with an agent</h2>
 <div class="table"><table>
 <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
-<tbody><tr><td><code>sw8shop agent prompt amy "TEXT"</code></td><td>Sends a message. <code>--file PATH</code> adds a file, <code>--wait</code> waits for the end of the turn, and <code>-</code> reads the text from stdin.</td></tr>
-<tr><td><code>sw8shop agent wait amy --until idle</code></td><td>Waits for a state. <code>blocked</code> is <b>Needs you</b> in the app. The others are <code>idle</code>, <code>working</code>, <code>error</code>, <code>stopped</code> and <code>done</code>. Only addons from others use <code>done</code>.</td></tr>
-<tr><td><code>sw8shop agent chat amy</code></td><td>Prints the conversation.</td></tr>
+<tbody><tr><td><code>sw8shop agent prompt amy "TEXT"</code></td><td>Sends a message. <code>--file PATH</code> adds a file, <code>--wait</code> waits for the end of the turn and prints the last message, and <code>-</code> reads the text from stdin.</td></tr>
+<tr><td><code>sw8shop agent wait amy bea</code></td><td>Waits for the agents and prints the state and last message of each. <code>--any</code> returns at the first one, and <code>--until idle</code> waits for one state. <code>blocked</code> is <b>Needs you</b> in the app. The others are <code>idle</code>, <code>working</code>, <code>error</code>, <code>stopped</code>, <code>limit</code> and <code>done</code>. Only addons from others use <code>done</code>.</td></tr>
+<tr><td><code>sw8shop agent chat amy</code></td><td>Prints the conversation. <code>--last 3</code> prints the last three messages of the agent.</td></tr>
 <tr><td><code>sw8shop agent interrupt amy</code></td><td>Stops the turn.</td></tr>
 <tr><td><code>sw8shop agent attach amy</code></td><td>Opens its terminal in yours. Ctrl-] leaves it. <code>--observe</code> only watches.</td></tr>
 <tr><td><code>sw8shop agent mode amy structured</code></td><td>Moves it back to the chat. <code>terminal</code> moves it into its terminal.</td></tr>
 <tr><td><code>sw8shop agent read amy</code></td><td>Prints the last lines of its terminal.</td></tr>
 <tr><td><code>sw8shop agent send-keys amy 2 enter</code></td><td>Presses keys in its terminal.</td></tr>
-<tr><td><code>sw8shop agent control amy CONTROL</code></td><td>Uses a control of its addon, such as <code>remote_on</code> of Claude Code. <code>agent ls --json</code> lists the controls of each agent.</td></tr>
+<tr><td><code>sw8shop agent control amy CONTROL</code></td><td>Uses a control of its addon, such as <code>remote_on</code> of Claude Code. Without a control, it lists the ones that fit now.</td></tr>
 <tr><td><code>sw8shop agent dictate amy FILE.wav</code></td><td>Turns a recording into text in the message box.</td></tr>
 <tr><td><code>sw8shop agent hang-up amy</code></td><td>Ends your call with it.</td></tr></tbody></table></div>
 <h2>Addons</h2>
@@ -142,7 +145,8 @@
 <h2>This computer</h2>
 <div class="table"><table>
 <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
-<tbody><tr><td><code>sw8shop settings</code></td><td>Shows the settings of this computer.</td></tr>
+<tbody><tr><td><code>sw8shop usage</code></td><td>Shows how much of each <a href="/docs/chat/#limit">limit</a> of your accounts is used.</td></tr>
+<tr><td><code>sw8shop settings</code></td><td>Shows the settings of this computer.</td></tr>
 <tr><td><code>sw8shop settings notifications off</code></td><td>Turns notifications <code>on</code> or <code>off</code>.</td></tr>
 <tr><td><code>sw8shop settings discovery off</code></td><td>Shows or hides this computer on the local network.</td></tr>
 <tr><td><code>sw8shop settings start-at-login on</code></td><td>Starts sw8shop when you log in to this computer. See <a href="/docs/projects/#login">Start at login</a>.</td></tr>

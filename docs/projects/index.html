@@ -85,6 +85,8 @@ sw8shop agent prompt lead "Read the folder and tell me what you see."</pre>
 <li>Enter a name and choose the agent program under <b>Runs with</b>. Model, effort and folder are optional.</li>
 <li>Write the role of the agent into the team table in <code>AGENTS.md</code>, or ask an agent to do it.</li>
 </ol>
+<h3 id="clone">Clone an agent</h3>
+<p>To start a second agent with the same settings and a copy of the conversation, choose <b>Clone agent…</b> in the agent's menu and give it a name. The two agents go on separately. In a terminal, run <code>sw8shop agent clone lead lead-2</code>.</p>
 <h3>States of an agent</h3>
 <p>The sidebar shows a sign for each state. Hold the pointer over the sign to see its name.</p>
 <div class="table"><table>
@@ -92,6 +94,7 @@ sw8shop agent prompt lead "Read the folder and tell me what you see."</pre>
 <tbody><tr><td><b>Needs you</b>, with <b>!</b></td><td>The agent asks something and waits for your answer.</td></tr>
 <tr><td><b>Working</b></td><td>The agent works on a task.</td></tr>
 <tr><td><b>Idle</b></td><td>The agent waits for a task.</td></tr>
+<tr><td><b>Limit</b></td><td>The provider stopped the agent at a <a href="/docs/chat/#limit">usage limit</a>. After the reset it shows <b>Cut off at the limit</b> until the next turn.</td></tr>
 <tr><td><b>Error</b></td><td>The last turn ended with an error, or the agent did not start. Open the agent to see the reason.</td></tr>
 <tr><td><b>Stopped</b></td><td>The agent does not run.</td></tr>
 <tr><td><b>Not answering</b></td><td>The computer of the agent is not connected now.</td></tr></tbody></table></div>
@@ -101,6 +104,7 @@ sw8shop agent prompt lead "Read the folder and tell me what you see."</pre>
 <li><b>Rename…</b> changes the name and keeps the conversation and settings. A running agent program uses the new name after its next start.</li>
 <li><b>Start folder…</b> sets a folder inside the project where the agent starts, such as a git worktree. A running agent moves there at its next start.</li>
 <li><b>Switch model…</b> changes the model.</li>
+<li><b>Clone agent…</b> <a href="#clone">clones</a> the agent.</li>
 <li><b>Stop agent</b> stops the agent until you choose <b>Start agent</b>. It stays stopped when you turn the project off and on.</li>
 <li><b>Restart agent</b> starts the agent program again in the same conversation.</li>
 <li><b>Archive agent</b> stops the agent and hides it. It gets no messages, and another agent can use its name. To read its chat, choose <b>Show archived</b> in the project's menu. <b>Unarchive agent</b> brings it back.</li>
