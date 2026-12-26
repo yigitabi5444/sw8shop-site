@@ -73,6 +73,7 @@
 <tr><td><code>sw8shop project off shop</code></td><td>Ends everything in the project. Agents and chats stay.</td></tr>
 <tr><td><code>sw8shop project rename shop store</code></td><td>Changes the name. The folder keeps its name.</td></tr>
 <tr><td><code>sw8shop project delete shop</code></td><td>Ends the project and forgets it. The folder stays, unless you add <code>--trash</code>.</td></tr>
+<tr><td><code>sw8shop project settings continue-after-limit on</code></td><td>Lets agents <a href="/docs/chat/#limit">go on</a> after a usage limit. Without a value, <code>project settings</code> shows the settings.</td></tr>
 <tr><td><code>sw8shop project conversations FOLDER</code></td><td>Lists old conversations that can become <a href="/docs/import/">agents</a>.</td></tr></tbody></table></div>
 <h2>Agents</h2>
 <div class="table"><table>
@@ -95,8 +96,9 @@
 <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
 <tbody><tr><td><code>sw8shop agent prompt amy "TEXT"</code></td><td>Sends a message. <code>--file PATH</code> adds a file, <code>--wait</code> waits for the end of the turn and prints the last message, and <code>-</code> reads the text from stdin.</td></tr>
 <tr><td><code>sw8shop agent wait amy bea</code></td><td>Waits for the agents and prints the state and last message of each. <code>--any</code> returns at the first one, and <code>--until idle</code> waits for one state. <code>blocked</code> is <b>Needs you</b> in the app. The others are <code>idle</code>, <code>working</code>, <code>error</code>, <code>stopped</code>, <code>limit</code> and <code>done</code>. Only addons from others use <code>done</code>.</td></tr>
-<tr><td><code>sw8shop agent chat amy</code></td><td>Prints the conversation. <code>--last 3</code> prints the last three messages of the agent.</td></tr>
-<tr><td><code>sw8shop agent interrupt amy</code></td><td>Stops the turn.</td></tr>
+<tr><td><code>sw8shop agent chat amy</code></td><td>Prints the conversation. <code>--last 3</code> prints the last three messages of the agent. <code>--around ID</code> and <code>--after ID</code> read at a message.</td></tr>
+<tr><td><code>sw8shop agent search "TEXT"</code></td><td><a href="/docs/chat/#search">Searches</a> the conversations of the project.</td></tr>
+<tr><td><code>sw8shop agent interrupt amy</code></td><td>Stops the turn. <code>--send-now</code> ends only the running step, so that the agent reads the waiting messages.</td></tr>
 <tr><td><code>sw8shop agent attach amy</code></td><td>Opens its terminal in yours. Ctrl-] leaves it. <code>--observe</code> only watches.</td></tr>
 <tr><td><code>sw8shop agent mode amy structured</code></td><td>Moves it back to the chat. <code>terminal</code> moves it into its terminal.</td></tr>
 <tr><td><code>sw8shop agent read amy</code></td><td>Prints the last lines of its terminal.</td></tr>

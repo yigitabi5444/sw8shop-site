@@ -58,7 +58,8 @@
 <h1>Chat, terminal and calls</h1>
 <p>Click an agent to open its chat. The chat shows the whole conversation of the agent. Scroll up to read earlier messages.</p>
 <h2>Write to an agent</h2>
-<p>Press Enter to send a message. Press Shift+Enter to start a new line. The agent gets the message at once. If the agent works, it reads the message during its turn, so you can correct it while it works.</p>
+<p>Press Enter to send a message. Press Shift+Enter to start a new line. The agent gets the message at once. If the agent works, it reads the message during its turn, so you can correct it while it works. If the message waits until the turn ends, the button <b>Send now</b> under it ends only the running step, where the agent program can. The agent then reads it at once. In a terminal, run <code>sw8shop agent interrupt NAME --send-now</code>.</p>
+<p>To answer a part of a message, select the text and choose <b>Quote</b>. It goes into the message box with <code>&gt;</code> before each line.</p>
 <p>Choose the model, the effort and the <a href="/docs/permissions/">permission level</a> beside the message box. While the agent works, a clock runs above the message box. After the turn, the chat shows how long the agent worked and thought. This time does not include the time in which the agent waited for you.</p>
 <pre class="terminal" tabindex="0">sw8shop agent prompt lead "Fix the failing test"
 sw8shop agent prompt lead "Fix the failing test" --wait
@@ -88,6 +89,11 @@ EOF</pre>
 <p>If the agent asks something, such as a permission, a card appears above the message box. The agent waits until you answer. If you can answer in several places, such as sw8shop and the Claude app, the first answer counts.</p>
 <p>Some questions show only in the agent's terminal. The page of <a href="/docs/addons/claude-code/">Claude Code</a> lists them.</p>
 <p>If you chose <b>Always allow</b> and want to undo it, see <a href="/docs/permissions/#always">Permissions</a>.</p>
+<h2 id="search">Search the chats</h2>
+<p>Choose the magnifier at the top of a chat, or press Cmd+F, to search this chat. Press Cmd+Shift+F to search all chats of the project. Upper and lower case do not matter. A press on a hit opens the chat at that message.</p>
+<pre class="terminal" tabindex="0">sw8shop agent search "checkout"
+sw8shop agent chat lead --around ID</pre>
+<p><code>agent search</code> finds what you and the agents wrote, also in archived agents. Name agents after the text to search only them. <code>--tools</code> also searches the lines of tools, and <code>--limit</code> sets the number of hits, 10 without it. Each hit has the ID of its message. <code>agent chat --around ID</code> prints the messages around it, and <code>--after ID</code> the next ones.</p>
 <h2 id="context">Context of an agent</h2>
 <p>An agent program keeps the conversation in a context of limited size. A button above the message box shows the context in use and the limit at which the program compacts by itself, such as <b>84k / 215k</b>. It shows <b>Context</b> if the program does not report the size.</p>
 <ul>
@@ -95,14 +101,16 @@ EOF</pre>
 <li><b>Clear conversation</b> starts a new, empty conversation. The old one stays in the project's data. The chat shows <b>Bring the old one back</b>.</li>
 <li><b>Compact by itself at</b> sets the limit, such as <code>215k</code> or <code>1m</code>. An empty field means the program's own value. Claude Code compacts about 30k before the number, and a number under 100k counts as 100k.</li>
 </ul>
+<p>A new limit also applies to a running agent. Where the program cannot take it at once, the agent starts again when it is idle, before the next message. Until then the old limit shows.</p>
 <p>While the agent works, <b>Compact</b> and <b>Clear conversation</b> run after the turn. Only one can wait, and you cannot cancel it. The chat shows who compacted or cleared the conversation.</p>
 <pre class="terminal" tabindex="0">sw8shop agent compact lead
 sw8shop agent clear lead
 sw8shop agent set lead --auto-compact 215k</pre>
 <p><code>agent compact</code> waits for the compaction and prints the context before and after. <code>agent clear</code> prints the command that brings the old conversation back. An agent can use these commands on itself or on other agents of its project. On itself, the command returns at once and runs when the turn ends.</p>
 <h2 id="limit">Limits of the provider</h2>
-<p>All agents of one agent program share the usage limit of your account there. If an agent reaches it, its turn ends and the chat shows the message of the provider. The agent then has the status <b>limit</b>. The list shows <b>Limit</b> under its name, with the time of the reset if the program gives it. sw8shop does not start the turn again. After the reset, the list shows <b>Cut off at the limit</b>. Send the agent a message, and it continues in the same conversation.</p>
-<p>The usage of each limit window shows in the computer's <b>Settings</b> under <b>Usage</b>, with the time of its reset. In a terminal, run <code>sw8shop usage</code>. The values are what the chats on that computer last reported. A value that a program does not report shows as unknown.</p>
+<p>All agents of one agent program share the usage limit of your account there. If an agent reaches it, its turn ends and the chat shows the message of the provider. The agent then has the status <b>limit</b>. The list shows <b>Limit</b> under its name, with the time of the reset if the program gives it. After the reset, the list shows <b>Cut off at the limit</b>. Send the agent a message, and it continues in the same conversation.</p>
+<p>To let stopped agents go on by themselves after the reset, turn on <b>Continue after a usage limit</b> in the project's <b>Settings</b>. It is off by default. In a terminal, run <code>sw8shop project settings continue-after-limit on</code>. Only you can turn it on. A stopped or archived agent does not go on, and an agent whose reset time is not known does not either.</p>
+<p>The top of the sidebar, and of the list on the phone, shows what is left of each subscription, such as <b>Claude 48% left</b>, for each computer. It shows the limit window that is closest to its end. Press it to see all windows and the times of their reset. In a terminal, run <code>sw8shop usage</code>. A value that a program does not report shows as unknown.</p>
 <h2 id="terminal">The agent's terminal</h2>
 <p>Use the terminal of an agent program for what the chat does not show. To open it, choose <b>⋯</b> at the top of the chat, then <b>Open its terminal</b>. The conversation stays the same.</p>
 <p><b>Back to chat</b> returns to the chat at once or when the turn ends. If the terminal shows a dialog, the dialog ends without an answer. If you typed a line and did not send it, the line is lost.</p>
