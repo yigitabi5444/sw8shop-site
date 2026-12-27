@@ -46,7 +46,6 @@
     <li><a class="sub" href="/docs/addons/antigravity/">Antigravity</a></li>
     <li><a class="sub" href="/docs/addons/files/">Files</a></li>
     <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
-    <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
     <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
     <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
     <li><a href="/docs/commands/" aria-current="page">Commands</a></li>
@@ -115,17 +114,6 @@
 <tr><td><code>sw8shop addon update</code></td><td>Updates the official addons.</td></tr>
 <tr><td><code>sw8shop addon uninstall files</code></td><td>Removes it from this computer.</td></tr>
 <tr><td><code>sw8shop addon run machines values</code></td><td>Runs an action of an addon.</td></tr></tbody></table></div>
-<h2>Secrets</h2>
-<p>These need <a href="/docs/addons/secrets/">Secret store</a> in the project.</p>
-<div class="table"><table>
-<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
-<tbody><tr><td><code>sw8shop secret create</code></td><td>Makes the vault. <code>secret trust</code> confirms one that came with the project.</td></tr>
-<tr><td><code>sw8shop secret add API_KEY ask</code></td><td>Adds a secret. <code>session</code> instead of <code>ask</code> allows an agent once for its session.</td></tr>
-<tr><td><code>sw8shop secret run API_KEY -- ./deploy.sh</code></td><td>Runs a command with the secret.</td></tr>
-<tr><td><code>sw8shop secret ls</code></td><td>Lists the secrets and the open requests.</td></tr>
-<tr><td><code>sw8shop secret accept ID</code></td><td>Allows a request. <code>secret deny ID</code> denies it.</td></tr>
-<tr><td><code>sw8shop secret mode API_KEY session</code></td><td>Changes how it asks.</td></tr>
-<tr><td><code>sw8shop secret delete API_KEY</code></td><td>Deletes it for good.</td></tr></tbody></table></div>
 <h2>Other computers</h2>
 <div class="table"><table>
 <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>

@@ -46,7 +46,6 @@
     <li><a class="sub" href="/docs/addons/antigravity/">Antigravity</a></li>
     <li><a class="sub" href="/docs/addons/files/">Files</a></li>
     <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
-    <li><a class="sub" href="/docs/addons/secrets/">Secret store</a></li>
     <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
     <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
     <li><a href="/docs/commands/">Commands</a></li>
@@ -118,7 +117,6 @@
 <li>Turn on <a href="/docs/projects/#login">Start at login</a></li>
 <li>Turn on <a href="/docs/chat/#limit">Continue after a usage limit</a></li>
 <li>Agree to an addon that is not from sw8shop</li>
-<li>Create or confirm the vault of <a href="/docs/addons/secrets/">Secret store</a></li>
 <li>Send a file from outside the agent's project with <code>agent prompt --file</code></li>
 </ul>
 <p>These rules prevent mistakes. They cannot stop a program under your account that wants to avoid them.</p>
@@ -126,9 +124,8 @@
 <p>To write to an agent of another project, an agent puts the project in front of the command:</p>
 <pre class="terminal" tabindex="0">sw8shop --project OTHER agent prompt NAME "TEXT"</pre>
 <p>The permission level of the agent decides if it can run this command without a question. The message arrives with <code>[PROJECT/NAME]</code> in front.</p>
-<h2>Secrets</h2>
+<h2>Passwords and keys</h2>
 <p>Do not write passwords or API keys into a chat. The company of the agent gets them, and they stay in the conversation.</p>
-<p>Use <a href="/docs/addons/secrets/">Secret store</a> instead. An agent can then run a command with a secret and does not get the value in its chat. Allow only commands that you understand, because a command can pass the value on.</p>
 <p class="next">Next: <a href="/docs/connect/">Connect a computer</a></p>
   </article></main>
 </div>
