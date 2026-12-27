@@ -63,6 +63,7 @@
 <li>Your other computers reach it over your own <code>ssh</code>. Each of them has a full login to this computer.</li>
 <li>Your phone reaches it with its own key, which opens only sw8shop. Through the agents and terminals, the phone can run commands on the computer.</li>
 </ul>
+<p>Agents run under your user account, and sw8shop does not put them in a sandbox. When sw8shop allows something only to you, this prevents mistakes. It does not stop a program that runs without a sandbox and pretends to be you.</p>
 <p>sw8shop opens no network port for its control. On the local network, it shows the name of your computer and a random ID, so that your other devices can find it. To stop this, turn off <b>Local network</b> in the computer's <b>Settings</b>, or run <code>sw8shop settings discovery off</code>. You can still add the computer by its address.</p>
 <h2>End a login</h2>
 <p>If you lose a phone or no longer use it, remove its login. The <b>Settings</b> of <b>This computer</b> list the phones and computers that sw8shop let in under <b>Can log in here</b>. Choose <b>Remove…</b>, or run <code>sw8shop machine logins</code> to see the names and <code>sw8shop machine logins --remove NAME</code> to remove one.</p>
