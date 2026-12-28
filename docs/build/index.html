@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build from source · sw8shop docs</title>
+<meta name="description" content="Build sw8shop and its iPhone app from the source, on macOS and Windows.">
+<link rel="canonical" href="https://sw8shop.com/docs/build/">
+<meta property="og:title" content="Build from source · sw8shop docs">
+<meta property="og:description" content="Build sw8shop and its iPhone app from the source, on macOS and Windows.">
+<meta property="og:site_name" content="sw8shop">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sw8shop.com/docs/build/">
+<meta property="og:image" content="https://sw8shop.com/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="sw8shop. Your project folder keeps its agents.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7eedd">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/tektur-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="logo" href="/" aria-label="sw8shop home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 371 63" role="img" aria-label="sw8shop">
+  <path fill="currentColor" fill-rule="evenodd" d="M7 47V5l16 10V5l16 10V5l18 11v31zM11 20h12v10h-12zM26 20h12v10h-12zM41 20h12v10h-12zM11 33h12v10h-12zM26 33h12v10h-12zM41 33h12v10h-12zM3 51h58v8h-58zM14.5 23.5h2.5v4h-2.5zM19 23.5h2.5v4h-2.5zM28.5 23.5h2.5v4h-2.5zM33 23.5h2.5v4h-2.5zM42.5 23.5h2.5v4h-2.5zM47 23.5h2.5v4h-2.5zM14.5 36.5h2.5v4h-2.5zM19 36.5h2.5v4h-2.5zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5zM42.5 36.5h2.5v4h-2.5zM47 36.5h2.5v4h-2.5z"/><path fill="#e8743b" fill-rule="evenodd" d="M26 33h12v10h-12zM28.5 36.5h2.5v4h-2.5zM33 36.5h2.5v4h-2.5z"/>
+  <g transform="translate(74 59) scale(0.0657)"><g transform="scale(1 -1)" fill="currentColor"><path transform="translate(0 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(592 0)" d="M117 0 30 560H173L233 120H270L348 506H492L570 120H607L667 560H810L723 0H495L420 360L345 0Z"/><path transform="translate(1432 0)" d="M208 413H454V584H208ZM192 116H476V309H192ZM146 0 38 108V298L123 366L58 417V592L166 700H496L604 592V417L539 366L624 298V108L516 0Z"/><path transform="translate(2094 0)" d="M45 0V116H405V239H45V454L151 560H547V444H187V327H547V103L444 0Z"/><path transform="translate(2686 0)" d="M52 0V700H194V560H458L568 450V0H426V440H194V0Z"/><path transform="translate(3306 0)" d="M45 106V454L151 560H449L555 454V106L449 0H151ZM187 116H413V444H187Z"/><path transform="translate(3906 0)" d="M52 -140V560H461L575 446V114L461 0H194V-140ZM433 440H194V120H433Z"/></g></g>
+</svg></a>
+  <nav aria-label="Main"><a href="/docs/" aria-current="true">Docs</a> <a href="/docs/install/">Install</a></nav>
+</header>
+<div class="docs wrap">
+  <nav aria-label="Docs"><ul>
+    <li><a href="/docs/">Getting started</a></li>
+    <li><a href="/docs/install/">Installation</a></li>
+    <li><a href="/docs/projects/">Projects and agents</a></li>
+    <li><a href="/docs/import/">Import agents</a></li>
+    <li><a href="/docs/chat/">Chat, terminal and calls</a></li>
+    <li><a href="/docs/permissions/">Permissions</a></li>
+    <li><a href="/docs/connect/">Connect a computer</a></li>
+    <li><a href="/docs/iphone/">iPhone</a></li>
+    <li><a href="/docs/addons/">Addons</a></li>
+    <li><a class="sub" href="/docs/addons/claude-code/">Claude Code</a></li>
+    <li><a class="sub" href="/docs/addons/codex/">Codex</a></li>
+    <li><a class="sub" href="/docs/addons/antigravity/">Antigravity</a></li>
+    <li><a class="sub" href="/docs/addons/files/">Files</a></li>
+    <li><a class="sub" href="/docs/addons/notes/">Notes</a></li>
+    <li><a class="sub" href="/docs/addons/machines/">Machine store</a></li>
+    <li><a class="sub" href="/docs/addons/dictation/">Dictation</a></li>
+    <li><a class="sub" href="/docs/addons/build/">Build an addon</a></li>
+    <li><a class="sub" href="/docs/addons/write/">Write an addon</a></li>
+    <li><a href="/docs/build/" aria-current="page">Build from source</a></li>
+    <li><a href="/docs/commands/">Commands</a></li>
+    <li><a href="/docs/update/">Update and remove</a></li>
+    <li><a href="/docs/help/">When something does not work</a></li>
+    <li><a href="/docs/security/">Security and privacy</a></li>
+  </ul></nav>
+  <main id="main"><article>
+<h1>Build from source</h1>
+<p>You can build sw8shop from its source on a Mac or on Windows. The source is public under the MITNC-1.0 license.</p>
+<h2>What you need</h2>
+<p>On a Mac you need:</p>
+<ul>
+<li>Apple silicon</li>
+<li>Apple's command line tools: <code>xcode-select --install</code></li>
+<li><a href="https://rustup.rs">Rust through rustup</a></li>
+<li><code>jq</code>, which macOS 15 and later include</li>
+</ul>
+<p>On Windows you need:</p>
+<ul>
+<li>Windows 11 on x64</li>
+<li>Git for Windows</li>
+<li>The Build Tools for Visual Studio with the workload <b>Desktop development with C++</b></li>
+<li><a href="https://rustup.rs">Rust through rustup</a></li>
+</ul>
+<p>With everything built, the folder takes about 7 GB.</p>
+<h2>Get the source</h2>
+<pre class="terminal" tabindex="0">git clone --recurse-submodules https://github.com/sw8shop/sw8shop.git
+cd sw8shop</pre>
+<p>The official addons are submodules in <code>addons/</code>.</p>
+<h2>Build</h2>
+<p>On a Mac, run the setup once. It downloads Zig, CMake and the parts that Dictation needs into <code>.tools/</code>, which can take a while. Then build the command line tool and the app:</p>
+<pre class="terminal" tabindex="0">./scripts/setup.sh
+./scripts/package.sh</pre>
+<p>On Windows, one command runs the setup and builds both:</p>
+<div class="commands"><div class="command"><code>powershell -ExecutionPolicy Bypass -File scripts\package.ps1</code></div></div>
+<p>The archives are in <code>dist/</code>. The build needs no signing key. It does not build the addons. <a href="/docs/addons/build/">Build an addon</a> shows that.</p>
+<h2>Run the tests</h2>
+<p>The checks run on a Mac. This command checks the format and the code, builds and runs all tests, also those of the addons:</p>
+<div class="commands"><div class="command"><code>./scripts/check.sh</code></div></div>
+<p>To run only the tests of sw8shop, or of one part such as <code>sw8-daemon</code>:</p>
+<pre class="terminal" tabindex="0">./scripts/test.sh
+./scripts/test.sh sw8-daemon</pre>
+<h2 id="try">Try it apart from your own sw8shop</h2>
+<p>A build that you start by hand uses the data of the sw8shop that you have installed, with its projects and agents. To keep them apart, give the build a folder of its own. Keep the path short, because macOS limits a socket path to 103 bytes.</p>
+<p>On a Mac:</p>
+<pre class="terminal" tabindex="0">export SW8SHOP_HOME=$(mktemp -d /tmp/sw8-XXXXXX)
+unset SW8SHOP_TERMINAL
+target/release/sw8shop project ls
+target/release/sw8shop daemon stop
+rm -r "$SW8SHOP_HOME"; unset SW8SHOP_HOME</pre>
+<p>On Windows, in PowerShell:</p>
+<pre class="terminal" tabindex="0">$env:SW8SHOP_HOME = "$env:TEMP\sw8-try"
+New-Item -ItemType Directory $env:SW8SHOP_HOME
+target\release\sw8shop.exe project ls
+target\release\sw8shop.exe daemon stop
+Remove-Item -Recurse -Force $env:SW8SHOP_HOME; Remove-Item env:SW8SHOP_HOME</pre>
+<p><code>daemon stop</code> ends the build before you delete the folder.</p>
+<h2 id="install">Install your build</h2>
+<p>Your build takes the place of the installed sw8shop. Run one of these commands in a normal terminal, not in a terminal of sw8shop and not over <code>ssh</code>. It builds and installs. All agents stop and start again in their conversations.</p>
+<p>On a Mac:</p>
+<div class="commands"><div class="command"><code>./scripts/package.sh --install</code></div></div>
+<p>On Windows:</p>
+<div class="commands"><div class="command"><code>powershell -ExecutionPolicy Bypass -File scripts\package.ps1 -Install</code></div></div>
+<p>On Windows, this adds nothing to the <code>PATH</code>, the Start menu or Installed apps. The installer does.</p>
+<p>To go back to the official sw8shop, run the <a href="/docs/install/">install command</a> again.</p>
+<h2 id="differs">What differs in your build</h2>
+<ul>
+<li><b>Name.</b> <code>sw8shop --version</code> and the computer's <b>Settings</b> say <b>own build</b>.</li>
+<li><b>Updates.</b> Your build never updates itself, and you cannot turn <b>Install updates automatically</b> on. <code>sw8shop update</code> still works: it replaces your build with our release.</li>
+<li><b>Signature.</b> On a Mac, your build is signed ad hoc. macOS sees a new app after each build and asks again for the microphone and notifications. To avoid this, sign with your own certificate: make one with the name <code>sw8shop</code> in a keychain, and set <code>SW8SHOP_SIGNING_KEYCHAIN</code> to that keychain before you build.</li>
+<li><b>Addons.</b> Your build installs the official addons from <code>sw8shop.com</code>, as ours does.</li>
+<li><b>Your own releases.</b> To take updates and official addons from your own source, write its <code>https://</code> or <code>file://</code> address into <code>~/.sw8shop/update/url</code>. Write the line <code>sw8shop ssh-ed25519 PUBLIC_KEY</code> of the key that signs them into <code>~/.sw8shop/update/allowed_signers</code>.</li>
+</ul>
+<h2 id="iphone">The iPhone app</h2>
+<p>You need a Mac with Xcode. In the source folder, run:</p>
+<pre class="terminal" tabindex="0">mobile/scripts/setup.sh
+open mobile/sw8shop.xcodeproj</pre>
+<p>Xcode builds the app, and downloads the WebRTC library at the first build. The Simulator needs no Apple account.</p>
+<p>To run the app on your own iPhone, you need your own Apple team. Write <code>DEVELOPMENT_TEAM = TEAM_ID</code> into <code>mobile/Team.xcconfig</code>, with the ID of your team. Git ignores this file. Then choose a bundle ID of your own in the project.</p>
+<h2>License</h2>
+<p>sw8shop is under <a href="https://github.com/sw8shop/sw8shop/blob/main/LICENSE">MITNC-1.0</a>, also called MIT + NO CLAUDE. Everyone may use, change and pass on sw8shop, except Anthropic and those who act for it. You may use sw8shop with Claude Code for your own work. Parts made by others keep their own licenses.</p>
+<p class="next">Next: <a href="/docs/commands/">Commands</a></p>
+  </article></main>
+</div>
+<footer><div class="wrap">sw8shop <a href="/privacy/">Privacy</a></div></footer>
+<script src="/site.js"></script>
+</body>
+</html>
