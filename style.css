@@ -51,6 +51,8 @@ img { display: block; width: 100%; height: auto; }
 }
 .terminal { padding: 1.25rem 1.4rem; border-radius: var(--round); background: var(--night); color: var(--night-text); overflow-x: auto; line-height: 1.75; }
 
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.get a { padding: .6rem 1.4rem; border-radius: 8px; background: var(--night); color: var(--night-text); font-weight: 600; text-decoration: none; }
 .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .phones img { border: 1px solid var(--edge); border-radius: 20px; }
 @media (max-width: 40rem) {
