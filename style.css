@@ -102,3 +102,28 @@ thead th { color: var(--muted); font-size: 1rem; font-weight: 600; }
   .command code { white-space: normal; }
   .commands button { margin-left: 0; }
 }
+
+.part { padding-block-start: clamp(2.5rem, 5vw, 3.5rem); }
+.part > h2, .part > p { max-width: 40rem; }
+.part h3 { font-size: 1.2rem; margin: 0; }
+.hero { padding-block: 2rem 2.25rem; gap: 1rem; }
+.hero h1 { font-size: clamp(2.3rem, 4.6vw, 3.25rem); max-width: 24ch; }
+.cols { display: grid; gap: 2rem clamp(2rem, 4vw, 3.5rem); }
+.cols > div { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.shot.talk { max-width: 26rem; }
+.shot.proposal, .shot.two-computers { max-width: 20rem; }
+.shot.call { max-width: 16.25rem; }
+.say code, .wraps { white-space: pre-wrap; overflow-wrap: anywhere; }
+.wraps .row { display: block; padding-left: 2ch; text-indent: -2ch; }
+.dim { color: #d3bd9d; }
+.addons { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.addons li { border-top: 1px solid var(--line); padding-top: .75rem; }
+.addons a { font-weight: 650; }
+@media (max-width: 22.5rem) { .addons { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 58rem) {
+  .part.cols.team { grid-template-columns: 2fr 3fr; }
+  .team > .shot { justify-self: end; width: 100%; }
+  .cols.two { grid-template-columns: 1fr 1fr; }
+  .addons { grid-template-columns: repeat(4, 1fr); }
+}
+.last { margin-top: 3.5rem; padding-block: 3rem; }
