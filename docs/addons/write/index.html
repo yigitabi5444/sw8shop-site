@@ -148,7 +148,7 @@ print("Hello", names[0])</pre>
 <thead><tr><th scope="col">Function</th><th scope="col">What it does</th></tr></thead>
 <tbody><tr><td><code>runAction(action, input)</code></td><td>Runs an action of the addon. The promise gives its output as text, or fails with its reason.</td></tr>
 <tr><td><code>renderMarkdown</code></td><td>Shows Markdown without running what is in it.</td></tr>
-<tr><td><code>partUrl(action, input, type)</code></td><td>A URL for an image, a video, a sound or a PDF that an action reads in parts. Version 7.</td></tr>
+<tr><td><code>partUrl(action, input, type)</code></td><td>A URL for an image, a video, a sound or a PDF that an action reads in parts. The action must have the name <code>part</code>. Version 7.</td></tr>
 <tr><td><code>picture({ url, name, path })</code></td><td>Opens a picture large. Version 12.</td></tr>
 <tr><td><code>browse(url)</code></td><td>Opens a web or mail address on the user's device. Version 14.</td></tr>
 <tr><td><code>openIn(addon, path)</code></td><td>Shows a file of the project in the tab of another addon. Version 14.</td></tr>

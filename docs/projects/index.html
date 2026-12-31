@@ -103,6 +103,7 @@ sw8shop agent prompt lead "Read the folder and tell me what you see."</pre>
 <h3>Change an agent</h3>
 <p>Right-click an agent, or press and hold it on the phone. The menu shows the actions that are possible at that moment:</p>
 <ul>
+<li><b>Add to favorites</b> marks the agent with a star, and <b>Remove from favorites</b> takes the mark away. A closed project still shows its favorites in the sidebar.</li>
 <li><b>Rename…</b> changes the name and keeps the conversation and settings. A running agent program uses the new name after its next start.</li>
 <li><b>Start folder…</b> sets a folder inside the project where the agent starts, such as a git worktree. A running agent moves there at its next start.</li>
 <li><b>Switch model…</b> changes the model.</li>
@@ -113,10 +114,13 @@ sw8shop agent prompt lead "Read the folder and tell me what you see."</pre>
 <li><b>Remove agent…</b> takes the agent out of the project, and you cannot bring it back. Its conversation file stays, and <code>AGENTS.md</code> does not change. sw8shop deletes the copies of files that you sent to it. Archive the agent instead if you may want it back.</li>
 </ul>
 <p>To change several agents at once, select them with Shift-click or Cmd-click. On Windows, use Ctrl-click instead of Cmd-click. On the phone, choose <b>Select agents</b> in the menu of an agent.</p>
+<p>To change the order of the agents, drag an agent within its project. On the phone, press and hold it, then move your finger. The project keeps the order and the favorites, and a new agent stands at the end.</p>
 <p>These commands do the same in a terminal:</p>
 <pre class="terminal" tabindex="0">sw8shop agent ls
 sw8shop agent rename lead boss
 sw8shop agent set boss --folder worktrees/boss
+sw8shop agent favorite boss
+sw8shop agent move boss --last
 sw8shop agent stop boss
 sw8shop agent archive boss
 sw8shop agent unarchive boss</pre>
